@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<!-- Propuesta B «Como en casa» para Apartamentos Casa María Juanín (Collanzo, Aller). Maqueta para enseñar: noindex.
+     Las galerías de los apartamentos y la tabla «Los tres, de un vistazo» las escribe construir.mjs desde ../data/apartamentos.json. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa María Juanín · tres apartamentos en Collanzo, Alto Aller</title>
+<meta name="description" content="Apartamentos turísticos Casa María Juanín, en Collanzo (Aller, Asturias): tres apartamentos en la casa de la familia, a veinte minutos de Fuentes de Invierno y San Isidro.">
+<meta property="og:title" content="Casa María Juanín · tres apartamentos en Collanzo">
+<meta property="og:description" content="Tres apartamentos en la casa de la familia, en el Alto Aller: La Panera, El Capitán y El Salao.">
+<meta property="og:image" content="../img/og.jpg">
+<meta name="theme-color" content="#F4EFE6">
+<link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../marca/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../marca/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<script>
+  /* Antes de pintar: sin saltos de scroll al recargar, y el MANDO DE MAQUETA (solo con ?revision) */
+  (function () {
+    var h = document.documentElement;
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+    if (!location.hash) window.scrollTo(0, 0);
+    // MANDO DE MAQUETA (no viaja al cliente; ver README, «Receta de borrado»)
+    try {
+      var q = location.search;
+      if (/[?&]revision\b/.test(q)) sessionStorage.setItem('juanin-b-revision', '1');
+      if (sessionStorage.getItem('juanin-b-revision') === '1') {
+        h.classList.add('revision');
+        var v = sessionStorage.getItem('juanin-b-version'), c = sessionStorage.getItem('juanin-b-color');
+        if (v === 'sobria') h.classList.add('sobria');
+        if (c === 'teja' || c === 'galeria') h.classList.add('color-' + c);
+      }
+    } catch (e) {}
+    // fin del MANDO DE MAQUETA
+    var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!quieto && !h.classList.contains('sobria')) h.classList.add('con-movimiento');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Proza+Libre:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  "name": "Apartamentos Casa María Juanín",
+  "description": "Tres apartamentos turísticos de 2 llaves en el antiguo comercio de ultramarinos de la familia, en Collanzo (Aller, Asturias), rehabilitado en 2006.",
+  "telephone": "+34 669 75 02 09",
+  "address": { "@type": "PostalAddress", "streetAddress": "Ctra. General 48", "postalCode": "33680", "addressLocality": "Collanzo", "addressRegion": "Asturias", "addressCountry": "ES" },
+  "geo": { "@type": "GeoCoordinates", "latitude": 43.1231988, "longitude": -5.5630593 },
+  "checkinTime": "14:00",
+  "checkoutTime": "12:00",
+  "priceRange": "70-150 €"
+}
+</script>
+<script src="js/main.js" defer></script>
+<script src="js/reserva.js" defer></script>
+<script src="../propuestas.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="cab" id="cab">
+  <div class="cab__in">
+    <a class="marca" href="#portada" aria-label="Casa María Juanín, inicio">
+      <span class="marca__nombre">Casa María Juanín</span>
+      <span class="marca__lugar">Apartamentos en Collanzo</span>
+    </a>
+    <nav class="cab__nav" aria-label="Secciones">
+      <a href="#la-casa">La casa</a>
+      <a href="#apartamentos">Apartamentos</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#llegar">Cómo llegar</a>
+    </nav>
+    <a class="btn btn--lleno cab__cta" href="#reservar">Ver fechas libres</a>
+    <button class="cab__menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil">
+      <span class="cab__menu-txt">Menú</span>
+      <span class="cab__menu-raya" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu-movil" id="menu-movil" hidden>
+  <nav aria-label="Secciones (móvil)">
+    <a href="#la-casa">La casa</a>
+    <a href="#apartamentos">Apartamentos</a>
+    <a href="#reservar">Ver fechas libres</a>
+    <a href="#opiniones">Opiniones</a>
+    <a href="#entorno">El entorno</a>
+    <a href="#llegar">Cómo llegar</a>
+  </nav>
+  <p class="menu-movil__tel"><a href="tel:+34669750209">669 75 02 09</a></p>
+</div>
+
+<main id="principal">
+
+<!-- PORTADA -->
+<section class="portada" id="portada" aria-labelledby="portada-tit">
+  <div class="portada__texto">
+    <p class="portada__antes">Collanzo, en el Alto Aller</p>
+    <h1 id="portada-tit">Tres apartamentos en <em>la casa de la familia</em></h1>
+    <p class="portada__sub">El antiguo ultramarinos de Collanzo, con los muebles de la familia, a veinte minutos de Fuentes de Invierno y San Isidro.</p>
+    <div class="portada__acciones">
+      <a class="btn btn--lleno" href="#reservar">Ver fechas libres</a>
+      <a class="btn btn--linea" href="tel:+34669750209"><span class="vh">Llamar al </span>669 75 02 09</a>
+    </div>
+  </div>
+  <div class="portada__fotos">
+    <figure class="portada__casa">
+      <picture>
+        <source type="image/avif" srcset="../img/fotos/fachada-480.avif 480w, ../img/fotos/fachada-800.avif 800w, ../img/fotos/fachada-1024.avif 1024w" sizes="(min-width: 1100px) 600px, (min-width: 860px) 52vw, calc(100vw - 2.5rem)">
+        <source type="image/webp" srcset="../img/fotos/fachada-480.webp 480w, ../img/fotos/fachada-800.webp 800w, ../img/fotos/fachada-1024.webp 1024w" sizes="(min-width: 1100px) 600px, (min-width: 860px) 52vw, calc(100vw - 2.5rem)">
+        <img src="../img/fotos/fachada-800.jpg" srcset="../img/fotos/fachada-480.jpg 480w, ../img/fotos/fachada-800.jpg 800w, ../img/fotos/fachada-1024.jpg 1024w" sizes="(min-width: 1100px) 600px, (min-width: 860px) 52vw, calc(100vw - 2.5rem)" width="1024" height="794" alt="La casa de María Juanín en Collanzo: tres plantas, ventanas con flores y la galería acristalada azul en el lado" fetchpriority="high">
+      </picture>
+      <figcaption>La casa, en la carretera general de Collanzo.</figcaption>
+    </figure>
+    <figure class="portada__pan">
+      <picture>
+        <source type="image/avif" srcset="../img/fotos/pan-480.avif 480w" sizes="200px">
+        <source type="image/webp" srcset="../img/fotos/pan-480.webp 480w" sizes="200px">
+        <img src="../img/fotos/pan-480.jpg" width="480" height="640" alt="Una hogaza de pan casero partida por la mitad sobre una rejilla de madera" loading="lazy">
+      </picture>
+      <figcaption>Pan casero.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- LA CASA -->
+<section class="casa" id="la-casa" aria-labelledby="casa-tit">
+  <div class="envoltura">
+    <h2 class="titular" id="casa-tit" data-aparece>Una casa que <em>siempre ha sido de la misma familia</em></h2>
+
+    <ol class="linea" data-aparece>
+      <li>
+        <p class="linea__cuando">Finales del siglo XIX</p>
+        <p>Abre el comercio de ultramarinos <b>Casa María Juanín</b>, el que da nombre a la casa.</p>
+      </li>
+      <li>
+        <p class="linea__cuando">Siglo XX</p>
+        <p>Es el comedor del restaurante <b>La Panera</b>, de los abuelos, famoso en el concejo y entre quienes cruzaban el puerto de San Isidro.</p>
+      </li>
+      <li>
+        <p class="linea__cuando">2006</p>
+        <p>Se rehabilita conservando su estructura: tres apartamentos amplios, con <b>muebles de la familia restaurados a mano</b> y una colección de radios antiguas.</p>
+      </li>
+    </ol>
+
+    <dl class="cifras" data-aparece>
+      <div><dt>Apartamentos</dt><dd>3</dd></div>
+      <div><dt>Plazas en total</dt><dd>14 <small>2 de ellas supletorias</small></dd></div>
+      <div><dt>Categoría</dt><dd>2 <small>llaves</small></dd></div>
+      <div><dt>Registro de turismo</dt><dd class="cifras__reg">AT0510</dd></div>
+    </dl>
+
+    <div class="servicios">
+      <div class="servicios__grupo" data-aparece>
+        <h3>En cada apartamento</h3>
+        <ul class="iconos">
+          <li><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22v-6a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v6M8 14v-3a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M5 22h22M7 22v3M25 22v3M9 18h14"/></svg><span>Salón comedor amplio</span></li>
+          <li><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13h20v9a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4v-9zM3 15h3M26 15h3M13 13v-2a3 3 0 0 1 6 0v2M11 7c0-1.5 1-1.5 1-3M16 7c0-1.5 1-1.5 1-3M21 7c0-1.5 1-1.5 1-3"/></svg><span>Cocina completa, con microondas, vitrocerámica y frigorífico</span></li>
+          <li><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 27V9a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M15 11h10l-1.5 3h-7zM17 18v2M20 18v3M23 18v2M18.5 23v2M21.5 23v2M5 27h22"/></svg><span>Baño con ducha de hidromasaje</span></li>
+          <li><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9h18v14H7zM11 9v14M16 9v14M21 9v14M9 23v3M23 23v3M4 12h3M12 6c0-1 1-1 1-2M18 6c0-1 1-1 1-2"/></svg><span>Calefacción individual</span></li>
+          <li><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8h22v14H5zM12 26h8M16 22v4"/><circle cx="12" cy="15" r="1"/><circle cx="16" cy="15" r="1"/><circle cx="20" cy="15" r="1"/></svg><span>TV y juegos de mesa</span></li>
+          <li><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13a16 16 0 0 1 22 0M9 17a10 10 0 0 1 14 0M13 21a4 4 0 0 1 6 0"/><circle cx="16" cy="25" r="1.2"/></svg><span>Wifi y teléfono</span></li>
+        </ul>
+      </div>
+      <div class="servicios__grupo" data-aparece>
+        <h3>Para toda la casa</h3>
+        <ul class="iconos">
+          <li><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4v21a3 3 0 0 0 3 3M15 4v21a3 3 0 0 0 3 3M22 10l3 16M26 10l-3 16M7 16h10"/></svg><span>Guardaesquís y calientabotas</span></li>
+          <li><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13h20a10 10 0 0 1-20 0zM11 22l-3 6M21 22l3 6M16 23v5M11 9c0-2 2-2 2-4M16 9c0-2 2-2 2-4M21 9c0-2 2-2 2-4"/></svg><span>Jardín con barbacoa</span></li>
+          <li><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25V12l11-7 11 7v13M5 25h22M10 25v-8h12v8M16 17v8"/></svg><span>Porche</span></li>
+          <li><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-3-2-7-2-11-1v17c4-1 8-1 11 1 3-2 7-2 11-1V8c-4-1-8-1-11 1zM16 9v17"/></svg><span>Rincón de lectura</span></li>
+          <li><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22h18l3-9H12a6 6 0 0 0-6 6zM9 18h12M10 13V9a2 2 0 0 1 2-2h4"/></svg><span>Lavandería, plancha y secador</span></li>
+          <li><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10v17M27 10v17M5 14h22M5 23h22M10 14v9M14.5 14v9M18 14v9M22.5 14v9"/></svg><span>Cuna, calientabiberones y camas supletorias</span></li>
+        </ul>
+      </div>
+      <aside class="condiciones" aria-labelledby="cond-tit" data-aparece>
+        <h3 id="cond-tit">Horarios y normas</h3>
+        <dl>
+          <div><dt>Entrada</dt><dd>desde las 14:00</dd></div>
+          <div><dt>Salida</dt><dd>hasta las 12:00</dd></div>
+          <div><dt>Mascotas</dt><dd>bajo petición previa</dd></div>
+          <div><dt>Abierto</dt><dd>todo el año</dd></div>
+        </dl>
+        <p>Con ropa de cama y de baño, y servicio de limpieza.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- LOS TRES APARTAMENTOS -->
+<section class="aptos" id="apartamentos" aria-labelledby="aptos-tit">
+  <div class="envoltura">
+    <h2 class="titular" id="aptos-tit" data-aparece>Un apartamento por planta, <em>cada uno con su nombre</em></h2>
+    <p class="aptos__entrada" data-aparece>Los tres tienen dos dormitorios dobles, salón comedor, cocina completa y baño con ducha de hidromasaje. Las fotos son las que hay de 2011: salen a su tamaño.</p>
+<!--apartamentos-->
+    <article class="apto" id="apto-panera" aria-labelledby="apto-panera-tit">
+      <div class="apto__texto" data-aparece>
+        <p class="apto__planta">Primera planta</p>
+        <h3 class="apto__nombre" id="apto-panera-tit">La Panera</h3>
+        <p class="apto__porque">Por el restaurante de los abuelos, La Panera, que tenía el comedor justo en ese espacio.</p>
+        <dl class="apto__datos">
+          <div><dt>Plazas</dt><dd>4 a 5 personas<a class="llamada" href="#nota-plazas" aria-label="Nota sobre las plazas">*</a></dd></div>
+          <div><dt>Dormitorios</dt><dd>2 dormitorios dobles</dd></div>
+        </dl>
+        <a class="btn btn--linea" href="#reservar" data-reservar="panera">Ver fechas de La Panera</a>
+      </div>
+      <div class="apto__galeria" data-aparece>
+        <ul class="apto__indice" aria-label="Estancias de La Panera"><li><button type="button" class="estancia" data-foto="panera-salon" data-serie="panera">Salón y cocina</button></li><li><button type="button" class="estancia" data-foto="panera-dormitorio-rayas" data-serie="panera">Dormitorio de las rayas <span>2 fotos</span></button></li><li><button type="button" class="estancia" data-foto="panera-dormitorio-dosel" data-serie="panera">Dormitorio del dosel <span>2 fotos</span></button></li></ul>
+        <ul class="apto__fotos" data-serie-lista="panera">
+          <li><figure>
+            <button type="button" class="foto" data-foto="panera-salon" data-serie="panera" data-estancia="Salón y cocina" data-alt="Salón de La Panera: pared de piedra, sofá, mesa de comedor y la cocina al fondo" aria-label="Ver en grande: Salón de La Panera: pared de piedra, sofá, mesa de comedor y la cocina al fondo"><picture><source type="image/avif" srcset="../img/fotos/panera-salon-480.avif 480w, ../img/fotos/panera-salon-800.avif 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><source type="image/webp" srcset="../img/fotos/panera-salon-480.webp 480w, ../img/fotos/panera-salon-800.webp 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><img src="../img/fotos/panera-salon-480.jpg" srcset="../img/fotos/panera-salon-480.jpg 480w, ../img/fotos/panera-salon-800.jpg 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw" width="480" height="360" alt="Salón de La Panera: pared de piedra, sofá, mesa de comedor y la cocina al fondo" loading="lazy" decoding="async"></picture></button>
+            <figcaption>Salón y cocina</figcaption>
+          </figure></li>
+          <li><figure>
+            <button type="button" class="foto" data-foto="panera-dormitorio-rayas" data-serie="panera" data-estancia="Dormitorio de las rayas" data-alt="Dormitorio de La Panera con dos camas, pared de rayas azules y mecedora junto a la ventana" aria-label="Ver en grande: Dormitorio de La Panera con dos camas, pared de rayas azules y mecedora junto a la ventana"><picture><source type="image/avif" srcset="../img/fotos/panera-dormitorio-rayas-480.avif 480w, ../img/fotos/panera-dormitorio-rayas-800.avif 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><source type="image/webp" srcset="../img/fotos/panera-dormitorio-rayas-480.webp 480w, ../img/fotos/panera-dormitorio-rayas-800.webp 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><img src="../img/fotos/panera-dormitorio-rayas-480.jpg" srcset="../img/fotos/panera-dormitorio-rayas-480.jpg 480w, ../img/fotos/panera-dormitorio-rayas-800.jpg 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw" width="480" height="360" alt="Dormitorio de La Panera con dos camas, pared de rayas azules y mecedora junto a la ventana" loading="lazy" decoding="async"></picture></button>
+            <figcaption>Dormitorio de las rayas</figcaption>
+          </figure></li>
+          <li><figure>
+            <button type="button" class="foto" data-foto="panera-dormitorio-rayas-2" data-serie="panera" data-estancia="Dormitorio de las rayas" data-alt="El mismo dormitorio desde otro ángulo, con retratos antiguos de la familia en la pared" aria-label="Ver en grande: El mismo dormitorio desde otro ángulo, con retratos antiguos de la familia en la pared"><picture><source type="image/avif" srcset="../img/fotos/panera-dormitorio-rayas-2-480.avif 480w, ../img/fotos/panera-dormitorio-rayas-2-800.avif 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><source type="image/webp" srcset="../img/fotos/panera-dormitorio-rayas-2-480.webp 480w, ../img/fotos/panera-dormitorio-rayas-2-800.webp 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><img src="../img/fotos/panera-dormitorio-rayas-2-480.jpg" srcset="../img/fotos/panera-dormitorio-rayas-2-480.jpg 480w, ../img/fotos/panera-dormitorio-rayas-2-800.jpg 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw" width="480" height="360" alt="El mismo dormitorio desde otro ángulo, con retratos antiguos de la familia en la pared" loading="lazy" decoding="async"></picture></button>
+            <figcaption>Dormitorio de las rayas</figcaption>
+          </figure></li>
+          <li><figure>
+            <button type="button" class="foto" data-foto="panera-dormitorio-dosel" data-serie="panera" data-estancia="Dormitorio del dosel" data-alt="Dormitorio de La Panera con dosel de tul y colchas de flores azules" aria-label="Ver en grande: Dormitorio de La Panera con dosel de tul y colchas de flores azules"><picture><source type="image/avif" srcset="../img/fotos/panera-dormitorio-dosel-480.avif 480w, ../img/fotos/panera-dormitorio-dosel-800.avif 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><source type="image/webp" srcset="../img/fotos/panera-dormitorio-dosel-480.webp 480w, ../img/fotos/panera-dormitorio-dosel-800.webp 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><img src="../img/fotos/panera-dormitorio-dosel-480.jpg" srcset="../img/fotos/panera-dormitorio-dosel-480.jpg 480w, ../img/fotos/panera-dormitorio-dosel-800.jpg 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw" width="480" height="360" alt="Dormitorio de La Panera con dosel de tul y colchas de flores azules" loading="lazy" decoding="async"></picture></button>
+            <figcaption>Dormitorio del dosel</figcaption>
+          </figure></li>
+          <li><figure>
+            <button type="button" class="foto" data-foto="panera-dormitorio-dosel-2" data-serie="panera" data-estancia="Dormitorio del dosel" data-alt="El dormitorio del dosel con sus dos camas" aria-label="Ver en grande: El dormitorio del dosel con sus dos camas"><picture><source type="image/avif" srcset="../img/fotos/panera-dormitorio-dosel-2-480.avif 480w, ../img/fotos/panera-dormitorio-dosel-2-800.avif 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><source type="image/webp" srcset="../img/fotos/panera-dormitorio-dosel-2-480.webp 480w, ../img/fotos/panera-dormitorio-dosel-2-800.webp 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><img src="../img/fotos/panera-dormitorio-dosel-2-480.jpg" srcset="../img/fotos/panera-dormitorio-dosel-2-480.jpg 480w, ../img/fotos/panera-dormitorio-dosel-2-800.jpg 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw" width="480" height="360" alt="El dormitorio del dosel con sus dos camas" loading="lazy" decoding="async"></picture></button>
+            <figcaption>Dormitorio del dosel</figcaption>
+          </figure></li>
+        </ul>
+      </div>
+    </article>
+    <article class="apto" id="apto-capitan" aria-labelledby="apto-capitan-tit">
+      <div class="apto__texto" data-aparece>
+        <p class="apto__planta">Segunda planta</p>
+        <h3 class="apto__nombre" id="apto-capitan-tit">El Capitán</h3>
+        <p class="apto__porque">Por un antepasado, capitán del ejército, que sirvió en Cuba y Filipinas.</p>
+        <dl class="apto__datos">
+          <div><dt>Plazas</dt><dd>4 a 5 personas<a class="llamada" href="#nota-plazas" aria-label="Nota sobre las plazas">*</a></dd></div>
+          <div><dt>Dormitorios</dt><dd>2 dormitorios dobles</dd></div>
+          <div><dt>Lo suyo</dt><dd>El retrato del capitán, colgado en una de sus paredes.</dd></div>
+        </dl>
+        <a class="btn btn--linea" href="#reservar" data-reservar="capitan">Ver fechas de El Capitán</a>
+      </div>
+      <div class="apto__galeria" data-aparece>
+        <ul class="apto__indice" aria-label="Estancias de El Capitán"><li><button type="button" class="estancia" data-foto="capitan-dormitorio" data-serie="capitan">Dormitorio</button></li><li><button type="button" class="estancia" data-foto="capitan-detalle" data-serie="capitan">Detalle</button></li><li><button type="button" class="estancia" data-foto="capitan-ventana" data-serie="capitan">Desde la ventana</button></li></ul>
+        <ul class="apto__fotos" data-serie-lista="capitan">
+          <li><figure>
+            <button type="button" class="foto" data-foto="capitan-dormitorio" data-serie="capitan" data-estancia="Dormitorio" data-alt="Dormitorio de El Capitán con dos camas de forja, pared verde con flores pintadas y armario de madera" aria-label="Ver en grande: Dormitorio de El Capitán con dos camas de forja, pared verde con flores pintadas y armario de madera"><picture><source type="image/avif" srcset="../img/fotos/capitan-dormitorio-480.avif 480w, ../img/fotos/capitan-dormitorio-800.avif 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><source type="image/webp" srcset="../img/fotos/capitan-dormitorio-480.webp 480w, ../img/fotos/capitan-dormitorio-800.webp 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><img src="../img/fotos/capitan-dormitorio-480.jpg" srcset="../img/fotos/capitan-dormitorio-480.jpg 480w, ../img/fotos/capitan-dormitorio-800.jpg 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw" width="480" height="360" alt="Dormitorio de El Capitán con dos camas de forja, pared verde con flores pintadas y armario de madera" loading="lazy" decoding="async"></picture></button>
+            <figcaption>Dormitorio</figcaption>
+          </figure></li>
+          <li><figure>
+            <button type="button" class="foto" data-foto="capitan-detalle" data-serie="capitan" data-estancia="Detalle" data-alt="Un vestido blanco antiguo colgado en la puerta del armario y un osito de peluche en la butaca" aria-label="Ver en grande: Un vestido blanco antiguo colgado en la puerta del armario y un osito de peluche en la butaca"><picture><source type="image/avif" srcset="../img/fotos/capitan-detalle-480.avif 480w, ../img/fotos/capitan-detalle-800.avif 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><source type="image/webp" srcset="../img/fotos/capitan-detalle-480.webp 480w, ../img/fotos/capitan-detalle-800.webp 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><img src="../img/fotos/capitan-detalle-480.jpg" srcset="../img/fotos/capitan-detalle-480.jpg 480w, ../img/fotos/capitan-detalle-800.jpg 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw" width="480" height="360" alt="Un vestido blanco antiguo colgado en la puerta del armario y un osito de peluche en la butaca" loading="lazy" decoding="async"></picture></button>
+            <figcaption>Detalle</figcaption>
+          </figure></li>
+          <li><figure>
+            <button type="button" class="foto" data-foto="capitan-ventana" data-serie="capitan" data-estancia="Desde la ventana" data-alt="Geranios rojos en la ventana de El Capitán y, detrás, el monte verde del valle" aria-label="Ver en grande: Geranios rojos en la ventana de El Capitán y, detrás, el monte verde del valle"><picture><source type="image/avif" srcset="../img/fotos/capitan-ventana-480.avif 480w, ../img/fotos/capitan-ventana-800.avif 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><source type="image/webp" srcset="../img/fotos/capitan-ventana-480.webp 480w, ../img/fotos/capitan-ventana-800.webp 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><img src="../img/fotos/capitan-ventana-480.jpg" srcset="../img/fotos/capitan-ventana-480.jpg 480w, ../img/fotos/capitan-ventana-800.jpg 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw" width="480" height="360" alt="Geranios rojos en la ventana de El Capitán y, detrás, el monte verde del valle" loading="lazy" decoding="async"></picture></button>
+            <figcaption>Desde la ventana</figcaption>
+          </figure></li>
+        </ul>
+      </div>
+    </article>
+    <article class="apto" id="apto-salao" aria-labelledby="apto-salao-tit">
+      <div class="apto__texto" data-aparece>
+        <p class="apto__planta">Tercera planta</p>
+        <h3 class="apto__nombre" id="apto-salao-tit">El Salao</h3>
+        <p class="apto__porque">Por otro antepasado, «el alma de todas las reuniones familiares».</p>
+        <dl class="apto__datos">
+          <div><dt>Plazas</dt><dd>4 personas<a class="llamada" href="#nota-plazas" aria-label="Nota sobre las plazas">*</a></dd></div>
+          <div><dt>Dormitorios</dt><dd>2 dormitorios dobles</dd></div>
+          <div><dt>Lo suyo</dt><dd>Las vistas al valle del río Aller y a Cuérigo.</dd></div>
+        </dl>
+        <a class="btn btn--linea" href="#reservar" data-reservar="salao">Ver fechas de El Salao</a>
+      </div>
+      <div class="apto__galeria" data-aparece>
+        <ul class="apto__indice" aria-label="Estancias de El Salao"><li><button type="button" class="estancia" data-foto="salao-salon" data-serie="salao">Salón <span>2 fotos</span></button></li><li><button type="button" class="estancia" data-foto="salao-cocina" data-serie="salao">Cocina</button></li><li><button type="button" class="estancia" data-foto="salao-dormitorio" data-serie="salao">Dormitorio de matrimonio</button></li><li><button type="button" class="estancia" data-foto="salao-dormitorio-dos-camas" data-serie="salao">Dormitorio de dos camas</button></li></ul>
+        <ul class="apto__fotos" data-serie-lista="salao">
+          <li><figure>
+            <button type="button" class="foto" data-foto="salao-salon" data-serie="salao" data-estancia="Salón" data-alt="Salón de El Salao con sofá rojo, mesa de comedor con frutero y muebles antiguos de la familia" aria-label="Ver en grande: Salón de El Salao con sofá rojo, mesa de comedor con frutero y muebles antiguos de la familia"><picture><source type="image/avif" srcset="../img/fotos/salao-salon-480.avif 480w, ../img/fotos/salao-salon-800.avif 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><source type="image/webp" srcset="../img/fotos/salao-salon-480.webp 480w, ../img/fotos/salao-salon-800.webp 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><img src="../img/fotos/salao-salon-480.jpg" srcset="../img/fotos/salao-salon-480.jpg 480w, ../img/fotos/salao-salon-800.jpg 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw" width="480" height="360" alt="Salón de El Salao con sofá rojo, mesa de comedor con frutero y muebles antiguos de la familia" loading="lazy" decoding="async"></picture></button>
+            <figcaption>Salón</figcaption>
+          </figure></li>
+          <li><figure>
+            <button type="button" class="foto" data-foto="salao-comedor" data-serie="salao" data-estancia="Salón" data-alt="El salón comedor de El Salao con sus ventanas de madera" aria-label="Ver en grande: El salón comedor de El Salao con sus ventanas de madera"><picture><source type="image/avif" srcset="../img/fotos/salao-comedor-480.avif 480w, ../img/fotos/salao-comedor-800.avif 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><source type="image/webp" srcset="../img/fotos/salao-comedor-480.webp 480w, ../img/fotos/salao-comedor-800.webp 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><img src="../img/fotos/salao-comedor-480.jpg" srcset="../img/fotos/salao-comedor-480.jpg 480w, ../img/fotos/salao-comedor-800.jpg 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw" width="480" height="360" alt="El salón comedor de El Salao con sus ventanas de madera" loading="lazy" decoding="async"></picture></button>
+            <figcaption>Salón</figcaption>
+          </figure></li>
+          <li><figure>
+            <button type="button" class="foto" data-foto="salao-cocina" data-serie="salao" data-estancia="Cocina" data-alt="Cocina de El Salao con muebles de madera y azulejos de dibujo" aria-label="Ver en grande: Cocina de El Salao con muebles de madera y azulejos de dibujo"><picture><source type="image/avif" srcset="../img/fotos/salao-cocina-480.avif 480w, ../img/fotos/salao-cocina-800.avif 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><source type="image/webp" srcset="../img/fotos/salao-cocina-480.webp 480w, ../img/fotos/salao-cocina-800.webp 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><img src="../img/fotos/salao-cocina-480.jpg" srcset="../img/fotos/salao-cocina-480.jpg 480w, ../img/fotos/salao-cocina-800.jpg 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw" width="480" height="360" alt="Cocina de El Salao con muebles de madera y azulejos de dibujo" loading="lazy" decoding="async"></picture></button>
+            <figcaption>Cocina</figcaption>
+          </figure></li>
+          <li><figure>
+            <button type="button" class="foto" data-foto="salao-dormitorio" data-serie="salao" data-estancia="Dormitorio de matrimonio" data-alt="Dormitorio de El Salao con cama de matrimonio de forja y colcha blanca" aria-label="Ver en grande: Dormitorio de El Salao con cama de matrimonio de forja y colcha blanca"><picture><source type="image/avif" srcset="../img/fotos/salao-dormitorio-480.avif 480w, ../img/fotos/salao-dormitorio-800.avif 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><source type="image/webp" srcset="../img/fotos/salao-dormitorio-480.webp 480w, ../img/fotos/salao-dormitorio-800.webp 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><img src="../img/fotos/salao-dormitorio-480.jpg" srcset="../img/fotos/salao-dormitorio-480.jpg 480w, ../img/fotos/salao-dormitorio-800.jpg 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw" width="480" height="360" alt="Dormitorio de El Salao con cama de matrimonio de forja y colcha blanca" loading="lazy" decoding="async"></picture></button>
+            <figcaption>Dormitorio de matrimonio</figcaption>
+          </figure></li>
+          <li><figure>
+            <button type="button" class="foto" data-foto="salao-dormitorio-dos-camas" data-serie="salao" data-estancia="Dormitorio de dos camas" data-alt="Dormitorio de El Salao con dos camas y cabeceros de madera" aria-label="Ver en grande: Dormitorio de El Salao con dos camas y cabeceros de madera"><picture><source type="image/avif" srcset="../img/fotos/salao-dormitorio-dos-camas-480.avif 480w, ../img/fotos/salao-dormitorio-dos-camas-800.avif 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><source type="image/webp" srcset="../img/fotos/salao-dormitorio-dos-camas-480.webp 480w, ../img/fotos/salao-dormitorio-dos-camas-800.webp 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw"><img src="../img/fotos/salao-dormitorio-dos-camas-480.jpg" srcset="../img/fotos/salao-dormitorio-dos-camas-480.jpg 480w, ../img/fotos/salao-dormitorio-dos-camas-800.jpg 800w" sizes="(min-width: 1100px) 232px, (min-width: 700px) 30vw, 44vw" width="480" height="360" alt="Dormitorio de El Salao con dos camas y cabeceros de madera" loading="lazy" decoding="async"></picture></button>
+            <figcaption>Dormitorio de dos camas</figcaption>
+          </figure></li>
+        </ul>
+      </div>
+    </article>
+    <p class="nota-plazas" id="nota-plazas">* Turismo Asturias da dos apartamentos de 4 a 5 plazas y uno de 4, sin decir cuál. Que El Salao sea el de 4 es un supuesto, a confirmar con la casa.</p>
+<!--/apartamentos-->
+<!--vistazo-->
+    <div class="vistazo" id="vistazo">
+      <h3>Los tres, de un vistazo</h3>
+      <div class="vistazo__tabla" role="group" aria-label="Tabla de los tres apartamentos">
+        <table>
+          <thead><tr><th scope="col">Apartamento</th><th scope="col">Planta</th><th scope="col">Plazas*</th><th scope="col">Dormitorios</th><th scope="col">Lo suyo</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">La Panera</th><td>1.ª planta</td><td>4 a 5 personas</td><td>2 dormitorios dobles</td><td>El espacio donde estaba el comedor del restaurante La Panera.</td></tr>
+          <tr><th scope="row">El Capitán</th><td>2.ª planta</td><td>4 a 5 personas</td><td>2 dormitorios dobles</td><td>El retrato del capitán, colgado en una de sus paredes.</td></tr>
+          <tr><th scope="row">El Salao</th><td>3.ª planta</td><td>4 personas</td><td>2 dormitorios dobles</td><td>Las vistas al valle del río Aller y a Cuérigo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+<!--/vistazo-->
+  </div>
+</section>
+
+<!-- RESERVAR (DEMOSTRACIÓN) -->
+<section class="reservar" id="reservar" aria-labelledby="reservar-tit">
+  <div class="envoltura">
+    <div class="reservar__cab">
+      <h2 class="titular" id="reservar-tit">Fechas libres</h2>
+      <p class="demo-sello" id="demo-sello"><b>Demostración.</b> El calendario y las noches ocupadas son de ejemplo: no se envía ni se guarda nada.</p>
+    </div>
+    <div class="motor" id="motor" aria-live="off">
+      <p class="motor__sinjs">El calendario necesita JavaScript. Para reservar, llama al <a href="tel:+34669750209">669 75 02 09</a>.</p>
+    </div>
+    <details class="supuestos" open>
+      <summary>Supuestos de esta demostración</summary>
+      <ul>
+        <li>Precio por apartamento y noche: 85 € en temporada baja y 115 € en alta. Sale de su tarifa de 2021, dentro de la horquilla oficial de 70 a 150 €.</li>
+        <li>Temporada alta, la de la nieve: del 26 de noviembre a fin de Semana Santa.</li>
+        <li>Nochevieja, 150 €. Cama supletoria, 12 € la noche desde la 5.ª persona.</li>
+        <li>Mínimo 2 noches.</li>
+        <li>El Salao es el de 4 plazas; La Panera y El Capitán, de 4 a 5.</li>
+      </ul>
+      <p>Todo a confirmar con la casa.</p>
+    </details>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<section class="opiniones" id="opiniones" aria-labelledby="opi-tit">
+  <div class="envoltura opiniones__in">
+    <h2 class="vh" id="opi-tit">Opiniones</h2>
+    <figure class="opiniones__grande" data-aparece>
+      <blockquote><p>«La propietaria muy atenta, hasta te recibe con unos dulces.»</p></blockquote>
+      <figcaption>En Google</figcaption>
+    </figure>
+    <div class="opiniones__resto">
+      <figure data-aparece>
+        <blockquote><p>«Lugar encantador y la dueña muy amable, muy agradecida por el trato recibido.»</p></blockquote>
+        <figcaption>En Google</figcaption>
+      </figure>
+      <figure data-aparece>
+        <blockquote><p>«Excelente atención por parte de los propietarios, muy atentos en todo momento.»</p></blockquote>
+        <figcaption>En Google</figcaption>
+      </figure>
+      <ul class="notas" data-aparece>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Apartamentos%20Casa%20Mar%C3%ADa%20Juan%C3%ADn%20Collanzo" rel="noopener" target="_blank"><b>4,9</b><span>de 5 en Google, con 56 reseñas</span></a></li>
+        <li><a href="https://www.booking.com/searchresults.es.html?ss=Casa%20Mar%C3%ADa%20Juan%C3%ADn%20Collanzo" rel="noopener" target="_blank"><b>9,6</b><span>de 10 en Booking, con 66 comentarios</span></a></li>
+      </ul>
+      <p class="notas__fecha">Notas a 24 de noviembre de 2026.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EL ENTORNO -->
+<section class="entorno" id="entorno" aria-labelledby="entorno-tit">
+  <div class="envoltura">
+    <h2 class="titular" id="entorno-tit" data-aparece>Alrededor, <em>el Alto Aller</em></h2>
+  </div>
+  <figure class="entorno__monte">
+    <div class="entorno__marco">
+      <picture>
+        <source type="image/avif" srcset="img/monte-banda-800.avif 800w, img/monte-banda-1200.avif 1200w" sizes="(min-width: 1240px) 1200px, calc(100vw - 2.5rem)">
+        <source type="image/webp" srcset="img/monte-banda-800.webp 800w, img/monte-banda-1200.webp 1200w" sizes="(min-width: 1240px) 1200px, calc(100vw - 2.5rem)">
+        <img src="img/monte-banda-1200.jpg" srcset="img/monte-banda-800.jpg 800w, img/monte-banda-1200.jpg 1200w" sizes="(min-width: 1240px) 1200px, calc(100vw - 2.5rem)" width="1200" height="720" alt="Las peñas del Alto Aller sobre un valle de bosque y prados, con luz de primera hora" loading="lazy">
+      </picture>
+    </div>
+    <figcaption>El monte sobre el valle, a primera hora.</figcaption>
+  </figure>
+  <div class="envoltura">
+    <ul class="entorno__lista">
+      <li data-aparece>
+        <h3>Nieve</h3>
+        <p>Fuentes de Invierno y San Isidro, a veinte minutos en coche. En casa hay guardaesquís y calientabotas.</p>
+      </li>
+      <li data-aparece>
+        <h3>Rutas</h3>
+        <p>A pie, en bici o a caballo, algunas aptas para niños: la Vía Carisa, la Ruta de les Branes, el Picu Torres o el tejo de Santibanes de la Fuente.</p>
+      </li>
+      <li data-aparece>
+        <h3>Río</h3>
+        <p>Uno de los cotos de pesca más importantes del norte, desde Collanzo hasta el puente de Levinco. En verano, baños en los pozos del río San Isidro.</p>
+      </li>
+      <li data-aparece>
+        <h3>Otoño, y más</h3>
+        <p>En otoño, la berrea de los venados. Además, parapente en Cotobello, escalada en Pelúgano y Cuevas, y la historia minera de Bustiello.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- CÓMO LLEGAR -->
+<section class="llegar" id="llegar" aria-labelledby="llegar-tit">
+  <div class="envoltura llegar__in">
+    <div class="llegar__texto">
+      <h2 class="titular" id="llegar-tit">Cómo llegar</h2>
+      <address class="llegar__dir">Ctra. General 48<br>33680 Collanzo (Aller), Asturias</address>
+      <h3>En coche</h3>
+      <p>Por la A-66, salida 97 (Ujo-Moreda), y luego 20 km por la AS-112 hacia Moreda y el puerto de San Isidro. Desde la meseta, por el puerto de San Isidro (AS-253).</p>
+      <h3>En tren y autobús</h3>
+      <p>Hay tren (Feve) y autobús (Alsa) a Oviedo y Gijón, y transporte público a menos de 500 m de la casa.</p>
+    </div>
+    <div class="llegar__min">
+      <h3>En coche, desde la casa</h3>
+      <ul class="minutos">
+        <li><span>Estación de San Isidro</span><b>20 min</b></li>
+        <li><span>Fuentes de Invierno</span><b>21 min</b></li>
+        <li><span>Mieres</span><b>29 min</b></li>
+        <li><span>Oviedo</span><b>42 min</b></li>
+        <li><span>Gijón</span><b>55 min</b></li>
+        <li><span>Aeropuerto de Asturias</span><b>71 min</b></li>
+        <li><span>León</span><b>98 min</b></li>
+      </ul>
+      <p class="fino">Calculado con OSRM sobre OpenStreetMap, sin tráfico, nieve ni cadenas. Orientativo.</p>
+    </div>
+    <div class="mapa" id="mapa">
+      <button type="button" class="mapa__pedir" id="mapa-btn" data-map-src="https://www.google.com/maps?q=Apartamentos+Casa+Mar%C3%ADa+Juan%C3%ADn,+Ctra.+General+48,+33680+Collanzo,+Asturias&amp;output=embed">
+        <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28s-8-8.5-8-14a8 8 0 0 1 16 0c0 5.5-8 14-8 14z"/><circle cx="16" cy="14" r="3"/></svg>
+        <span class="mapa__txt">Ver el mapa</span>
+        <span class="mapa__nota">Se carga desde Google Maps, que puede usar sus cookies.</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie" id="pie">
+  <div class="envoltura">
+    <p class="pie__despedida">Hasta pronto, <em>en Collanzo</em>.</p>
+    <div class="pie__rejilla">
+      <div class="pie__tel">
+        <p class="pie__eti">Para reservar o preguntar</p>
+        <p><a class="pie__grande" href="tel:+34669750209">669 75 02 09</a></p>
+        <p>Fijo: <a href="tel:+34985487417">985 487 417</a></p>
+      </div>
+      <div class="pie__dir">
+        <p class="pie__eti">Dónde</p>
+        <p>Ctra. General 48<br>33680 Collanzo (Aller), Asturias</p>
+        <p>Apartamentos turísticos, 2 llaves · AT0510</p>
+      </div>
+      <figure class="pie__marca">
+        <img src="../marca/logo-original.png" width="195" height="84" alt="El logotipo de siempre de Casa María Juanín: el dibujo de la fachada y su nombre con dos llaves" loading="lazy">
+        <figcaption>Su marca de siempre.</figcaption>
+      </figure>
+    </div>
+    <nav class="pie__legal" aria-label="Información legal">
+      <a href="../aviso-legal.html">Aviso legal</a>
+      <a href="../privacidad.html">Privacidad</a>
+      <a href="../cookies.html">Cookies</a>
+      <a href="../accesibilidad.html">Accesibilidad</a>
+      <button type="button" class="enlace-boton" id="abrir-cookies">Preferencias de cookies</button>
+    </nav>
+  </div>
+</footer>
+
+<!-- Visor de fotos: abre por NOMBRE de fichero -->
+<dialog class="visor" id="visor" aria-labelledby="visor-tit">
+  <div class="visor__in">
+    <p class="visor__tit" id="visor-tit"></p>
+    <img id="visor-img" alt="" width="800" height="600">
+    <p class="visor__pie" id="visor-pie"></p>
+    <div class="visor__botones">
+      <button type="button" class="visor__nav" id="visor-ant" aria-label="Foto anterior">‹</button>
+      <span class="visor__cuenta" id="visor-cuenta" aria-live="polite"></span>
+      <button type="button" class="visor__nav" id="visor-sig" aria-label="Foto siguiente">›</button>
+    </div>
+    <button type="button" class="visor__cerrar" id="visor-cerrar">Cerrar</button>
+  </div>
+</dialog>
+
+<!-- Aviso de cookies -->
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Esta web no usa cookies de análisis ni de publicidad. Solo guarda en tu navegador que has visto este aviso. El mapa de Google se carga solo si lo pides. <a href="../cookies.html">Más información</a>.</p>
+  <button type="button" class="btn btn--lleno" id="ck-si">Entendido</button>
+</div>
+
+<!-- MANDO DE MAQUETA (no viaja al cliente; ver README, «Receta de borrado») -->
+<div class="mando" id="mando" hidden>
+  <div role="group" aria-label="Versión">
+    <span class="mando__eti">Versión</span>
+    <button type="button" data-version="casa" aria-pressed="true">Como en casa</button>
+    <button type="button" data-version="sobria" aria-pressed="false">Sobria</button>
+  </div>
+  <div role="group" aria-label="Color">
+    <span class="mando__eti">Color</span>
+    <button type="button" data-color="prado" aria-pressed="true">Prado</button>
+    <button type="button" data-color="teja" aria-pressed="false">Teja</button>
+    <button type="button" data-color="galeria" aria-pressed="false">Galería</button>
+  </div>
+</div>
+<!-- fin del MANDO DE MAQUETA -->
+</body>
+</html>
