@@ -1,0 +1,85 @@
+/* Casa María Juanín · E · la maqueta (agente Mundo 3D): el hueco fijo detrás del contenido, su póster, el plan B
+   (el valle desde arriba + la casa en sección), el 3D y los rótulos proyectados. Solo LEE las variables de la Web
+   (--fondo, --superficie, --texto, --texto-suave, --ladrillo, --galeria, --crema, --linea, --letra-*). */
+
+.mundo.mundo--montado { touch-action: pan-y; background: var(--mundo-fondo-b, var(--fondo)); }
+.mundo-fondo { position: absolute; inset: 0; background: linear-gradient(180deg, var(--mundo-fondo-a, var(--fondo)) 0%, var(--mundo-fondo-b, var(--fondo)) 70%); }
+.mundo--sobre { cursor: pointer; }
+
+/* el póster: el tablero plano desde arriba (img/mundo/poster-*.webp); se va cuando llega el plan B o el 3D */
+.mundo-poster, .mundo-poster img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mundo-poster img { object-fit: cover; object-position: 50% 50%; max-width: none; }
+.mundo-poster { transition: opacity .9s ease; }
+.mundo--planb-listo .mundo-poster, .mundo--3d-listo .mundo-poster { opacity: 0; }
+
+/* el plan B: dos láminas (el valle y Collanzo) que se mueven, escalan y giran con el recorrido */
+.mundo-planb { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .9s ease; transform-origin: 50% 46%; }
+.mundo--planb-listo .mundo-planb { opacity: 1; }
+.pb-lamina { position: absolute; left: 0; top: 0; transform-origin: 0 0; isolation: isolate; box-shadow: 0 0 0 3px #D3CEC3; }
+.pb-lamina[hidden] { display: none; }
+.pb-plano, .pb-relieve, .pb-lamina .pb-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; max-width: none; }
+.pb-relieve { mix-blend-mode: multiply; image-rendering: auto; }
+.pb-svg { overflow: visible; }                       /* base.css limita los svg a 100 %: aquí la lámina manda (trampa de Apartantiguo) */
+.pb-t { fill: #F6F4EF; stroke: #B9B3A8; stroke-width: .25; }
+.pb-sombra { fill: #23293A; fill-opacity: var(--pb-sombra, .22); }
+.pb-casa { fill: var(--crema, #E9D9B6); stroke: var(--ladrillo, #945F54); stroke-width: .9; }
+.pb-punto { fill: var(--ladrillo, #945F54); stroke: var(--superficie, #F8F7F3); stroke-width: 30; }
+.pb-luz { fill: #FFD59A; opacity: calc(var(--pb-luces, 0) * .6); mix-blend-mode: screen; }
+.pb-ruta { fill: none; stroke: var(--galeria, #204781); stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.pb-anillo { fill: none; stroke: var(--galeria, #204781); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.pb-noche { position: absolute; inset: 0; background: #0E1830; opacity: var(--pb-noche, 0); mix-blend-mode: multiply; pointer-events: none; }
+
+/* la casa en sección (plan B, paradas 2.x): el alzado de la fachada partido por plantas */
+.pb-seccion { position: absolute; left: 0; top: 0; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s linear .4s; pointer-events: none; }
+.pb-seccion.es-visto { opacity: 1; visibility: visible; transition: opacity .4s ease, visibility 0s; }
+.pb-seccion__svg { width: 100%; height: 100%; display: block; overflow: visible; max-width: none; }
+.pb-seccion__suelo { stroke: var(--texto, #1C2333); stroke-width: .08; }
+.pb-planta { transition: transform .1s linear; }
+.pb-planta__luz { fill: #FFD7A0; opacity: calc(var(--luz, 0) * .9); }
+.pb-planta rect:not(.pb-planta__luz):not(.pb-forjado) { opacity: calc(1 - var(--luz, 0) * .25); }
+.pb-forjado { fill: #F6F4EF; stroke: var(--texto, #1C2333); stroke-width: .05; }
+.pb-ventana { filter: brightness(calc(1 + var(--noche, 0) * 2.2)); }
+
+/* el 3D */
+.mundo-3d { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
+.mundo--3d-listo .mundo-3d { opacity: 1; }
+.mundo-lienzo { display: block; width: 100%; height: 100%; }
+
+/* rótulos proyectados (HTML: nítidos). El ancla es la punta del palo; la cartela va encima, centrada */
+.mundo-rotulos { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.mundo-rotulo { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+.mundo-rotulo.es-visto { opacity: 1; visibility: visible; transition: opacity .35s ease, visibility 0s; }
+.mundo-rotulo__caja { position: absolute; left: var(--desvio, 0px); bottom: 0; display: block; transform: translate(-50%, 10px); padding: 5px 9px 6px; background: var(--superficie, #F8F7F3); color: var(--texto, #1C2333); border: 1.5px solid var(--texto, #1C2333); box-shadow: 0 3px 0 var(--canto, #D3CFC4); font: 600 .82rem/1.15 var(--letra-texto); white-space: nowrap; transition: transform .5s var(--curva, cubic-bezier(.2, .8, .2, 1)); }
+.mundo-rotulo.es-visto .mundo-rotulo__caja { transform: translate(-50%, 0); }
+.mundo-rotulo__caja b { display: block; font-weight: 650; }
+.mundo-rotulo__caja > span { display: block; margin-top: 2px; font: 500 .74rem/1.2 var(--letra-cifras, var(--letra-texto)); color: var(--texto-suave, #4B5162); }
+.mundo-rotulo__palo { position: absolute; left: -.75px; top: 0; width: 1.5px; height: var(--palo, 0); background: var(--texto, #1C2333); transform-origin: 50% 100%; transform: scaleY(0); transition: transform .5s var(--curva, cubic-bezier(.2, .8, .2, 1)); }
+.mundo-rotulo.es-visto .mundo-rotulo__palo { transform: scaleY(1); }
+.mundo-rotulo--casa .mundo-rotulo__caja { background: var(--crema, #E9D9B6); border-color: var(--ladrillo, #945F54); box-shadow: 0 3px 0 var(--ladrillo, #945F54); }
+.mundo-rotulo--casa .mundo-rotulo__palo { background: var(--ladrillo, #945F54); }
+.mundo-rotulo--planta .mundo-rotulo__caja { background: #FFF3DF; border-color: var(--ladrillo, #945F54); }
+.mundo-rotulo--sitio .mundo-rotulo__caja { border-color: var(--galeria, #204781); }
+.mundo-rotulo--sitio .mundo-rotulo__palo { background: var(--galeria, #204781); }
+.mundo-rotulo--ref .mundo-rotulo__caja { font-weight: 500; padding: 3px 7px 4px; }
+
+/* el cielo de ahora, en una línea (arriba a la derecha; abajo están el botón de vista y el selector de propuestas) */
+.mundo-nota { position: absolute; right: max(12px, var(--margen, 16px)); top: calc(var(--cabecera, 64px) + 10px); margin: 0; padding: 3px 8px; background: var(--superficie, #F8F7F3); color: var(--texto-suave, #4B5162); font: 500 .74rem/1.2 var(--letra-texto); pointer-events: none; }
+.mundo-nota:empty { display: none; }
+html[data-zona="hoja"] .mundo-nota { visibility: hidden; }
+
+/* ?fps */
+.mundo-fps { position: absolute; left: 8px; top: calc(var(--cabecera, 64px) + 8px); z-index: 2; margin: 0; padding: 6px 8px; background: rgba(255, 255, 255, .9); color: #111; font: 11px/1.35 ui-monospace, Consolas, monospace; white-space: pre; pointer-events: none; }
+
+/* Sobria y movimiento reducido: los rótulos aparecen sin levantarse */
+.densidad-sobria .mundo-rotulo__caja, .densidad-sobria .mundo-rotulo__palo, .densidad-sobria .mundo-rotulo { transition: none; }
+.densidad-sobria .mundo-rotulo__caja { transform: translate(-50%, 0); }
+.densidad-sobria .mundo-rotulo__palo { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mundo-poster, .mundo-planb, .mundo-3d, .mundo-rotulo, .mundo-rotulo__caja, .mundo-rotulo__palo, .pb-seccion, .pb-planta { transition: none; }
+  .mundo-rotulo__caja { transform: translate(-50%, 0); }
+  .mundo-rotulo__palo { transform: none; }
+}
+@media (max-width: 759px) {
+  .mundo-rotulo__caja { font-size: .76rem; padding: 4px 7px 5px; }
+  .mundo-rotulo__caja > span { font-size: .7rem; }
+}

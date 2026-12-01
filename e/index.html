@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Propuesta E «La casa en maqueta» para Apartamentos Casa María Juanín (Collanzo, Aller). Maqueta local, sin publicar.
+     Se edita este index.src.html; index.html lo genera construir.mjs. Web (este fichero) + Mundo (js/mundo.js, el 3D). -->
+<title>Casa María Juanín · Tres apartamentos en Collanzo, Alto Aller</title>
+<meta name="description" content="Apartamentos Casa María Juanín: tres apartamentos turísticos en el antiguo ultramarinos de la familia, en Collanzo (Aller), a veinte minutos de Fuentes de Invierno y San Isidro.">
+<meta property="og:title" content="Casa María Juanín · La casa en maqueta">
+<meta property="og:description" content="Tres apartamentos en el antiguo ultramarinos de la familia, en Collanzo, Alto Aller.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="../img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ECEAE4">
+<!-- script bloqueante: clase «js», window.Juanin, entrar siempre arriba (checklist 12), ?sin-webgl, ?ligera y el mando -->
+<script>
+(function (d, w) {
+  var h = d.documentElement;
+  h.classList.add('js');
+  w.Juanin = w.Juanin || {};
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  if (!location.hash) w.scrollTo(0, 0);
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has('sin-webgl')) h.classList.add('sin-webgl');
+    if (q.has('ligera')) h.classList.add('ligera');
+    if (!w.matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('con-movimiento');
+    // MANDO DE MAQUETA (no viaja al cliente): solo con ?revision; la elección va en la dirección, no se guarda
+    if (q.has('revision')) {
+      h.classList.add('revision');
+      if (q.get('densidad') === 'sobria') h.classList.add('densidad-sobria');
+      if (/^(ladrillo|monte)$/.test(q.get('color') || '')) h.classList.add('color-' + q.get('color'));
+    }
+    // fin del MANDO DE MAQUETA
+  } catch (e) {}
+})(document, window);
+</script>
+<link rel="preload" href="fuentes/suse-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css?v=af418821">
+<link rel="stylesheet" href="css/estilos.css?v=880626cc">
+<link rel="stylesheet" href="css/mundo.css?v=e7ddbebb">
+<link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../marca/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<!-- Iconos: Phosphor Icons «light» (MIT, phosphoricons.com). Sprite generado por scripts/iconos.mjs: no editar a mano. -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
+<symbol id="i-salon" viewBox="0 0 256 256"><path d="M238,107.37V72a14,14,0,0,0-14-14H32A14,14,0,0,0,18,72v35.37A14,14,0,0,0,10,120v48a14,14,0,0,0,14,14H34v18a6,6,0,0,0,12,0V182H210v18a6,6,0,0,0,12,0V182h10a14,14,0,0,0,14-14V120A14,14,0,0,0,238,107.37ZM226,72v34H216a14,14,0,0,0-14,14v18H134V70h90A2,2,0,0,1,226,72ZM32,70h90v68H54V120a14,14,0,0,0-14-14H30V72A2,2,0,0,1,32,70Zm202,98a2,2,0,0,1-2,2H24a2,2,0,0,1-2-2V120a2,2,0,0,1,2-2H40a2,2,0,0,1,2,2v24a6,6,0,0,0,6,6H208a6,6,0,0,0,6-6V120a2,2,0,0,1,2-2h16a2,2,0,0,1,2,2Z"/></symbol>
+<symbol id="i-cocina" viewBox="0 0 256 256"><path d="M90,48V16a6,6,0,0,1,12,0V48a6,6,0,0,1-12,0Zm38,6a6,6,0,0,0,6-6V16a6,6,0,0,0-12,0V48A6,6,0,0,0,128,54Zm32,0a6,6,0,0,0,6-6V16a6,6,0,0,0-12,0V48A6,6,0,0,0,160,54Zm91.6,46.8L222,123v61a30,30,0,0,1-30,30H64a30,30,0,0,1-30-30V123L4.4,100.8a6,6,0,0,1,7.2-9.6L34,108V80a6,6,0,0,1,6-6H216a6,6,0,0,1,6,6v28l22.4-16.8a6,6,0,0,1,7.2,9.6ZM210,86H46v98a18,18,0,0,0,18,18H192a18,18,0,0,0,18-18Z"/></symbol>
+<symbol id="i-ducha" viewBox="0 0 256 256"><path d="M62,236a10,10,0,1,1-10-10A10,10,0,0,1,62,236Zm22-42a10,10,0,1,0,10,10A10,10,0,0,0,84,194Zm-64,0a10,10,0,1,0,10,10A10,10,0,0,0,20,194Zm32-32a10,10,0,1,0,10,10A10,10,0,0,0,52,162ZM254,40a6,6,0,0,1-6,6H218.49l-28.9,28.89L167.83,202.32a14,14,0,0,1-23.71,7.57l-98-98a14,14,0,0,1,7.6-23.71l127.4-21.76,30.65-30.65A6,6,0,0,1,216,34h32A6,6,0,0,1,254,40ZM176.66,79.34,55.7,100a2,2,0,0,0-1.11,3.39l98,98a2,2,0,0,0,3.39-1.09Z"/></symbol>
+<symbol id="i-calefaccion" viewBox="0 0 256 256"><path d="M134,154.6V88a6,6,0,0,0-12,0v66.6a30,30,0,1,0,12,0ZM128,202a18,18,0,1,1,18-18A18,18,0,0,1,128,202Zm38-67V48a38,38,0,0,0-76,0v87a62,62,0,1,0,76,0Zm-38,99a50,50,0,0,1-28.57-91A6,6,0,0,0,102,138V48a26,26,0,0,1,52,0v90a6,6,0,0,0,2.57,4.92A50,50,0,0,1,128,234Z"/></symbol>
+<symbol id="i-tv" viewBox="0 0 256 256"><path d="M216,66H142.48l37.76-37.76a6,6,0,0,0-8.48-8.48L128,63.51,84.24,19.76a6,6,0,1,0-8.48,8.48L113.52,66H40A14,14,0,0,0,26,80V200a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V80A14,14,0,0,0,216,66Zm2,134a2,2,0,0,1-2,2H40a2,2,0,0,1-2-2V80a2,2,0,0,1,2-2H216a2,2,0,0,1,2,2Z"/></symbol>
+<symbol id="i-juegos" viewBox="0 0 256 256"><path d="M219.21,160.24a6,6,0,0,0-5.78-.35,22,22,0,1,1-11.05-41.83,22.15,22.15,0,0,1,11.05,2.06A6,6,0,0,0,222,114.7V72a14,14,0,0,0-14-14H169.48a35,35,0,0,0,.52-6,34.1,34.1,0,0,0-10.73-24.78,33.64,33.64,0,0,0-25.45-9.15A34,34,0,0,0,102.54,58H64A14,14,0,0,0,50,72v34.53a34,34,0,0,0-30.79,10.2,34,34,0,0,0,22.31,57.18,34.34,34.34,0,0,0,8.48-.44V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V165.31A6,6,0,0,0,219.21,160.24ZM210,208a2,2,0,0,1-2,2H64a2,2,0,0,1-2-2V165.31a6,6,0,0,0-6-6,5.92,5.92,0,0,0-2.57.58,22,22,0,0,1-31.38-18.46,22,22,0,0,1,31.38-21.31A6,6,0,0,0,62,114.7V72a2,2,0,0,1,2-2h46.69a6,6,0,0,0,5.42-8.57,22.25,22.25,0,0,1-2-11,22,22,0,1,1,41.83,11A6,6,0,0,0,161.3,70H208a2,2,0,0,1,2,2v34.54a34,34,0,0,0-39.93,31.28,33.71,33.71,0,0,0,9.14,25.45A34.15,34.15,0,0,0,210,173.48Z"/></symbol>
+<symbol id="i-telefono" viewBox="0 0 256 256"><path d="M221.59,160.3l-47.24-21.17a14,14,0,0,0-13.28,1.22,4.81,4.81,0,0,0-.56.42l-24.69,21a1.88,1.88,0,0,1-1.68.06c-15.87-7.66-32.31-24-40-39.65a1.91,1.91,0,0,1,0-1.68l21.07-25a6.13,6.13,0,0,0,.42-.58,14,14,0,0,0,1.12-13.27L95.73,34.49a14,14,0,0,0-14.56-8.38A54.24,54.24,0,0,0,34,80c0,78.3,63.7,142,142,142a54.25,54.25,0,0,0,53.89-47.17A14,14,0,0,0,221.59,160.3ZM176,210C104.32,210,46,151.68,46,80A42.23,42.23,0,0,1,82.67,38h.23a2,2,0,0,1,1.84,1.31l21.1,47.11a2,2,0,0,1,0,1.67L84.73,113.15a4.73,4.73,0,0,0-.43.57,14,14,0,0,0-.91,13.73c8.87,18.16,27.17,36.32,45.53,45.19a14,14,0,0,0,13.77-1c.19-.13.38-.27.56-.42l24.68-21a1.92,1.92,0,0,1,1.6-.1l47.25,21.17a2,2,0,0,1,1.21,2A42.24,42.24,0,0,1,176,210Z"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 256 256"><path d="M138,204a10,10,0,1,1-10-10A10,10,0,0,1,138,204ZM235.81,88.55a170,170,0,0,0-215.62,0,6,6,0,1,0,7.62,9.27,158,158,0,0,1,200.38,0,6,6,0,1,0,7.62-9.27Zm-32.08,35.79a122,122,0,0,0-151.46,0,6,6,0,0,0,7.46,9.41,110,110,0,0,1,136.54,0A6,6,0,0,0,200,135a6,6,0,0,0,3.73-10.7Zm-32.2,35.81a74,74,0,0,0-87.06,0,6,6,0,0,0,7.06,9.7,62,62,0,0,1,72.94,0,6,6,0,0,0,8.38-1.32A6,6,0,0,0,171.53,160.15Z"/></symbol>
+<symbol id="i-cama" viewBox="0 0 256 256"><path d="M216,74H30V48a6,6,0,0,0-12,0V208a6,6,0,0,0,12,0V174H242v34a6,6,0,0,0,12,0V112A38,38,0,0,0,216,74ZM30,86h76v76H30Zm88,76V86h98a26,26,0,0,1,26,26v50Z"/></symbol>
+<symbol id="i-cuna" viewBox="0 0 256 256"><path d="M92,138a10,10,0,1,1,10-10A10,10,0,0,1,92,138Zm72-20a10,10,0,1,0,10,10A10,10,0,0,0,164,118Zm-11.2,44.92a47,47,0,0,1-49.6,0,6,6,0,0,0-6.4,10.16,59,59,0,0,0,62.4,0,6,6,0,1,0-6.4-10.16ZM230,128A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90.11,90.11,0,0,0-87.07-89.95C118.3,55.23,118,71.85,118,72a10,10,0,0,0,20,0,6,6,0,0,1,12,0,22,22,0,0,1-44,0c0-.75.15-15.82,10.14-33.22A90,90,0,1,0,218,128Z"/></symbol>
+<symbol id="i-biberon" viewBox="0 0 256 256"><path d="M160,34h-8a14,14,0,0,0-14,14v58H53.52A38.05,38.05,0,0,0,16,74a6,6,0,0,0,0,12,26,26,0,0,1,26,26,78.09,78.09,0,0,0,78,78h40a78,78,0,0,0,0-156Zm65.71,72H161.1l47.82-38.25A65.66,65.66,0,0,1,225.71,106ZM152,46h8a65.67,65.67,0,0,1,40,13.53l-50,40V48A2,2,0,0,1,152,46Zm8,132H120a66.09,66.09,0,0,1-65.73-60H225.73A66.09,66.09,0,0,1,160,178Zm-58,46a14,14,0,1,1-14-14A14,14,0,0,1,102,224Zm104,0a14,14,0,1,1-14-14A14,14,0,0,1,206,224Z"/></symbol>
+<symbol id="i-ropa" viewBox="0 0 256 256"><path d="M246.64,63,194.87,34.74A5.93,5.93,0,0,0,192,34H160a6,6,0,0,0-6,6,26,26,0,0,1-52,0,6,6,0,0,0-6-6H64a5.93,5.93,0,0,0-2.88.74L9.36,63A13.77,13.77,0,0,0,3.58,81.55l19.28,36.81A14.38,14.38,0,0,0,35.67,126H58v82a14,14,0,0,0,14,14H184a14,14,0,0,0,14-14V126h22.34a14.38,14.38,0,0,0,12.81-7.64l19.28-36.81A13.77,13.77,0,0,0,246.64,63Zm-211,51a2.42,2.42,0,0,1-2.18-1.21L14.21,76a1.82,1.82,0,0,1,.9-2.47L58,50.11V114ZM186,208a2,2,0,0,1-2,2H72a2,2,0,0,1-2-2V46H90.48a38,38,0,0,0,75,0H186Zm55.8-132-19.28,36.8a2.42,2.42,0,0,1-2.18,1.21H198V50.11l42.9,23.4A1.83,1.83,0,0,1,241.79,76Z"/></symbol>
+<symbol id="i-lavadora" viewBox="0 0 256 256"><path d="M208,34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34Zm2,174a2,2,0,0,1-2,2H48a2,2,0,0,1-2-2V48a2,2,0,0,1,2-2H208a2,2,0,0,1,2,2ZM128,66a62,62,0,1,0,62,62A62.07,62.07,0,0,0,128,66Zm0,112a50,50,0,1,1,50-50A50.06,50.06,0,0,1,128,178ZM198,68a10,10,0,1,1-10-10A10,10,0,0,1,198,68Zm-73.76,48.24-16,16a6,6,0,0,1-8.48-8.48l16-16a6,6,0,0,1,8.48,8.48Zm32-.48a6,6,0,0,1,0,8.48l-32,32a6,6,0,0,1-8.48-8.48l32-32A6,6,0,0,1,156.24,115.76Z"/></symbol>
+<symbol id="i-secador" viewBox="0 0 256 256"><path d="M182,184a30,30,0,0,1-30,30c-12.9,0-25.36-8.38-29.63-19.92a6,6,0,0,1,11.26-4.16C136.13,196.69,144.2,202,152,202a18,18,0,0,0,0-36H40a6,6,0,0,1,0-12H152A30,30,0,0,1,182,184ZM150,72a30,30,0,0,0-30-30c-12.9,0-25.36,8.38-29.63,19.92a6,6,0,1,0,11.26,4.16C104.13,59.31,112.2,54,120,54a18,18,0,0,1,0,36H24a6,6,0,0,0,0,12h96A30,30,0,0,0,150,72Zm58,2c-12.9,0-25.36,8.38-29.63,19.92a6,6,0,1,0,11.26,4.16C192.13,91.31,200.2,86,208,86a18,18,0,0,1,0,36H32a6,6,0,0,0,0,12H208a30,30,0,0,0,0-60Z"/></symbol>
+<symbol id="i-esqui" viewBox="0 0 256 256"><path d="M172,86a26,26,0,1,0-26-26A26,26,0,0,0,172,86Zm0-40a14,14,0,1,1-14,14A14,14,0,0,1,172,46ZM38.32,85.76l111.47,32.51,6,6A6,6,0,0,0,160,126h40a6,6,0,0,0,0-12H162.49L132.24,83.75a6,6,0,0,0-8.48,0L112.59,94.92,41.68,74.24a6,6,0,1,0-3.36,11.52ZM128,96.48l4.14,4.14-6.41-1.87Zm107.33,106.1a67.79,67.79,0,0,1-56.7,8.69L22.32,165.75a6,6,0,1,1,3.36-11.52l77.13,22.46L132.55,147l-46.2-13.2a6,6,0,0,1,3.3-11.54l56,16a6,6,0,0,1,2.59,10L116,180.52l66,19.23a55.79,55.79,0,0,0,46.68-7.15,6,6,0,1,1,6.66,10Z"/></symbol>
+<symbol id="i-botas" viewBox="0 0 256 256"><path d="M192,114H158V56a14,14,0,0,0-14-14H32a6,6,0,0,0-5.6,8.15c9,23.44,11.13,76.92-.17,116.19A6.21,6.21,0,0,0,26,168v32a14,14,0,0,0,14,14H66.11a14,14,0,0,0,6.26-1.48L85,206.21a2,2,0,0,1,.9-.21h16.22a2,2,0,0,1,.9.21l12.62,6.31a14,14,0,0,0,6.26,1.48h28.22a14,14,0,0,0,6.26-1.48L169,206.21a2,2,0,0,1,.9-.21h16.22a2,2,0,0,1,.9.21l12.62,6.31a14,14,0,0,0,6.26,1.48H232a14,14,0,0,0,14-14V168A54.06,54.06,0,0,0,192,114ZM40.27,54H144a2,2,0,0,1,2,2V82H112a6,6,0,0,0,0,12h34v20H112a6,6,0,0,0,0,12h80a42.05,42.05,0,0,1,41.56,36H39.75C47.11,130.44,48.71,84.31,40.27,54ZM234,200a2,2,0,0,1-2,2H205.89a2,2,0,0,1-.9-.21l-12.62-6.31a14,14,0,0,0-6.26-1.48H169.89a14,14,0,0,0-6.26,1.48L151,201.79a2,2,0,0,1-.9.21H121.89a2,2,0,0,1-.9-.21l-12.62-6.31a14,14,0,0,0-6.26-1.48H85.89a14,14,0,0,0-6.26,1.48L67,201.79a2,2,0,0,1-.9.21H40a2,2,0,0,1-2-2V174H234Z"/></symbol>
+<symbol id="i-barbacoa" viewBox="0 0 256 256"><path d="M221.72,225.82a6,6,0,0,1-7.54,3.9L128,202.3,41.82,229.72a6,6,0,1,1-3.64-11.44l70-22.28-70-22.28a6,6,0,1,1,3.64-11.44L128,189.7l86.18-27.42a6,6,0,1,1,3.64,11.44l-70,22.28,70,22.28A6,6,0,0,1,221.72,225.82ZM70,108c0-46.81,52.62-79.73,54.86-81.11a6,6,0,0,1,6.28,0C133.38,28.27,186,61.19,186,108a58,58,0,0,1-116,0Zm58,46a18,18,0,0,0,18-18c0-15.48-12-27.43-18-32.44-6,5-18,17-18,32.44A18,18,0,0,0,128,154ZM82,108a45.93,45.93,0,0,0,17,35.67A29.87,29.87,0,0,1,98,136c0-26.9,25.58-44.27,26.67-45a6,6,0,0,1,6.66,0c1.09.72,26.67,18.09,26.67,45a29.87,29.87,0,0,1-1,7.67A45.93,45.93,0,0,0,174,108c0-34.06-35.15-61.22-46-68.78C117.15,46.78,82,73.93,82,108Z"/></symbol>
+<symbol id="i-jardin" viewBox="0 0 256 256"><path d="M245.63,48A6,6,0,0,0,240,42.37c-51-3-91.88,12.42-109.35,41.26-11.63,19.21-11.38,42.68.53,65a69.42,69.42,0,0,0-15.48,30.59L95.9,159.41c8.15-16.1,8.1-32.95-.32-46.85C82.77,91.41,53,80.07,15.9,82.27a6,6,0,0,0-5.63,5.64C8.09,125,19.41,154.77,40.56,167.58A43.75,43.75,0,0,0,63.44,174a53.17,53.17,0,0,0,24-6L114,194.48V224a6,6,0,0,0,12,0V194.51A57.55,57.55,0,0,1,139.76,157c11.21,5.93,22.72,8.91,33.82,8.91a58.9,58.9,0,0,0,30.79-8.57C233.21,139.89,248.63,99,245.63,48ZM46.78,157.31C30.47,147.44,21.39,124,22,94c30-.65,53.41,8.44,63.28,24.75,5.68,9.37,6.16,20.38,1.54,31.59L60.24,123.75a6,6,0,0,0-8.49,8.49l26.62,26.61C67.16,163.47,56.15,163,46.78,157.31Zm151.38-10.22c-14.74,8.92-32.14,9.18-49.67.9l55.76-55.75a6,6,0,0,0-8.49-8.49L140,139.51c-8.28-17.53-8-34.93.9-49.66,14.52-24,49.06-37.18,93-35.75C235.33,98,222.14,132.56,198.16,147.09Z"/></symbol>
+<symbol id="i-porche" viewBox="0 0 256 256"><path d="M240,210H222V131.17l5.76,5.76a6,6,0,0,0,8.48-8.49L137.9,30.09a14,14,0,0,0-19.8,0L19.76,128.44a6,6,0,0,0,8.48,8.49L34,131.17V210H16a6,6,0,0,0,0,12H240a6,6,0,0,0,0-12ZM46,119.17l80.58-80.59a2,2,0,0,1,2.84,0L210,119.17V210H158V152a6,6,0,0,0-6-6H104a6,6,0,0,0-6,6v58H46ZM146,210H110V158h36Z"/></symbol>
+<symbol id="i-lectura" viewBox="0 0 256 256"><path d="M232,50H160a38,38,0,0,0-32,17.55A38,38,0,0,0,96,50H24a6,6,0,0,0-6,6V200a6,6,0,0,0,6,6H96a26,26,0,0,1,26,26,6,6,0,0,0,12,0,26,26,0,0,1,26-26h72a6,6,0,0,0,6-6V56A6,6,0,0,0,232,50ZM96,194H30V62H96a26,26,0,0,1,26,26V204.31A37.86,37.86,0,0,0,96,194Zm130,0H160a37.87,37.87,0,0,0-26,10.32V88a26,26,0,0,1,26-26h66Z"/></symbol>
+<symbol id="i-limpieza" viewBox="0 0 256 256"><path d="M234.62,218.6C211.35,207.29,198,183,198,152V134.7a14,14,0,0,0-8.82-13l-24.89-9.83a10,10,0,0,1-5.59-13L180,45.9a26,26,0,0,0-15-34.33c-12.95-4.83-27.88,1.84-33.31,15l-21,53.11a10,10,0,0,1-13,5.61L72.37,75a13.9,13.9,0,0,0-15.2,3.19C36.49,99.42,26,124.26,26,152a109.53,109.53,0,0,0,30.62,76.16A6,6,0,0,0,61,230H232a6,6,0,0,0,2.62-11.4ZM65.77,86.52a2,2,0,0,1,2.12-.43l25.4,10.29a22,22,0,0,0,28.63-12.32l21-53c3-7.13,11-10.81,18-8.21a14,14,0,0,1,8,18.54l-21.36,53.1A22.05,22.05,0,0,0,159.86,123l24.88,9.83A2,2,0,0,1,186,134.7V152c0,1.34,0,2.65.08,4L52.74,102.61A110.07,110.07,0,0,1,65.77,86.52ZM114.33,218a89.6,89.6,0,0,1-25.5-43.5,6,6,0,1,0-11.62,3A102.87,102.87,0,0,0,97.81,218H63.56A97.56,97.56,0,0,1,38,152a87.42,87.42,0,0,1,8.71-38.86L187.35,169.4c3.15,19.92,11.77,36.66,25,48.6Z"/></symbol>
+<symbol id="i-recepcion" viewBox="0 0 256 256"><path d="M166,224a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h64A6,6,0,0,1,166,224Zm54.11-33a13.83,13.83,0,0,1-12.1,7H48a14,14,0,0,1-12.06-21.06C41.59,167.2,50,139.74,50,104a78,78,0,1,1,156,0c0,35.73,8.42,63.2,14.08,72.94A13.9,13.9,0,0,1,220.11,191Zm-10.41-8C202.13,170,194,139.68,194,104a66,66,0,1,0-132,0c0,35.69-8.14,66-15.71,79a2,2,0,0,0,0,2,1.9,1.9,0,0,0,1.7,1H208a1.9,1.9,0,0,0,1.7-1A2,2,0,0,0,209.7,183Z"/></symbol>
+<symbol id="i-llave" viewBox="0 0 256 256"><path d="M215.15,40.85A78,78,0,0,0,86.2,121.31l-56.1,56.1a13.94,13.94,0,0,0-4.1,9.9V216a14,14,0,0,0,14,14H72a6,6,0,0,0,6-6V206H96a6,6,0,0,0,6-6V182h18a6,6,0,0,0,4.24-1.76l10.45-10.44A77.59,77.59,0,0,0,160,174h.1A78,78,0,0,0,215.15,40.85ZM226,98.16c-1.12,35.16-30.67,63.8-65.88,63.84a65.93,65.93,0,0,1-24.51-4.67,6,6,0,0,0-6.64,1.26L117.51,170H96a6,6,0,0,0-6,6v18H72a6,6,0,0,0-6,6v18H40a2,2,0,0,1-2-2V187.31a2,2,0,0,1,.58-1.41l58.83-58.83a6,6,0,0,0,1.26-6.64A65.61,65.61,0,0,1,94,95.92C94,60.71,122.68,31.16,157.83,30A66,66,0,0,1,226,98.16ZM190,76a10,10,0,1,1-10-10A10,10,0,0,1,190,76Z"/></symbol>
+<symbol id="i-mascota" viewBox="0 0 256 256"><path d="M212,82a26,26,0,1,0,26,26A26,26,0,0,0,212,82Zm0,40a14,14,0,1,1,14-14A14,14,0,0,1,212,122ZM70,108a26,26,0,1,0-26,26A26,26,0,0,0,70,108ZM44,122a14,14,0,1,1,14-14A14,14,0,0,1,44,122ZM92,86A26,26,0,1,0,66,60,26,26,0,0,0,92,86Zm0-40A14,14,0,1,1,78,60,14,14,0,0,1,92,46Zm72,40a26,26,0,1,0-26-26A26,26,0,0,0,164,86Zm0-40a14,14,0,1,1-14,14A14,14,0,0,1,164,46Zm22.15,104.61a37.32,37.32,0,0,1-17.82-22.33,42,42,0,0,0-80.66,0A37.26,37.26,0,0,1,69.9,150.58,38,38,0,0,0,88,222a37.58,37.58,0,0,0,14.76-3,66.14,66.14,0,0,1,50.41,0A37.66,37.66,0,0,0,168,222a38,38,0,0,0,18.15-71.39ZM168,210a25.93,25.93,0,0,1-10.21-2.08,78.15,78.15,0,0,0-59.65,0A26,26,0,0,1,75.68,161.1a49.28,49.28,0,0,0,23.51-29.48,30,30,0,0,1,57.62,0,49.27,49.27,0,0,0,23.57,29.5A26,26,0,0,1,168,210Z"/></symbol>
+<symbol id="i-reloj" viewBox="0 0 256 256"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,192a90,90,0,1,1,90-90A90.1,90.1,0,0,1,128,218Zm62-90a6,6,0,0,1-6,6H128a6,6,0,0,1-6-6V72a6,6,0,0,1,12,0v50h50A6,6,0,0,1,190,128Z"/></symbol>
+<symbol id="i-calendario" viewBox="0 0 256 256"><path d="M208,34H182V24a6,6,0,0,0-12,0V34H86V24a6,6,0,0,0-12,0V34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM48,46H74V56a6,6,0,0,0,12,0V46h84V56a6,6,0,0,0,12,0V46h26a2,2,0,0,1,2,2V82H46V48A2,2,0,0,1,48,46ZM208,210H48a2,2,0,0,1-2-2V94H210V208A2,2,0,0,1,208,210Z"/></symbol>
+<symbol id="i-entrada" viewBox="0 0 256 256"><path d="M140.24,132.24l-40,40a6,6,0,0,1-8.48-8.48L121.51,134H24a6,6,0,0,1,0-12h97.51L91.76,92.24a6,6,0,0,1,8.48-8.48l40,40A6,6,0,0,1,140.24,132.24ZM200,34H136a6,6,0,0,0,0,12h58V210H136a6,6,0,0,0,0,12h64a6,6,0,0,0,6-6V40A6,6,0,0,0,200,34Z"/></symbol>
+<symbol id="i-salida" viewBox="0 0 256 256"><path d="M118,216a6,6,0,0,1-6,6H48a6,6,0,0,1-6-6V40a6,6,0,0,1,6-6h64a6,6,0,0,1,0,12H54V210h58A6,6,0,0,1,118,216Zm110.24-92.24-40-40a6,6,0,0,0-8.48,8.48L209.51,122H112a6,6,0,0,0,0,12h97.51l-29.75,29.76a6,6,0,1,0,8.48,8.48l40-40A6,6,0,0,0,228.24,123.76Z"/></symbol>
+<symbol id="i-tel" viewBox="0 0 256 256"><path d="M221.59,160.3l-47.24-21.17a14,14,0,0,0-13.28,1.22,4.81,4.81,0,0,0-.56.42l-24.69,21a1.88,1.88,0,0,1-1.68.06c-15.87-7.66-32.31-24-40-39.65a1.91,1.91,0,0,1,0-1.68l21.07-25a6.13,6.13,0,0,0,.42-.58,14,14,0,0,0,1.12-13.27L95.73,34.49a14,14,0,0,0-14.56-8.38A54.24,54.24,0,0,0,34,80c0,78.3,63.7,142,142,142a54.25,54.25,0,0,0,53.89-47.17A14,14,0,0,0,221.59,160.3ZM176,210C104.32,210,46,151.68,46,80A42.23,42.23,0,0,1,82.67,38h.23a2,2,0,0,1,1.84,1.31l21.1,47.11a2,2,0,0,1,0,1.67L84.73,113.15a4.73,4.73,0,0,0-.43.57,14,14,0,0,0-.91,13.73c8.87,18.16,27.17,36.32,45.53,45.19a14,14,0,0,0,13.77-1c.19-.13.38-.27.56-.42l24.68-21a1.92,1.92,0,0,1,1.6-.1l47.25,21.17a2,2,0,0,1,1.21,2A42.24,42.24,0,0,1,176,210Z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 256 256"><path d="M128,66a38,38,0,1,0,38,38A38,38,0,0,0,128,66Zm0,64a26,26,0,1,1,26-26A26,26,0,0,1,128,130Zm0-112a86.1,86.1,0,0,0-86,86c0,30.91,14.34,63.74,41.47,94.94a252.32,252.32,0,0,0,41.09,38,6,6,0,0,0,6.88,0,252.32,252.32,0,0,0,41.09-38c27.13-31.2,41.47-64,41.47-94.94A86.1,86.1,0,0,0,128,18Zm0,206.51C113,212.93,54,163.62,54,104a74,74,0,0,1,148,0C202,163.62,143,212.93,128,224.51Z"/></symbol>
+<symbol id="i-mapa" viewBox="0 0 256 256"><path d="M227.69,51.27a6,6,0,0,0-5.15-1.09L160.7,65.64l-62-31a6,6,0,0,0-4.14-.45l-64,16A6,6,0,0,0,26,56V200a6,6,0,0,0,7.46,5.82L95.3,190.36l62,31a6,6,0,0,0,4.14.45l64-16A6,6,0,0,0,230,200V56A6,6,0,0,0,227.69,51.27ZM102,49.71l52,26V206.29l-52-26Zm-64,11,52-13V179.32l-52,13ZM218,195.32l-52,13V76.68l52-13Z"/></symbol>
+<symbol id="i-coche" viewBox="0 0 256 256"><path d="M240,106H227.9L199.59,42.31A14,14,0,0,0,186.8,34H69.2a14,14,0,0,0-12.79,8.31L28.1,106H16a6,6,0,0,0,0,12H26v82a14,14,0,0,0,14,14H64a14,14,0,0,0,14-14V182H178v18a14,14,0,0,0,14,14h24a14,14,0,0,0,14-14V118h10a6,6,0,0,0,0-12ZM67.37,47.19A2,2,0,0,1,69.2,46H186.8a2,2,0,0,1,1.83,1.19L214.77,106H41.23ZM218,200a2,2,0,0,1-2,2H192a2,2,0,0,1-2-2V176a6,6,0,0,0-6-6H72a6,6,0,0,0-6,6v24a2,2,0,0,1-2,2H40a2,2,0,0,1-2-2V118H218Z"/></symbol>
+<symbol id="i-tren" viewBox="0 0 256 256"><path d="M184,26H72A30,30,0,0,0,42,56V184a30,30,0,0,0,30,30H84L67.2,236.4a6,6,0,1,0,9.6,7.2L99,214h58l22.2,29.6a6,6,0,0,0,9.6-7.2L172,214h12a30,30,0,0,0,30-30V56A30,30,0,0,0,184,26ZM54,122V78h68v44Zm80-44h68v44H134ZM72,38H184a18,18,0,0,1,18,18V66H54V56A18,18,0,0,1,72,38ZM184,202H72a18,18,0,0,1-18-18V134H202v50A18,18,0,0,1,184,202Zm-2-30a10,10,0,1,1-10-10A10,10,0,0,1,182,172Zm-88,0a10,10,0,1,1-10-10A10,10,0,0,1,94,172Z"/></symbol>
+<symbol id="i-bus" viewBox="0 0 256 256"><path d="M184,34H72A30,30,0,0,0,42,64V208a14,14,0,0,0,14,14H80a14,14,0,0,0,14-14V190h68v18a14,14,0,0,0,14,14h24a14,14,0,0,0,14-14V64A30,30,0,0,0,184,34ZM54,178V118H202v60ZM54,78H202v28H54ZM72,46H184a18,18,0,0,1,18,18v2H54V64A18,18,0,0,1,72,46ZM82,208a2,2,0,0,1-2,2H56a2,2,0,0,1-2-2V190H82Zm118,2H176a2,2,0,0,1-2-2V190h28v18A2,2,0,0,1,200,210Zm-98-62a10,10,0,1,1-10-10A10,10,0,0,1,102,148Zm72,0a10,10,0,1,1-10-10A10,10,0,0,1,174,148Zm72-68v24a6,6,0,0,1-12,0V80a6,6,0,0,1,12,0ZM22,80v24a6,6,0,0,1-12,0V80a6,6,0,0,1,12,0Z"/></symbol>
+<symbol id="i-avion" viewBox="0 0 256 256"><path d="M234.68,130.63,158,92.29V48a30,30,0,0,0-60,0V92.29L21.32,130.63A6,6,0,0,0,18,136v32a6,6,0,0,0,7.18,5.88L98,159.32v22.19L83.76,195.76A6,6,0,0,0,82,200v32a6,6,0,0,0,8.23,5.57L128,222.46l37.77,15.11A6,6,0,0,0,174,232V200a6,6,0,0,0-1.76-4.24L158,181.51V159.32l72.82,14.56A6,6,0,0,0,238,168V136A6,6,0,0,0,234.68,130.63ZM226,160.68l-72.82-14.56A6,6,0,0,0,146,152v32a6,6,0,0,0,1.76,4.24L162,202.49v20.65l-31.77-12.71a6,6,0,0,0-4.46,0L94,223.14V202.49l14.24-14.25A6,6,0,0,0,110,184V152a6,6,0,0,0-7.18-5.88L30,160.68v-21l76.68-38.34A6,6,0,0,0,110,96V48a18,18,0,0,1,36,0V96a6,6,0,0,0,3.32,5.37L226,139.71Z"/></symbol>
+<symbol id="i-nieve" viewBox="0 0 256 256"><path d="M221.83,150.57a6,6,0,0,1-4.4,7.26l-26.62,6.54,7,26.08a6,6,0,0,1-4.24,7.35,6.4,6.4,0,0,1-1.55.2,6,6,0,0,1-5.8-4.45L178.27,164,134,138.39v51.13l22.24,22.24a6,6,0,1,1-8.48,8.48L128,200.49l-19.76,19.75a6,6,0,0,1-8.48-8.48L122,189.52V138.39L77.73,164l-7.93,29.6A6,6,0,0,1,64,198a6.4,6.4,0,0,1-1.55-.2,6,6,0,0,1-4.24-7.35l7-26.08-26.62-6.54a6,6,0,0,1,2.86-11.66l30.23,7.43L116,128,71.66,102.4l-30.23,7.43A5.88,5.88,0,0,1,40,110a6,6,0,0,1-1.43-11.83l26.62-6.54-7-26.08a6,6,0,1,1,11.59-3.1l7.93,29.6L122,117.61V66.48L99.76,44.24a6,6,0,0,1,8.48-8.48L128,55.51l19.76-19.75a6,6,0,0,1,8.48,8.48L134,66.48v51.13l44.27-25.56,7.93-29.6a6,6,0,1,1,11.59,3.1l-7,26.08,26.62,6.54A6,6,0,0,1,216,110a5.88,5.88,0,0,1-1.43-.17l-30.23-7.43L140,128l44.34,25.6,30.23-7.43A6,6,0,0,1,221.83,150.57Z"/></symbol>
+<symbol id="i-ruta" viewBox="0 0 256 256"><path d="M200,170a30.05,30.05,0,0,0-29.4,24H72a34,34,0,0,1,0-68h96a38,38,0,0,0,0-76H72a6,6,0,0,0,0,12h96a26,26,0,0,1,0,52H72a46,46,0,0,0,0,92h98.6A30,30,0,1,0,200,170Zm0,48a18,18,0,1,1,18-18A18,18,0,0,1,200,218Z"/></symbol>
+<symbol id="i-pesca" viewBox="0 0 256 256"><path d="M166,76a10,10,0,1,1-10-10A10,10,0,0,1,166,76Zm42.38,77.9c-14.79,20.44-36.84,34.22-65.53,41-20.5,4.81-44.58,6-72,3.68q2.43,19,7.07,40.15a6,6,0,0,1-4.58,7.15,6.29,6.29,0,0,1-1.29.14,6,6,0,0,1-5.85-4.72q-5.07-23.13-7.57-44-20.8-2.51-43.94-7.57A6,6,0,1,1,17.29,178q21.14,4.63,40.12,7.07c-2.35-27.36-1.13-51.41,3.69-71.9C67.84,84.49,81.61,62.44,102,47.64c47.55-34.44,116.31-18,120-15.81a5.93,5.93,0,0,1,2.11,2.11C226.34,37.63,242.81,106.33,208.37,153.91Zm-17.94,2.69a110.06,110.06,0,0,1-91-91c-25.13,24.7-35.12,65.24-29.87,120.89C125.19,191.71,165.72,181.73,190.43,156.6ZM214.06,41.93c-12.78-2.84-65.42-12.17-103.69,14.52a97.92,97.92,0,0,0,89.16,89.17C226.21,107.37,216.89,54.72,214.06,41.93Z"/></symbol>
+<symbol id="i-monte" viewBox="0 0 256 256"><path d="M164,78a26,26,0,1,0-26-26A26,26,0,0,0,164,78Zm0-40a14,14,0,1,1-14,14A14,14,0,0,1,164,38Zm89.16,158.94L198.6,104.86a13.9,13.9,0,0,0-12-6.86h0a13.88,13.88,0,0,0-12,6.86l-27.88,47.05-46.56-79a14,14,0,0,0-24.13,0L2.83,197A6,6,0,0,0,8,206H248a6,6,0,0,0,5.16-9.06ZM86.27,79a2,2,0,0,1,3.46,0l25.34,43H60.93ZM18.5,194l35.36-60h68.29l19.3,32.77,0,0,16,27.2Zm152.93,0-17.85-30.29L184.83,111a2,2,0,0,1,1.72-1,1.93,1.93,0,0,1,1.72,1l49.2,83Z"/></symbol>
+<symbol id="i-hoja" viewBox="0 0 256 256"><path d="M221.45,40.19a6,6,0,0,0-5.64-5.64C140.43,30.11,80.14,52.71,54.53,95c-17.44,28.79-16.76,62.8,1.79,96.2L35.76,211.76a6,6,0,1,0,8.48,8.48L64.8,199.68c17.27,9.59,34.7,14.41,51.49,14.41A85.38,85.38,0,0,0,161,201.47C203.29,175.86,225.88,115.57,221.45,40.19Zm-66.66,151c-24.08,14.58-52.64,14.37-81.13-.39l90.59-90.59a6,6,0,0,0-8.48-8.48L65.18,182.34c-14.76-28.49-15-57-.39-81.13,22.68-37.43,76.63-57.8,145-54.95C212.59,114.58,192.22,168.54,154.79,191.21Z"/></symbol>
+<symbol id="i-ciudad" viewBox="0 0 256 256"><path d="M240,210H222V96a14,14,0,0,0-14-14H142V32a14,14,0,0,0-21.77-11.64l-80,53.33A14,14,0,0,0,34,85.34V210H16a6,6,0,0,0,0,12H240a6,6,0,0,0,0-12ZM208,94a2,2,0,0,1,2,2V210H142V94ZM46,85.34a2,2,0,0,1,.89-1.66l80-53.34A2,2,0,0,1,130,32V210H46ZM110,112v16a6,6,0,0,1-12,0V112a6,6,0,0,1,12,0Zm-32,0v16a6,6,0,0,1-12,0V112a6,6,0,0,1,12,0Zm0,56v16a6,6,0,0,1-12,0V168a6,6,0,0,1,12,0Zm32,0v16a6,6,0,0,1-12,0V168a6,6,0,0,1,12,0Z"/></symbol>
+<symbol id="i-fuera" viewBox="0 0 256 256"><path d="M222,104a6,6,0,0,1-12,0V54.49l-69.75,69.75a6,6,0,0,1-8.48-8.48L201.51,46H152a6,6,0,0,1,0-12h64a6,6,0,0,1,6,6Zm-38,26a6,6,0,0,0-6,6v72a2,2,0,0,1-2,2H48a2,2,0,0,1-2-2V80a2,2,0,0,1,2-2h72a6,6,0,0,0,0-12H48A14,14,0,0,0,34,80V208a14,14,0,0,0,14,14H176a14,14,0,0,0,14-14V136A6,6,0,0,0,184,130Z"/></symbol>
+<symbol id="i-cerrar" viewBox="0 0 256 256"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></symbol>
+<symbol id="i-flecha-izq" viewBox="0 0 256 256"><path d="M164.24,203.76a6,6,0,1,1-8.48,8.48l-80-80a6,6,0,0,1,0-8.48l80-80a6,6,0,0,1,8.48,8.48L88.49,128Z"/></symbol>
+<symbol id="i-flecha-der" viewBox="0 0 256 256"><path d="M180.24,132.24l-80,80a6,6,0,0,1-8.48-8.48L167.51,128,91.76,52.24a6,6,0,0,1,8.48-8.48l80,80A6,6,0,0,1,180.24,132.24Z"/></symbol>
+<symbol id="i-mas" viewBox="0 0 256 256"><path d="M222,128a6,6,0,0,1-6,6H134v82a6,6,0,0,1-12,0V134H40a6,6,0,0,1,0-12h82V40a6,6,0,0,1,12,0v82h82A6,6,0,0,1,222,128Z"/></symbol>
+<symbol id="i-menos" viewBox="0 0 256 256"><path d="M222,128a6,6,0,0,1-6,6H40a6,6,0,0,1,0-12H216A6,6,0,0,1,222,128Z"/></symbol>
+<symbol id="i-info" viewBox="0 0 256 256"><path d="M142,176a6,6,0,0,1-6,6,14,14,0,0,1-14-14V128a2,2,0,0,0-2-2,6,6,0,0,1,0-12,14,14,0,0,1,14,14v40a2,2,0,0,0,2,2A6,6,0,0,1,142,176ZM124,94a10,10,0,1,0-10-10A10,10,0,0,0,124,94Zm106,34A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90,90,0,1,0-90,90A90.1,90.1,0,0,0,218,128Z"/></symbol>
+<symbol id="i-cubo" viewBox="0 0 256 256"><path d="M222.72,67.9l-88-48.17a13.9,13.9,0,0,0-13.44,0l-88,48.18A14,14,0,0,0,26,80.18v95.64a14,14,0,0,0,7.28,12.27l88,48.18a13.92,13.92,0,0,0,13.44,0l88-48.18A14,14,0,0,0,230,175.82V80.18A14,14,0,0,0,222.72,67.9ZM127,30.25a2,2,0,0,1,1.92,0L212.51,76,128,122.24,43.49,76ZM39,177.57a2,2,0,0,1-1-1.75V86.66l84,46V223Zm177.92,0L134,223V132.64l84-46v89.16A2,2,0,0,1,217,177.57Z"/></symbol>
+<symbol id="i-plano" viewBox="0 0 256 256"><path d="M227.69,51.27a6,6,0,0,0-5.15-1.09L160.7,65.64l-62-31a6,6,0,0,0-4.14-.45l-64,16A6,6,0,0,0,26,56V200a6,6,0,0,0,7.46,5.82L95.3,190.36l62,31a6,6,0,0,0,4.14.45l64-16A6,6,0,0,0,230,200V56A6,6,0,0,0,227.69,51.27ZM102,49.71l52,26V206.29l-52-26Zm-64,11,52-13V179.32l-52,13ZM218,195.32l-52,13V76.68l52-13Z"/></symbol>
+<symbol id="i-personas" viewBox="0 0 256 256"><path d="M112.6,158.43a58,58,0,1,0-57.2,0A93.83,93.83,0,0,0,5.21,196.72a6,6,0,0,0,10.05,6.56,82,82,0,0,1,137.48,0,6,6,0,0,0,10-6.56A93.83,93.83,0,0,0,112.6,158.43ZM38,108a46,46,0,1,1,46,46A46.06,46.06,0,0,1,38,108Zm211,97a6,6,0,0,1-8.3-1.74A81.8,81.8,0,0,0,172,166a6,6,0,0,1,0-12,46,46,0,1,0-17.08-88.73,6,6,0,1,1-4.46-11.14,58,58,0,0,1,50.14,104.3,93.83,93.83,0,0,1,50.19,38.29A6,6,0,0,1,249,205Z"/></symbol>
+<symbol id="i-ok" viewBox="0 0 256 256"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></symbol>
+<symbol id="i-radio" viewBox="0 0 256 256"><path d="M102,104a6,6,0,0,1-6,6H64a6,6,0,0,1,0-12H96A6,6,0,0,1,102,104Zm-6,26H64a6,6,0,0,0,0,12H96a6,6,0,0,0,0-12Zm0,32H64a6,6,0,0,0,0,12H96a6,6,0,0,0,0-12ZM230,80V192a14,14,0,0,1-14,14H40a14,14,0,0,1-14-14V72a6,6,0,0,1,4.28-5.75l160-48a6,6,0,0,1,3.44,11.5L72.88,66H216A14,14,0,0,1,230,80Zm-12,0a2,2,0,0,0-2-2H38V192a2,2,0,0,0,2,2H216a2,2,0,0,0,2-2Zm-20,56a38,38,0,1,1-38-38A38,38,0,0,1,198,136Zm-12,0a26,26,0,1,0-26,26A26,26,0,0,0,186,136Z"/></symbol>
+<symbol id="i-historia" viewBox="0 0 256 256"><path d="M134,80v44.6l37.09,22.25a6,6,0,0,1-6.18,10.3l-40-24A6,6,0,0,1,122,128V80a6,6,0,0,1,12,0Zm-6-46A93.4,93.4,0,0,0,61.51,61.56c-8.58,8.68-16,17-23.51,25.8V64a6,6,0,0,0-12,0v40a6,6,0,0,0,6,6H72a6,6,0,0,0,0-12H44.73C52.86,88.29,60.79,79.35,70,70a82,82,0,1,1,1.7,117.62,6,6,0,1,0-8.24,8.72A94,94,0,1,0,128,34Z"/></symbol>
+</svg>
+
+<header class="cab" id="cab">
+  <div class="cab__in">
+    <a class="cab__marca" href="#inicio" aria-label="Casa María Juanín, al principio"><span class="cab__nombre">Casa María Juanín</span><span class="cab__lugar">Collanzo</span></a>
+    <nav class="cab__nav" aria-label="Secciones">
+      <a href="#casa">La casa</a>
+      <a href="#apartamentos">Apartamentos</a>
+      <a href="#alrededor">Alrededor</a>
+      <a href="#llegar">Llegar</a>
+    </nav>
+    <a class="btn btn--lleno cab__cta" href="#reservar">Ver fechas</a>
+    <button class="cab__menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil"><span class="cab__menu-raya" aria-hidden="true"></span><span class="vh">Menú</span></button>
+  </div>
+</header>
+<div class="menu-movil" id="menu-movil" aria-hidden="true">
+  <nav aria-label="Secciones (móvil)">
+    <a href="#casa">La casa</a>
+    <a href="#apartamentos">Los tres apartamentos</a>
+    <a href="#todos">Lo de todos</a>
+    <a href="#alrededor">Alrededor</a>
+    <a href="#reservar">Reservar</a>
+    <a href="#llegar">Llegar</a>
+  </nav>
+  <p class="menu-movil__tel"><a href="tel:+34669750209">669 75 02 09</a> · <a href="tel:+34985487417">985 487 417</a></p>
+</div>
+
+<main id="contenido">
+
+  <!-- EL MUNDO (agente Mundo): el hueco fijo detrás del contenido. El respaldo inicial es de la Web (un bloque liso con
+       el nombre); Mundo lo cambia por su plan B 2D y su póster, y monta el 3D si el aparato puede.
+       Contrato: window.Juanin.mundo.montar(el, { movimiento, densidad, webgl, ligera }) → { destruir() }. -->
+  <div data-modulo="mundo" class="mundo" id="mundo">
+    <div class="mundo__respaldo"><p class="mundo__nombre"><span>Casa María Juanín</span></p></div>
+  </div>
+  <!-- «Ver en 3D» / «Ver plano»: abajo a la izquierda (el selector de propuestas va a la derecha) -->
+  <button class="vista" id="vista" type="button" aria-controls="mundo" hidden><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-plano" width="20" height="20"/></svg><span>Ver plano</span></button>
+
+  <!-- 0 · PORTADA: alta sobre el Alto Aller, el cordal del puerto al fondo; el valle se levanta. El texto abajo a la
+       izquierda; arriba a la derecha, la foto de la fachada clavada al tablero, como la foto de referencia de una maqueta
+       (la casa se ve en la primera pantalla). -->
+  <section class="portada" id="inicio" aria-labelledby="t-portada">
+    <i class="punto" data-parada="0" aria-hidden="true"></i>
+    <figure class="referencia">
+      <button type="button" class="referencia__btn" data-visor="fachada" aria-label="Ver en grande la fachada de la casa"><picture><source type="image/avif" srcset="../img/fotos/fachada-480.avif 480w, ../img/fotos/fachada-800.avif 800w, ../img/fotos/fachada-1024.avif 1024w" sizes="(min-width: 760px) 340px, 44vw"><source type="image/webp" srcset="../img/fotos/fachada-480.webp 480w, ../img/fotos/fachada-800.webp 800w, ../img/fotos/fachada-1024.webp 1024w" sizes="(min-width: 760px) 340px, 44vw"><img src="../img/fotos/fachada-800.jpg" srcset="../img/fotos/fachada-480.jpg 480w, ../img/fotos/fachada-800.jpg 800w, ../img/fotos/fachada-1024.jpg 1024w" sizes="(min-width: 760px) 340px, 44vw" width="800" height="620" alt="La fachada de Casa María Juanín a pleno sol: crema, bandas de ladrillo y la galería acristalada azul" style="--nat:1024px" fetchpriority="high" decoding="async"></picture></button>
+      <figcaption>Ctra. General 48, Collanzo</figcaption>
+    </figure>
+    <div class="portada__in">
+      <h1 class="portada__h" id="t-portada"><span class="portada__nombre">Casa María Juanín</span> <span class="portada__tit">Tres apartamentos en el antiguo ultramarinos de la familia</span></h1>
+      <p class="portada__sub">En Collanzo, en el Alto Aller, a veinte minutos de Fuentes de Invierno y San Isidro.</p>
+      <p class="portada__acc"><a class="btn btn--lleno" href="#reservar">Ver fechas</a><a class="btn btn--linea" href="tel:+34669750209" aria-label="Llamar al 669 75 02 09"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-tel" width="20" height="20"/></svg>Llamar</a></p>
+    </div>
+  </section>
+
+  <!-- 0 → 1 · DESCENSO: la cámara baja por el valle del Aller hasta Collanzo; la casa toma su color -->
+  <section class="descenso" aria-label="Bajando por el valle hasta la casa">
+    <p class="rotulo rotulo--1"><span>Valle abajo desde el puerto de San Isidro, siguiendo el río Aller.</span></p>
+    <p class="rotulo rotulo--2"><span>Entre los tejados de Collanzo, una casa en su color: crema, bandas de ladrillo y la galería azul.</span></p>
+  </section>
+
+  <!-- 1 · LA CASA: la casa en su calle. La historia como capas de una maqueta, y las cifras como cotas de plano. -->
+  <section class="casa" id="casa" aria-labelledby="t-casa">
+    <div class="casa__hoja cartela">
+      <i class="punto" data-parada="1" aria-hidden="true"></i>
+      <h2 class="sec-tit" id="t-casa">Siempre fue de la misma familia</h2>
+      <ol class="capas">
+        <li class="capa capa--3"><p class="capa__cuando">Desde 2006</p><p>Rehabilitada conservando su estructura: tres apartamentos amplios, con <b>muebles de la familia restaurados a mano</b> y una <b>colección de radios antiguas</b>.</p></li>
+        <li class="capa capa--2"><p class="capa__cuando">Siglo XX</p><p>El comedor del restaurante <b>La Panera</b>, de los abuelos, abierto hasta finales del siglo XX.</p></li>
+        <li class="capa capa--1"><p class="capa__cuando">Finales del XIX</p><p>El comercio de ultramarinos <b>«Casa María Juanín»</b>, que da nombre a la casa.</p></li>
+      </ol>
+      <dl class="cotas">
+        <div><dt>Apartamentos</dt><dd class="cifra">3</dd></div>
+        <div><dt>Plazas</dt><dd><span class="cifra">14</span><small>2 de ellas supletorias</small></dd></div>
+        <div><dt>Categoría</dt><dd><span class="cifra">2</span><small>llaves</small></dd></div>
+        <div><dt>Registro de Turismo</dt><dd class="cifra cotas__reg">AT0510</dd></div>
+      </dl>
+      <p class="casa__trato">Turismo de Asturias destaca su colección de radios y su trato familiar.</p>
+    </div>
+  </section>
+
+  <!-- 2 · LA CASA SE ABRE: la maqueta se secciona por plantas (sin inventar la distribución interior). Un rótulo. -->
+  <section class="abre" id="apartamentos" aria-labelledby="t-abre">
+    <i class="punto" data-parada="2" aria-hidden="true"></i>
+    <div class="abre__rotulo">
+      <h2 class="abre__tit" id="t-abre">Tres plantas, tres apartamentos</h2>
+      <p>Uno por planta, y cada uno con un nombre de la historia de la familia. <span class="abre__toca">Toca una planta de la maqueta para ir a su apartamento.</span></p>
+    </div>
+  </section>
+
+  <!-- 2.1 … 2.3 · POR PLANTAS: la cámara ilumina la planta de cada apartamento al leerlo (dos marcadores iguales por
+       panel: mientras se lee, s se queda quieto). Paneles generados por construir.mjs desde ../data/apartamentos.json -->
+  <div class="aptos">
+
+    <section class="apto apto--a" id="panera" aria-labelledby="t-panera" data-apto="panera">
+      <div class="apto__hoja cartela">
+        <i class="punto" data-parada="2.1" data-sub aria-hidden="true"></i>
+        <header class="apto__cab">
+          <p class="apto__planta"><span class="apto__marca" aria-hidden="true"><i></i><i></i><i></i></span>La planta de abajo</p>
+          <h3 class="apto__tit" id="t-panera">La Panera</h3>
+          <p class="apto__porque">Por el restaurante de los abuelos, La Panera, que tenía el comedor justo en ese espacio.</p>
+        </header>
+        <figure class="apto__foto"><button type="button" class="apto__foto-btn" data-visor="panera-salon" aria-label="Ver en grande: Salón de La Panera: pared de piedra, sofá, mesa de comedor y la cocina al fondo"><picture><source type="image/avif" srcset="../img/fotos/panera-salon-480.avif 480w, ../img/fotos/panera-salon-800.avif 800w" sizes="(min-width: 760px) 400px, 92vw"><source type="image/webp" srcset="../img/fotos/panera-salon-480.webp 480w, ../img/fotos/panera-salon-800.webp 800w" sizes="(min-width: 760px) 400px, 92vw"><img src="../img/fotos/panera-salon-800.jpg" srcset="../img/fotos/panera-salon-480.jpg 480w, ../img/fotos/panera-salon-800.jpg 800w" sizes="(min-width: 760px) 400px, 92vw" width="800" height="600" alt="Salón de La Panera: pared de piedra, sofá, mesa de comedor y la cocina al fondo" style="--nat:800px" loading="lazy" decoding="async"></picture></button></figure>
+        <div class="apto__txt">
+          <p class="apto__rasgo">Aquel comedor era famoso en el concejo de Aller y entre los viajeros que cruzaban el puerto de San Isidro.</p>
+          <dl class="apto__cifras">
+            <div><dt>Personas</dt><dd><span class="cifra">4<small>a</small>5</span></dd></div>
+            <div><dt>Dormitorios</dt><dd><span class="cifra">2</span><small>dobles</small></dd></div>
+            <div><dt>Baño</dt><dd><span>hidromasaje</span><small>en la ducha</small></dd></div>
+          </dl>
+          <p class="apto__acc"><a class="btn btn--lleno" href="#reservar" data-reservar="panera">Ver fechas</a></p>
+        </div>
+        <div class="galeria" data-galeria>
+          <nav class="galeria__indice" aria-label="Estancias de La Panera"><a href="#g-panera-0" data-estancia="panera-0" aria-current="true">Salón y cocina</a><a href="#g-panera-1" data-estancia="panera-1" aria-current="false">Dormitorio de las rayas</a><a href="#g-panera-2" data-estancia="panera-2" aria-current="false">Dormitorio del dosel</a></nav>
+          <ul class="galeria__tira" role="group" aria-label="Fotos de La Panera">
+            <li class="galeria__grupo" id="g-panera-0" data-estancia="panera-0" role="group" aria-label="Salón y cocina"><ul><li><button type="button" class="galeria__foto" data-visor="panera-salon" aria-label="Ver en grande: Salón de La Panera: pared de piedra, sofá, mesa de comedor y la cocina al fondo"><picture><source type="image/avif" srcset="../img/fotos/panera-salon-480.avif 480w, ../img/fotos/panera-salon-800.avif 800w" sizes="(min-width: 760px) 240px, 62vw"><source type="image/webp" srcset="../img/fotos/panera-salon-480.webp 480w, ../img/fotos/panera-salon-800.webp 800w" sizes="(min-width: 760px) 240px, 62vw"><img src="../img/fotos/panera-salon-800.jpg" srcset="../img/fotos/panera-salon-480.jpg 480w, ../img/fotos/panera-salon-800.jpg 800w" sizes="(min-width: 760px) 240px, 62vw" width="800" height="600" alt="Salón de La Panera: pared de piedra, sofá, mesa de comedor y la cocina al fondo" style="--nat:800px" loading="lazy" decoding="async"></picture></button></li></ul></li>
+            <li class="galeria__grupo" id="g-panera-1" data-estancia="panera-1" role="group" aria-label="Dormitorio de las rayas"><ul><li><button type="button" class="galeria__foto" data-visor="panera-dormitorio-rayas" aria-label="Ver en grande: Dormitorio de La Panera con dos camas, pared de rayas azules y mecedora junto a la ventana"><picture><source type="image/avif" srcset="../img/fotos/panera-dormitorio-rayas-480.avif 480w, ../img/fotos/panera-dormitorio-rayas-800.avif 800w" sizes="(min-width: 760px) 240px, 62vw"><source type="image/webp" srcset="../img/fotos/panera-dormitorio-rayas-480.webp 480w, ../img/fotos/panera-dormitorio-rayas-800.webp 800w" sizes="(min-width: 760px) 240px, 62vw"><img src="../img/fotos/panera-dormitorio-rayas-800.jpg" srcset="../img/fotos/panera-dormitorio-rayas-480.jpg 480w, ../img/fotos/panera-dormitorio-rayas-800.jpg 800w" sizes="(min-width: 760px) 240px, 62vw" width="800" height="600" alt="Dormitorio de La Panera con dos camas, pared de rayas azules y mecedora junto a la ventana" style="--nat:800px" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="galeria__foto" data-visor="panera-dormitorio-rayas-2" aria-label="Ver en grande: El mismo dormitorio desde otro ángulo, con retratos antiguos de la familia en la pared"><picture><source type="image/avif" srcset="../img/fotos/panera-dormitorio-rayas-2-480.avif 480w, ../img/fotos/panera-dormitorio-rayas-2-800.avif 800w" sizes="(min-width: 760px) 240px, 62vw"><source type="image/webp" srcset="../img/fotos/panera-dormitorio-rayas-2-480.webp 480w, ../img/fotos/panera-dormitorio-rayas-2-800.webp 800w" sizes="(min-width: 760px) 240px, 62vw"><img src="../img/fotos/panera-dormitorio-rayas-2-800.jpg" srcset="../img/fotos/panera-dormitorio-rayas-2-480.jpg 480w, ../img/fotos/panera-dormitorio-rayas-2-800.jpg 800w" sizes="(min-width: 760px) 240px, 62vw" width="800" height="600" alt="El mismo dormitorio desde otro ángulo, con retratos antiguos de la familia en la pared" style="--nat:800px" loading="lazy" decoding="async"></picture></button></li></ul></li>
+            <li class="galeria__grupo" id="g-panera-2" data-estancia="panera-2" role="group" aria-label="Dormitorio del dosel"><ul><li><button type="button" class="galeria__foto" data-visor="panera-dormitorio-dosel" aria-label="Ver en grande: Dormitorio de La Panera con dosel de tul y colchas de flores azules"><picture><source type="image/avif" srcset="../img/fotos/panera-dormitorio-dosel-480.avif 480w, ../img/fotos/panera-dormitorio-dosel-800.avif 800w" sizes="(min-width: 760px) 240px, 62vw"><source type="image/webp" srcset="../img/fotos/panera-dormitorio-dosel-480.webp 480w, ../img/fotos/panera-dormitorio-dosel-800.webp 800w" sizes="(min-width: 760px) 240px, 62vw"><img src="../img/fotos/panera-dormitorio-dosel-800.jpg" srcset="../img/fotos/panera-dormitorio-dosel-480.jpg 480w, ../img/fotos/panera-dormitorio-dosel-800.jpg 800w" sizes="(min-width: 760px) 240px, 62vw" width="800" height="600" alt="Dormitorio de La Panera con dosel de tul y colchas de flores azules" style="--nat:800px" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="galeria__foto" data-visor="panera-dormitorio-dosel-2" aria-label="Ver en grande: El dormitorio del dosel con sus dos camas"><picture><source type="image/avif" srcset="../img/fotos/panera-dormitorio-dosel-2-480.avif 480w, ../img/fotos/panera-dormitorio-dosel-2-800.avif 800w" sizes="(min-width: 760px) 240px, 62vw"><source type="image/webp" srcset="../img/fotos/panera-dormitorio-dosel-2-480.webp 480w, ../img/fotos/panera-dormitorio-dosel-2-800.webp 800w" sizes="(min-width: 760px) 240px, 62vw"><img src="../img/fotos/panera-dormitorio-dosel-2-800.jpg" srcset="../img/fotos/panera-dormitorio-dosel-2-480.jpg 480w, ../img/fotos/panera-dormitorio-dosel-2-800.jpg 800w" sizes="(min-width: 760px) 240px, 62vw" width="800" height="600" alt="El dormitorio del dosel con sus dos camas" style="--nat:800px" loading="lazy" decoding="async"></picture></button></li></ul></li>
+          </ul>
+        </div>
+        <i class="punto punto--fin" data-parada="2.1" data-sub aria-hidden="true"></i>
+      </div>
+    </section>
+    <section class="apto apto--b" id="capitan" aria-labelledby="t-capitan" data-apto="capitan">
+      <div class="apto__hoja cartela">
+        <i class="punto" data-parada="2.2" data-sub aria-hidden="true"></i>
+        <header class="apto__cab">
+          <p class="apto__planta"><span class="apto__marca" aria-hidden="true"><i></i><i></i><i></i></span>La planta de en medio</p>
+          <h3 class="apto__tit" id="t-capitan">El Capitán</h3>
+          <p class="apto__porque">Por un antepasado, capitán del ejército, que sirvió en Cuba y Filipinas.</p>
+        </header>
+        <figure class="apto__foto"><button type="button" class="apto__foto-btn" data-visor="capitan-dormitorio" aria-label="Ver en grande: Dormitorio de El Capitán con dos camas de forja, pared verde con flores pintadas y armario de madera"><picture><source type="image/avif" srcset="../img/fotos/capitan-dormitorio-480.avif 480w, ../img/fotos/capitan-dormitorio-800.avif 800w" sizes="(min-width: 760px) 400px, 92vw"><source type="image/webp" srcset="../img/fotos/capitan-dormitorio-480.webp 480w, ../img/fotos/capitan-dormitorio-800.webp 800w" sizes="(min-width: 760px) 400px, 92vw"><img src="../img/fotos/capitan-dormitorio-800.jpg" srcset="../img/fotos/capitan-dormitorio-480.jpg 480w, ../img/fotos/capitan-dormitorio-800.jpg 800w" sizes="(min-width: 760px) 400px, 92vw" width="800" height="600" alt="Dormitorio de El Capitán con dos camas de forja, pared verde con flores pintadas y armario de madera" style="--nat:800px" loading="lazy" decoding="async"></picture></button></figure>
+        <div class="apto__txt">
+          <p class="apto__rasgo">Su retrato está colgado en una de las paredes del apartamento.</p>
+          <dl class="apto__cifras">
+            <div><dt>Personas</dt><dd><span class="cifra">4<small>a</small>5</span></dd></div>
+            <div><dt>Dormitorios</dt><dd><span class="cifra">2</span><small>dobles</small></dd></div>
+            <div><dt>Baño</dt><dd><span>hidromasaje</span><small>en la ducha</small></dd></div>
+          </dl>
+          <p class="apto__acc"><a class="btn btn--lleno" href="#reservar" data-reservar="capitan">Ver fechas</a></p>
+        </div>
+        <div class="galeria" data-galeria>
+          <nav class="galeria__indice" aria-label="Estancias de El Capitán"><a href="#g-capitan-0" data-estancia="capitan-0" aria-current="true">Dormitorio</a><a href="#g-capitan-1" data-estancia="capitan-1" aria-current="false">Detalle</a><a href="#g-capitan-2" data-estancia="capitan-2" aria-current="false">Desde la ventana</a></nav>
+          <ul class="galeria__tira" role="group" aria-label="Fotos de El Capitán">
+            <li class="galeria__grupo" id="g-capitan-0" data-estancia="capitan-0" role="group" aria-label="Dormitorio"><ul><li><button type="button" class="galeria__foto" data-visor="capitan-dormitorio" aria-label="Ver en grande: Dormitorio de El Capitán con dos camas de forja, pared verde con flores pintadas y armario de madera"><picture><source type="image/avif" srcset="../img/fotos/capitan-dormitorio-480.avif 480w, ../img/fotos/capitan-dormitorio-800.avif 800w" sizes="(min-width: 760px) 240px, 62vw"><source type="image/webp" srcset="../img/fotos/capitan-dormitorio-480.webp 480w, ../img/fotos/capitan-dormitorio-800.webp 800w" sizes="(min-width: 760px) 240px, 62vw"><img src="../img/fotos/capitan-dormitorio-800.jpg" srcset="../img/fotos/capitan-dormitorio-480.jpg 480w, ../img/fotos/capitan-dormitorio-800.jpg 800w" sizes="(min-width: 760px) 240px, 62vw" width="800" height="600" alt="Dormitorio de El Capitán con dos camas de forja, pared verde con flores pintadas y armario de madera" style="--nat:800px" loading="lazy" decoding="async"></picture></button></li></ul></li>
+            <li class="galeria__grupo" id="g-capitan-1" data-estancia="capitan-1" role="group" aria-label="Detalle"><ul><li><button type="button" class="galeria__foto" data-visor="capitan-detalle" aria-label="Ver en grande: Un vestido blanco antiguo colgado en la puerta del armario y un osito de peluche en la butaca"><picture><source type="image/avif" srcset="../img/fotos/capitan-detalle-480.avif 480w, ../img/fotos/capitan-detalle-800.avif 800w" sizes="(min-width: 760px) 240px, 62vw"><source type="image/webp" srcset="../img/fotos/capitan-detalle-480.webp 480w, ../img/fotos/capitan-detalle-800.webp 800w" sizes="(min-width: 760px) 240px, 62vw"><img src="../img/fotos/capitan-detalle-800.jpg" srcset="../img/fotos/capitan-detalle-480.jpg 480w, ../img/fotos/capitan-detalle-800.jpg 800w" sizes="(min-width: 760px) 240px, 62vw" width="800" height="600" alt="Un vestido blanco antiguo colgado en la puerta del armario y un osito de peluche en la butaca" style="--nat:800px" loading="lazy" decoding="async"></picture></button></li></ul></li>
+            <li class="galeria__grupo" id="g-capitan-2" data-estancia="capitan-2" role="group" aria-label="Desde la ventana"><ul><li><button type="button" class="galeria__foto" data-visor="capitan-ventana" aria-label="Ver en grande: Geranios rojos en la ventana de El Capitán y, detrás, el monte verde del valle"><picture><source type="image/avif" srcset="../img/fotos/capitan-ventana-480.avif 480w, ../img/fotos/capitan-ventana-800.avif 800w" sizes="(min-width: 760px) 240px, 62vw"><source type="image/webp" srcset="../img/fotos/capitan-ventana-480.webp 480w, ../img/fotos/capitan-ventana-800.webp 800w" sizes="(min-width: 760px) 240px, 62vw"><img src="../img/fotos/capitan-ventana-800.jpg" srcset="../img/fotos/capitan-ventana-480.jpg 480w, ../img/fotos/capitan-ventana-800.jpg 800w" sizes="(min-width: 760px) 240px, 62vw" width="800" height="600" alt="Geranios rojos en la ventana de El Capitán y, detrás, el monte verde del valle" style="--nat:800px" loading="lazy" decoding="async"></picture></button></li></ul></li>
+          </ul>
+        </div>
+        <i class="punto punto--fin" data-parada="2.2" data-sub aria-hidden="true"></i>
+      </div>
+    </section>
+    <section class="apto apto--c" id="salao" aria-labelledby="t-salao" data-apto="salao">
+      <div class="apto__hoja cartela">
+        <i class="punto" data-parada="2.3" data-sub aria-hidden="true"></i>
+        <header class="apto__cab">
+          <p class="apto__planta"><span class="apto__marca" aria-hidden="true"><i></i><i></i><i></i></span>La planta de arriba</p>
+          <h3 class="apto__tit" id="t-salao">El Salao</h3>
+          <p class="apto__porque">Por otro antepasado, «el alma de todas las reuniones familiares».</p>
+        </header>
+        <figure class="apto__foto"><button type="button" class="apto__foto-btn" data-visor="salao-salon" aria-label="Ver en grande: Salón de El Salao con sofá rojo, mesa de comedor con frutero y muebles antiguos de la familia"><picture><source type="image/avif" srcset="../img/fotos/salao-salon-480.avif 480w, ../img/fotos/salao-salon-800.avif 800w" sizes="(min-width: 760px) 400px, 92vw"><source type="image/webp" srcset="../img/fotos/salao-salon-480.webp 480w, ../img/fotos/salao-salon-800.webp 800w" sizes="(min-width: 760px) 400px, 92vw"><img src="../img/fotos/salao-salon-800.jpg" srcset="../img/fotos/salao-salon-480.jpg 480w, ../img/fotos/salao-salon-800.jpg 800w" sizes="(min-width: 760px) 400px, 92vw" width="800" height="600" alt="Salón de El Salao con sofá rojo, mesa de comedor con frutero y muebles antiguos de la familia" style="--nat:800px" loading="lazy" decoding="async"></picture></button></figure>
+        <div class="apto__txt">
+          <p class="apto__rasgo">Es el de arriba del todo: tiene vistas al valle del río Aller y a Cuérigo, el pueblo de enfrente.</p>
+          <dl class="apto__cifras">
+            <div><dt>Personas</dt><dd><span class="cifra">4</span></dd></div>
+            <div><dt>Dormitorios</dt><dd><span class="cifra">2</span><small>dobles</small></dd></div>
+            <div><dt>Baño</dt><dd><span>hidromasaje</span><small>en la ducha</small></dd></div>
+          </dl>
+          <p class="apto__acc"><a class="btn btn--lleno" href="#reservar" data-reservar="salao">Ver fechas</a></p>
+        </div>
+        <div class="galeria" data-galeria>
+          <nav class="galeria__indice" aria-label="Estancias de El Salao"><a href="#g-salao-0" data-estancia="salao-0" aria-current="true">Salón</a><a href="#g-salao-1" data-estancia="salao-1" aria-current="false">Cocina</a><a href="#g-salao-2" data-estancia="salao-2" aria-current="false">Dormitorio de matrimonio</a><a href="#g-salao-3" data-estancia="salao-3" aria-current="false">Dormitorio de dos camas</a></nav>
+          <ul class="galeria__tira" role="group" aria-label="Fotos de El Salao">
+            <li class="galeria__grupo" id="g-salao-0" data-estancia="salao-0" role="group" aria-label="Salón"><ul><li><button type="button" class="galeria__foto" data-visor="salao-salon" aria-label="Ver en grande: Salón de El Salao con sofá rojo, mesa de comedor con frutero y muebles antiguos de la familia"><picture><source type="image/avif" srcset="../img/fotos/salao-salon-480.avif 480w, ../img/fotos/salao-salon-800.avif 800w" sizes="(min-width: 760px) 240px, 62vw"><source type="image/webp" srcset="../img/fotos/salao-salon-480.webp 480w, ../img/fotos/salao-salon-800.webp 800w" sizes="(min-width: 760px) 240px, 62vw"><img src="../img/fotos/salao-salon-800.jpg" srcset="../img/fotos/salao-salon-480.jpg 480w, ../img/fotos/salao-salon-800.jpg 800w" sizes="(min-width: 760px) 240px, 62vw" width="800" height="600" alt="Salón de El Salao con sofá rojo, mesa de comedor con frutero y muebles antiguos de la familia" style="--nat:800px" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="galeria__foto" data-visor="salao-comedor" aria-label="Ver en grande: El salón comedor de El Salao con sus ventanas de madera"><picture><source type="image/avif" srcset="../img/fotos/salao-comedor-480.avif 480w, ../img/fotos/salao-comedor-800.avif 800w" sizes="(min-width: 760px) 240px, 62vw"><source type="image/webp" srcset="../img/fotos/salao-comedor-480.webp 480w, ../img/fotos/salao-comedor-800.webp 800w" sizes="(min-width: 760px) 240px, 62vw"><img src="../img/fotos/salao-comedor-800.jpg" srcset="../img/fotos/salao-comedor-480.jpg 480w, ../img/fotos/salao-comedor-800.jpg 800w" sizes="(min-width: 760px) 240px, 62vw" width="800" height="600" alt="El salón comedor de El Salao con sus ventanas de madera" style="--nat:800px" loading="lazy" decoding="async"></picture></button></li></ul></li>
+            <li class="galeria__grupo" id="g-salao-1" data-estancia="salao-1" role="group" aria-label="Cocina"><ul><li><button type="button" class="galeria__foto" data-visor="salao-cocina" aria-label="Ver en grande: Cocina de El Salao con muebles de madera y azulejos de dibujo"><picture><source type="image/avif" srcset="../img/fotos/salao-cocina-480.avif 480w, ../img/fotos/salao-cocina-800.avif 800w" sizes="(min-width: 760px) 240px, 62vw"><source type="image/webp" srcset="../img/fotos/salao-cocina-480.webp 480w, ../img/fotos/salao-cocina-800.webp 800w" sizes="(min-width: 760px) 240px, 62vw"><img src="../img/fotos/salao-cocina-800.jpg" srcset="../img/fotos/salao-cocina-480.jpg 480w, ../img/fotos/salao-cocina-800.jpg 800w" sizes="(min-width: 760px) 240px, 62vw" width="800" height="600" alt="Cocina de El Salao con muebles de madera y azulejos de dibujo" style="--nat:800px" loading="lazy" decoding="async"></picture></button></li></ul></li>
+            <li class="galeria__grupo" id="g-salao-2" data-estancia="salao-2" role="group" aria-label="Dormitorio de matrimonio"><ul><li><button type="button" class="galeria__foto" data-visor="salao-dormitorio" aria-label="Ver en grande: Dormitorio de El Salao con cama de matrimonio de forja y colcha blanca"><picture><source type="image/avif" srcset="../img/fotos/salao-dormitorio-480.avif 480w, ../img/fotos/salao-dormitorio-800.avif 800w" sizes="(min-width: 760px) 240px, 62vw"><source type="image/webp" srcset="../img/fotos/salao-dormitorio-480.webp 480w, ../img/fotos/salao-dormitorio-800.webp 800w" sizes="(min-width: 760px) 240px, 62vw"><img src="../img/fotos/salao-dormitorio-800.jpg" srcset="../img/fotos/salao-dormitorio-480.jpg 480w, ../img/fotos/salao-dormitorio-800.jpg 800w" sizes="(min-width: 760px) 240px, 62vw" width="800" height="600" alt="Dormitorio de El Salao con cama de matrimonio de forja y colcha blanca" style="--nat:800px" loading="lazy" decoding="async"></picture></button></li></ul></li>
+            <li class="galeria__grupo" id="g-salao-3" data-estancia="salao-3" role="group" aria-label="Dormitorio de dos camas"><ul><li><button type="button" class="galeria__foto" data-visor="salao-dormitorio-dos-camas" aria-label="Ver en grande: Dormitorio de El Salao con dos camas y cabeceros de madera"><picture><source type="image/avif" srcset="../img/fotos/salao-dormitorio-dos-camas-480.avif 480w, ../img/fotos/salao-dormitorio-dos-camas-800.avif 800w" sizes="(min-width: 760px) 240px, 62vw"><source type="image/webp" srcset="../img/fotos/salao-dormitorio-dos-camas-480.webp 480w, ../img/fotos/salao-dormitorio-dos-camas-800.webp 800w" sizes="(min-width: 760px) 240px, 62vw"><img src="../img/fotos/salao-dormitorio-dos-camas-800.jpg" srcset="../img/fotos/salao-dormitorio-dos-camas-480.jpg 480w, ../img/fotos/salao-dormitorio-dos-camas-800.jpg 800w" sizes="(min-width: 760px) 240px, 62vw" width="800" height="600" alt="Dormitorio de El Salao con dos camas y cabeceros de madera" style="--nat:800px" loading="lazy" decoding="async"></picture></button></li></ul></li>
+          </ul>
+        </div>
+        <i class="punto punto--fin" data-parada="2.3" data-sub aria-hidden="true"></i>
+      </div>
+    </section>
+    <p class="aptos__nota" id="nota-plazas">Personas: Turismo de Asturias da dos apartamentos de 4 a 5 plazas y uno de 4, sin decir cuál. <span class="sup">Supuesto</span>: El Salao es el de 4. Qué apartamento está en cada planta, según su web de 2011.</p>
+  </div>
+
+  <!-- OPINIONES: entre las plantas y la hoja; la cámara se aparta de la casa -->
+  <section class="opiniones" id="opiniones" aria-labelledby="t-opi">
+    <div class="opiniones__hoja cartela">
+      <h2 class="vh" id="t-opi">Opiniones</h2>
+      <figure class="opiniones__pan"><picture><source type="image/avif" srcset="../img/fotos/pan-480.avif 480w, ../img/fotos/pan-800.avif 800w, ../img/fotos/pan-1024.avif 1024w, ../img/fotos/pan-1280.avif 1280w" sizes="(min-width: 760px) 220px, 40vw"><source type="image/webp" srcset="../img/fotos/pan-480.webp 480w, ../img/fotos/pan-800.webp 800w, ../img/fotos/pan-1024.webp 1024w, ../img/fotos/pan-1280.webp 1280w" sizes="(min-width: 760px) 220px, 40vw"><img src="../img/fotos/pan-800.jpg" srcset="../img/fotos/pan-480.jpg 480w, ../img/fotos/pan-800.jpg 800w, ../img/fotos/pan-1024.jpg 1024w, ../img/fotos/pan-1280.jpg 1280w" sizes="(min-width: 760px) 220px, 40vw" width="800" height="1067" alt="Pan casero recién hecho sobre la mesa de la casa" style="--nat:1280px" loading="lazy" decoding="async"></picture></figure>
+      <div class="opiniones__txt">
+        <figure class="cita cita--grande"><blockquote><p>«La propietaria muy atenta, hasta te recibe con unos dulces.»</p></blockquote><figcaption>En Google</figcaption></figure>
+        <figure class="cita"><blockquote><p>«Lugar encantador y la dueña muy amable, muy agradecida por el trato recibido.»</p></blockquote><figcaption>En Google</figcaption></figure>
+        <figure class="cita"><blockquote><p>«Excelente atención por parte de los propietarios, muy atentos en todo momento.»</p></blockquote><figcaption>En Google</figcaption></figure>
+        <ul class="notas">
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Apartamentos%20Casa%20Mar%C3%ADa%20Juan%C3%ADn%20Collanzo" rel="noopener" target="_blank"><span class="cifra">4,9</span><span>de 5 en Google, con 56 reseñas</span></a></li>
+          <li><a href="https://www.booking.com/searchresults.es.html?ss=Casa%20Mar%C3%ADa%20Juan%C3%ADn%20Collanzo" rel="noopener" target="_blank"><span class="cifra">9,6</span><span>de 10 en Booking, con 66 comentarios</span></a></li>
+        </ul>
+        <p class="notas__fecha">Notas a 24 de noviembre de 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · LO DE TODOS: una hoja tapa el mundo, que se queda quieto y NO pinta (dos marcadores 3) -->
+  <section class="hoja" id="todos" aria-labelledby="t-todos">
+    <i class="punto" data-parada="3" aria-hidden="true"></i>
+    <div class="hoja__in">
+      <div class="env">
+        <!-- MANDO DE MAQUETA: la tabla de «Sobria» -->
+
+        <div class="vistazo" id="vistazo">
+          <h3 class="vistazo__tit">Los tres, de un vistazo</h3>
+          <div class="vistazo__tabla" role="group" aria-label="Tabla de los tres apartamentos">
+            <table>
+              <thead><tr><th scope="col">Apartamento</th><th scope="col">Planta</th><th scope="col">Personas</th><th scope="col">Dormitorios</th><th scope="col">Lo suyo</th><th scope="col"><span class="vh">Reservar</span></th></tr></thead>
+              <tbody>
+              <tr><th scope="row">La Panera</th><td>abajo</td><td class="cifra">4 a 5</td><td>2 dormitorios dobles</td><td>El espacio donde estaba el comedor del restaurante La Panera.</td><td><a href="#reservar" data-reservar="panera">Ver fechas</a></td></tr>
+              <tr><th scope="row">El Capitán</th><td>en medio</td><td class="cifra">4 a 5</td><td>2 dormitorios dobles</td><td>El retrato del capitán, colgado en una de sus paredes.</td><td><a href="#reservar" data-reservar="capitan">Ver fechas</a></td></tr>
+              <tr><th scope="row">El Salao</th><td>arriba</td><td class="cifra">4</td><td>2 dormitorios dobles</td><td>Las vistas al valle del río Aller y a Cuérigo.</td><td><a href="#reservar" data-reservar="salao">Ver fechas</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- fin del MANDO DE MAQUETA -->
+        <h2 class="sec-tit" id="t-todos">Lo que tienen los tres</h2>
+        <p class="hoja__lede">Cada apartamento es una casa entera, con su salón, su cocina y su baño. Lo demás se comparte.</p>
+        <div class="ficha">
+          <section class="ficha__g ficha__g--ancho" aria-labelledby="f-cada">
+            <h3 id="f-cada">En cada apartamento</h3>
+            <ul>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-salon" width="28" height="28"/></svg><span><b>Salón comedor amplio</b>con muebles de la familia</span></li>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-cocina" width="28" height="28"/></svg><span><b>Cocina completa</b>microondas, vitrocerámica, frigorífico y menaje</span></li>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-ducha" width="28" height="28"/></svg><span><b>Baño</b>con ducha de hidromasaje</span></li>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-calefaccion" width="28" height="28"/></svg><span><b>Calefacción individual</b>en cada apartamento</span></li>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-juegos" width="28" height="28"/></svg><span><b>Televisión y juegos de mesa</b>para las tardes de invierno</span></li>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-wifi" width="28" height="28"/></svg><span><b>Wifi y teléfono</b>en los tres</span></li>
+            </ul>
+          </section>
+          <section class="ficha__g" aria-labelledby="f-nieve">
+            <h3 id="f-nieve">Para la nieve y los niños</h3>
+            <ul>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-esqui" width="28" height="28"/></svg><span><b>Guardaesquís</b>y calientabotas</span></li>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-cuna" width="28" height="28"/></svg><span><b>Cuna</b>y calientabiberones</span></li>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-cama" width="28" height="28"/></svg><span><b>Camas supletorias</b>dos en toda la casa</span></li>
+            </ul>
+          </section>
+          <section class="ficha__g" aria-labelledby="f-ropa">
+            <h3 id="f-ropa">Ropa y limpieza</h3>
+            <ul>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-ropa" width="28" height="28"/></svg><span><b>Ropa de cama y de baño</b>en los tres</span></li>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-lavadora" width="28" height="28"/></svg><span><b>Lavandería</b>y plancha</span></li>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-secador" width="28" height="28"/></svg><span><b>Secador</b>de pelo</span></li>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-limpieza" width="28" height="28"/></svg><span><b>Servicio de limpieza</b>y recepción</span></li>
+            </ul>
+          </section>
+          <section class="ficha__g ficha__g--fuera" aria-labelledby="f-fuera">
+            <h3 id="f-fuera">Para estar</h3>
+            <figure class="ficha__foto"><button type="button" class="ficha__foto-btn" data-visor="porche" aria-label="Ver en grande el porche"><picture><source type="image/avif" srcset="../img/fotos/porche-480.avif 480w, ../img/fotos/porche-800.avif 800w" sizes="(min-width: 760px) 300px, 80vw"><source type="image/webp" srcset="../img/fotos/porche-480.webp 480w, ../img/fotos/porche-800.webp 800w" sizes="(min-width: 760px) 300px, 80vw"><img src="../img/fotos/porche-800.jpg" srcset="../img/fotos/porche-480.jpg 480w, ../img/fotos/porche-800.jpg 800w" sizes="(min-width: 760px) 300px, 80vw" width="800" height="600" alt="El porche de la casa con hortensias en flor" style="--nat:800px" loading="lazy" decoding="async"></picture></button></figure>
+            <ul>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-porche" width="28" height="28"/></svg><span><b>Porche</b>con hortensias</span></li>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-barbacoa" width="28" height="28"/></svg><span><b>Jardín</b>con barbacoa</span></li>
+              <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-lectura" width="28" height="28"/></svg><span><b>Rincón de lectura</b>en la casa</span></li>
+            </ul>
+          </section>
+        </div>
+        <div class="condiciones" aria-labelledby="t-cond">
+          <h3 class="condiciones__tit" id="t-cond">Condiciones</h3>
+          <dl class="condiciones__l">
+            <div><dt><svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-entrada" width="22" height="22"/></svg>Entrada</dt><dd><span class="cifra">14:00</span><small>a partir de esa hora</small></dd></div>
+            <div><dt><svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-salida" width="22" height="22"/></svg>Salida</dt><dd><span class="cifra">12:00</span><small>como muy tarde</small></dd></div>
+            <div><dt><svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-calendario" width="22" height="22"/></svg>Estancia mínima</dt><dd><span class="cifra">2</span><small>noches <span class="sup">supuesto</span></small></dd></div>
+            <div><dt><svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-mascota" width="22" height="22"/></svg>Mascotas</dt><dd><span>Bajo petición</span><small>avisando antes</small></dd></div>
+            <div><dt><svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-llave" width="22" height="22"/></svg>Abierto</dt><dd><span>Todo el año</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <i class="punto punto--fin" data-parada="3" aria-hidden="true"></i>
+  </section>
+
+  <!-- 4 · ALREDEDOR: la cámara sube; al tocar un sitio, se marca con su etiqueta y minutos (juanin:sitio). Sin JS, la
+       lista se lee igual. Sitios y minutos: data/mundo-sitios.json (de Mundo; OSRM y ../ref/raw/rutas.json). -->
+  <section class="alrededor" id="alrededor" aria-labelledby="t-alrededor">
+    <div class="alrededor__hoja cartela">
+      <i class="punto" data-parada="4" aria-hidden="true"></i>
+      <h2 class="sec-tit" id="t-alrededor">Alrededor, el Alto Aller</h2>
+      <p class="alrededor__lede">Toca un sitio y la maqueta lo señala. Los minutos son en coche desde la puerta de casa.</p>
+
+        <ul class="sitios" aria-label="Sitios alrededor de la casa">
+          <li><button type="button" class="sitio" data-sitio="fuentes-de-invierno" aria-pressed="false"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-nieve" width="24" height="24"/></svg><span class="sitio__txt"><b class="sitio__nom">Fuentes de Invierno</b><span class="sitio__desc">Estación de esquí. En casa hay guardaesquís y calientabotas.</span></span><span class="sitio__min"><span class="cifra">21</span><small>min en coche</small></span></button></li>
+          <li><button type="button" class="sitio" data-sitio="san-isidro" aria-pressed="false"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-nieve" width="24" height="24"/></svg><span class="sitio__txt"><b class="sitio__nom">San Isidro</b><span class="sitio__desc">La otra estación, en lo alto del puerto, ya en la vertiente de León.</span></span><span class="sitio__min"><span class="cifra">20</span><small>min en coche</small></span></button></li>
+          <li><button type="button" class="sitio" data-sitio="puerto" aria-pressed="false"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-monte" width="24" height="24"/></svg><span class="sitio__txt"><b class="sitio__nom">Puerto de San Isidro</b><span class="sitio__desc">El paso hacia León por la AS-253, con las dos estaciones a un lado y a otro.</span></span><span class="sitio__min"><span class="cifra">19</span><small>min en coche</small></span></button></li>
+          <li><button type="button" class="sitio" data-sitio="cuerigo" aria-pressed="false"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-ciudad" width="24" height="24"/></svg><span class="sitio__txt"><b class="sitio__nom">Cuérigo</b><span class="sitio__desc">El pueblo de enfrente, al otro lado del río: lo que se ve desde El Salao.</span></span><span class="sitio__min"><span>andando</span></span></button></li>
+          <li><button type="button" class="sitio" data-sitio="tejo" aria-pressed="false"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-hoja" width="24" height="24"/></svg><span class="sitio__txt"><b class="sitio__nom">El tejo de Santibanes de la Fuente</b><span class="sitio__desc">A la salida de Collanzo, camino del puerto.</span></span><span class="sitio__min"><span>andando</span></span></button></li>
+          <li><button type="button" class="sitio" data-sitio="moreda" aria-pressed="false"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-ciudad" width="24" height="24"/></svg><span class="sitio__txt"><b class="sitio__nom">Moreda</b><span class="sitio__desc">Por la AS-112, de camino a la A-66.</span></span><span class="sitio__min"><span class="cifra">17</span><small>min en coche</small></span></button></li>
+          <li><button type="button" class="sitio" data-sitio="picu-torres" aria-pressed="false"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-monte" width="24" height="24"/></svg><span class="sitio__txt"><b class="sitio__nom">Picu Torres</b><span class="sitio__desc">Una de las cumbres del Alto Aller. Se sube andando.</span></span><span class="sitio__min"><span>a pie</span></span></button></li>
+          <li><button type="button" class="sitio" data-sitio="pesca" aria-pressed="false"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-pesca" width="24" height="24"/></svg><span class="sitio__txt"><b class="sitio__nom">El coto del Aller</b><span class="sitio__desc">Uno de los cotos más importantes del norte, desde Collanzo hasta el puente de Levinco.</span></span><span class="sitio__min"><span>delante de casa</span></span></button></li>
+          <li><button type="button" class="sitio" data-sitio="berrea" aria-pressed="false"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-hoja" width="24" height="24"/></svg><span class="sitio__txt"><b class="sitio__nom">La berrea</b><span class="sitio__desc">En otoño, la berrea de los venados en los montes del valle.</span></span><span class="sitio__min"><span>en otoño</span></span></button></li>
+        </ul>
+      <p class="alrededor__mas"><b>Y además:</b> rutas a pie, en bici o a caballo, algunas para niños (la Vía Carisa, la Ruta de les Branes, el Anillo Ciclista de la Montaña Central); parapente en Cotobello; escalada en Pelúgano y Cuevas; baños en verano en los pozos del río San Isidro; y la historia minera de Bustiello y los pozos San Fernando y Santiago.</p>
+      <p class="alrededor__fuente">Minutos de OSRM sobre OpenStreetMap, sin tráfico, nieve ni cadenas. Orientativos.</p>
+    </div>
+  </section>
+
+  <!-- 5 · RESERVAR: el simulador (no hay motor real). La casa desde arriba. -->
+  <section class="reservar" id="reservar" aria-labelledby="t-reservar">
+    <div class="reservar__hoja cartela">
+      <i class="punto" data-parada="5" aria-hidden="true"></i>
+      <div class="reservar__cab">
+        <h2 class="sec-tit" id="t-reservar">Fechas libres</h2>
+        <p class="demo-sello" id="demo-sello"><svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-info" width="22" height="22"/></svg><span><b>Demostración.</b> El calendario y las noches ocupadas son de ejemplo: no se envía ni se guarda nada.</span></p>
+      </div>
+      <div class="motor" id="motor" aria-live="off">
+        <p class="motor__sinjs">El calendario necesita JavaScript. Para reservar, llama al <a href="tel:+34669750209">669 75 02 09</a>.</p>
+      </div>
+      <details class="supuestos">
+        <summary>Supuestos de esta demostración</summary>
+        <ul>
+          <li>Precio por apartamento y noche: 85 € en temporada baja y 115 € en alta. Sale de su tarifa de 2021, dentro de la horquilla oficial de 70 a 150 €.</li>
+          <li>Temporada alta, la de la nieve: del 26 de noviembre a fin de Semana Santa.</li>
+          <li>Nochevieja, 150 €. Cama supletoria, 12 € la noche desde la 5.ª persona.</li>
+          <li>Mínimo 2 noches.</li>
+          <li>El Salao es el de 4 plazas; La Panera y El Capitán, de 4 a 5.</li>
+        </ul>
+        <p>Todo a confirmar con la casa.</p>
+      </details>
+      <p class="reservar__tel">¿Prefieres llamar? <a href="tel:+34669750209">669 75 02 09</a> · fijo <a href="tel:+34985487417">985 487 417</a></p>
+    </div>
+  </section>
+
+  <!-- 6 · LLEGAR Y CONTACTO: la maqueta se queda quieta, terminada, con la casa señalada -->
+  <section class="llegar" id="llegar" aria-labelledby="t-llegar">
+    <div class="llegar__hoja cartela">
+      <i class="punto" data-parada="6" aria-hidden="true"></i>
+      <h2 class="sec-tit" id="t-llegar">Cómo llegar</h2>
+      <div class="llegar__cols">
+        <div class="llegar__b">
+          <h3><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-pin" width="24" height="24"/></svg>La casa</h3>
+          <address>Ctra. General 48<br>33680 Collanzo (Aller), Asturias</address>
+          <p class="llegar__tels"><a href="tel:+34669750209">669 75 02 09</a><br>fijo <a href="tel:+34985487417">985 487 417</a></p>
+        </div>
+        <div class="llegar__b">
+          <h3><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-coche" width="24" height="24"/></svg>En coche</h3>
+          <p>Por la A-66, salida 97 (Ujo-Moreda), y luego 20 km por la AS-112 hacia Moreda y el puerto de San Isidro. Desde la meseta, por el puerto de San Isidro (AS-253).</p>
+        </div>
+        <div class="llegar__b">
+          <h3><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-tren" width="24" height="24"/></svg>En tren o autobús</h3>
+          <p>Tren (Feve) y autobús (Alsa) a Oviedo y Gijón. Hay transporte público a menos de 500 m de la casa.</p>
+        </div>
+        <div class="llegar__b">
+          <h3><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-reloj" width="24" height="24"/></svg>Desde la casa, en coche</h3>
+
+          <ul class="minutos">
+            <li><span>Mieres</span><span><span class="cifra">29</span> min</span></li>
+            <li><span>Oviedo</span><span><span class="cifra">42</span> min</span></li>
+            <li><span>Gijón</span><span><span class="cifra">55</span> min</span></li>
+            <li><span>Aeropuerto de Asturias</span><span><span class="cifra">71</span> min</span></li>
+            <li><span>León</span><span><span class="cifra">98</span> min</span></li>
+          </ul>
+          <p class="llegar__nota">OSRM sobre OpenStreetMap, sin tráfico. Orientativo.</p>
+        </div>
+      </div>
+      <div class="mapa" id="mapa">
+        <button class="btn btn--linea mapa__btn" type="button" id="mapa-btn" data-map-src="https://www.google.com/maps?q=Apartamentos+Casa+Mar%C3%ADa+Juan%C3%ADn,+Ctra.+General+48,+33680+Collanzo,+Asturias&amp;output=embed"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-mapa" width="20" height="20"/></svg>Ver el mapa de Google</button>
+        <p class="mapa__nota">El mapa es de Google y puede poner sus cookies: solo se carga si lo pides.</p>
+      </div>
+    </div>
+    <p class="llegar__fin" aria-hidden="true"><span>Casa María Juanín, en Collanzo. Hasta pronto.</span></p>
+  </section>
+
+</main>
+
+<footer class="pie" id="pie">
+  <div class="env pie__in">
+    <div class="pie__marca">
+      <span class="pie__logo tinta"><img src="../marca/logo-original.png" width="195" height="84" alt="El logotipo de siempre de Casa María Juanín: el dibujo de la fachada y su nombre con dos llaves" loading="lazy"></span>
+      <p class="pie__nombre">Casa María Juanín</p>
+    </div>
+    <div class="pie__cols">
+      <div><h2 class="pie__h">Para reservar o preguntar</h2><p><a class="pie__tel" href="tel:+34669750209">669 75 02 09</a><br>fijo <a href="tel:+34985487417">985 487 417</a></p></div>
+      <div><h2 class="pie__h">Dónde</h2><p>Ctra. General 48<br>33680 Collanzo (Aller), Asturias</p></div>
+      <div><h2 class="pie__h">Registro</h2><p>Apartamentos turísticos, 2 llaves<br>Turismo de Asturias: <span class="cifra">AT0510</span></p></div>
+    </div>
+    <div class="pie__legal">
+      <nav aria-label="Información legal"><a href="../aviso-legal.html">Aviso legal</a><a href="../privacidad.html">Privacidad</a><a href="../cookies.html">Cookies</a><a href="../accesibilidad.html">Accesibilidad</a><button type="button" class="enlace" id="abrir-cookies">Preferencias de cookies</button></nav>
+      <p>Fotos: las de su web. Edificios: Dirección General del Catastro. Relieve y ortofoto: © IGN (CC BY 4.0). Ríos, calles, sitios y rutas: © colaboradores de OpenStreetMap (ODbL), con OSRM. Iconos: Phosphor (MIT).</p>
+    </div>
+  </div>
+</footer>
+
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Esta web no usa cookies de análisis ni de publicidad: solo guarda en tu navegador que has visto este aviso. El mapa de Google se carga solo si lo pides. <a href="../cookies.html">Más información</a></p>
+  <div class="cookies__acc"><button class="btn btn--lleno" type="button" id="ck-si">Entendido</button></div>
+</div>
+
+<!-- el visor de fotos: se abre por el NOMBRE de la foto, no por su puesto (checklist 11). Nunca amplía una foto. -->
+<dialog class="visor tinta" id="visor" aria-labelledby="visor-tit">
+  <div class="visor__in">
+    <p class="visor__tit" id="visor-tit">Fotos</p>
+    <figure class="visor__fig"><img id="visor-img" alt="" decoding="async"><figcaption id="visor-pie"></figcaption></figure>
+    <button class="visor__btn visor__ant" type="button" id="visor-ant" aria-label="Foto anterior"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-flecha-izq" width="24" height="24"/></svg></button>
+    <button class="visor__btn visor__sig" type="button" id="visor-sig" aria-label="Foto siguiente"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-flecha-der" width="24" height="24"/></svg></button>
+    <p class="visor__cuenta cifra" id="visor-cuenta" aria-live="polite"></p>
+    <button class="visor__cerrar" type="button" id="visor-cerrar"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-cerrar" width="20" height="20"/></svg><span>Cerrar</span></button>
+  </div>
+</dialog>
+
+<!-- el foco del teclado con la forma del motivo (PLIEGO §5 bis): la línea de corte de un plano (trazo y punto) con sus
+     dos flechas de sección. Lo coloca js/main.js; el contorno del CSS queda debajo por si este no llega. -->
+<div class="foco" id="foco" aria-hidden="true"><svg class="foco__linea" preserveAspectRatio="none"><rect x="1" y="1" width="10" height="10"/></svg><i class="foco__flecha foco__flecha--i"></i><i class="foco__flecha foco__flecha--d"></i></div>
+
+<!-- MANDO DE MAQUETA (no viaja al cliente): solo con ?revision. Abajo a la izquierda, bajo «Ver plano». -->
+<div class="mando" id="mando" data-foco="claro" hidden>
+  <div class="mando__g" role="group" aria-label="Versión">
+    <span class="mando__eti">Versión</span>
+    <button type="button" data-densidad="maqueta" aria-pressed="true">Maqueta</button>
+    <button type="button" data-densidad="sobria" aria-pressed="false">Sobria</button>
+  </div>
+  <div class="mando__g" role="group" aria-label="Color">
+    <span class="mando__eti">Color</span>
+    <button type="button" data-color="galeria" aria-pressed="true">Galería</button>
+    <button type="button" data-color="ladrillo" aria-pressed="false">Ladrillo</button>
+    <button type="button" data-color="monte" aria-pressed="false">Monte</button>
+  </div>
+</div>
+<!-- fin del MANDO DE MAQUETA -->
+
+<script type="application/json" id="datos-fotos">[{"n":"panera-salon","g":"panera","t":"La Panera · Salón y cocina","alt":"Salón de La Panera: pared de piedra, sofá, mesa de comedor y la cocina al fondo","ancho":800,"alto":600,"anchos":[480,800]},{"n":"panera-dormitorio-rayas","g":"panera","t":"La Panera · Dormitorio de las rayas","alt":"Dormitorio de La Panera con dos camas, pared de rayas azules y mecedora junto a la ventana","ancho":800,"alto":600,"anchos":[480,800]},{"n":"panera-dormitorio-rayas-2","g":"panera","t":"La Panera · Dormitorio de las rayas","alt":"El mismo dormitorio desde otro ángulo, con retratos antiguos de la familia en la pared","ancho":800,"alto":600,"anchos":[480,800]},{"n":"panera-dormitorio-dosel","g":"panera","t":"La Panera · Dormitorio del dosel","alt":"Dormitorio de La Panera con dosel de tul y colchas de flores azules","ancho":800,"alto":600,"anchos":[480,800]},{"n":"panera-dormitorio-dosel-2","g":"panera","t":"La Panera · Dormitorio del dosel","alt":"El dormitorio del dosel con sus dos camas","ancho":800,"alto":600,"anchos":[480,800]},{"n":"capitan-dormitorio","g":"capitan","t":"El Capitán · Dormitorio","alt":"Dormitorio de El Capitán con dos camas de forja, pared verde con flores pintadas y armario de madera","ancho":800,"alto":600,"anchos":[480,800]},{"n":"capitan-detalle","g":"capitan","t":"El Capitán · Detalle","alt":"Un vestido blanco antiguo colgado en la puerta del armario y un osito de peluche en la butaca","ancho":800,"alto":600,"anchos":[480,800]},{"n":"capitan-ventana","g":"capitan","t":"El Capitán · Desde la ventana","alt":"Geranios rojos en la ventana de El Capitán y, detrás, el monte verde del valle","ancho":800,"alto":600,"anchos":[480,800]},{"n":"salao-salon","g":"salao","t":"El Salao · Salón","alt":"Salón de El Salao con sofá rojo, mesa de comedor con frutero y muebles antiguos de la familia","ancho":800,"alto":600,"anchos":[480,800]},{"n":"salao-comedor","g":"salao","t":"El Salao · Salón","alt":"El salón comedor de El Salao con sus ventanas de madera","ancho":800,"alto":600,"anchos":[480,800]},{"n":"salao-cocina","g":"salao","t":"El Salao · Cocina","alt":"Cocina de El Salao con muebles de madera y azulejos de dibujo","ancho":800,"alto":600,"anchos":[480,800]},{"n":"salao-dormitorio","g":"salao","t":"El Salao · Dormitorio de matrimonio","alt":"Dormitorio de El Salao con cama de matrimonio de forja y colcha blanca","ancho":800,"alto":600,"anchos":[480,800]},{"n":"salao-dormitorio-dos-camas","g":"salao","t":"El Salao · Dormitorio de dos camas","alt":"Dormitorio de El Salao con dos camas y cabeceros de madera","ancho":800,"alto":600,"anchos":[480,800]},{"n":"fachada","g":"casa","t":"La casa","alt":"La fachada de Casa María Juanín a pleno sol: crema, bandas de ladrillo y la galería acristalada azul","ancho":1024,"alto":794,"anchos":[480,800,1024]},{"n":"porche","g":"casa","t":"La casa","alt":"El porche de la casa con hortensias en flor","ancho":800,"alto":600,"anchos":[480,800]}]</script>
+<script src="js/ahora.js?v=17ff8a64"></script>
+<script src="js/reserva.js?v=e6efa959" defer></script>
+<script src="js/mundo.js?v=4891deac" defer></script>
+<script src="js/main.js?v=2b750dda" defer></script>
+<script src="../propuestas.js" defer></script>
+</body>
+</html>

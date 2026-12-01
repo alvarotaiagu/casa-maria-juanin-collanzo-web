@@ -16,7 +16,8 @@
     { id: 'A', ruta: '', nombre: 'Sintoniza' },
     { id: 'B', ruta: 'b/', nombre: 'Como en casa' },
     { id: 'C', ruta: 'c/', nombre: 'El ultramarinos' },
-    { id: 'D', ruta: 'd/', nombre: 'La fachada' }
+    { id: 'D', ruta: 'd/', nombre: 'La fachada' },
+    { id: 'E', ruta: 'e/', nombre: 'La casa en maqueta' }
   ];
   var aqui = location.pathname.replace(/index\.html$/, '');
   var actual = 'A';

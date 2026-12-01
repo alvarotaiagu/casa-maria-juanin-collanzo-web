@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Propuesta E «La casa en maqueta» para Apartamentos Casa María Juanín (Collanzo, Aller). Maqueta local, sin publicar.
+     Se edita este index.src.html; index.html lo genera construir.mjs. Web (este fichero) + Mundo (js/mundo.js, el 3D). -->
+<title>Casa María Juanín · Tres apartamentos en Collanzo, Alto Aller</title>
+<meta name="description" content="Apartamentos Casa María Juanín: tres apartamentos turísticos en el antiguo ultramarinos de la familia, en Collanzo (Aller), a {{veinte}} minutos de Fuentes de Invierno y San Isidro.">
+<meta property="og:title" content="Casa María Juanín · La casa en maqueta">
+<meta property="og:description" content="Tres apartamentos en el antiguo ultramarinos de la familia, en Collanzo, Alto Aller.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="../img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ECEAE4">
+<!-- script bloqueante: clase «js», window.Juanin, entrar siempre arriba (checklist 12), ?sin-webgl, ?ligera y el mando -->
+<script>
+(function (d, w) {
+  var h = d.documentElement;
+  h.classList.add('js');
+  w.Juanin = w.Juanin || {};
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  if (!location.hash) w.scrollTo(0, 0);
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has('sin-webgl')) h.classList.add('sin-webgl');
+    if (q.has('ligera')) h.classList.add('ligera');
+    if (!w.matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('con-movimiento');
+    // MANDO DE MAQUETA (no viaja al cliente): solo con ?revision; la elección va en la dirección, no se guarda
+    if (q.has('revision')) {
+      h.classList.add('revision');
+      if (q.get('densidad') === 'sobria') h.classList.add('densidad-sobria');
+      if (/^(ladrillo|monte)$/.test(q.get('color') || '')) h.classList.add('color-' + q.get('color'));
+    }
+    // fin del MANDO DE MAQUETA
+  } catch (e) {}
+})(document, window);
+</script>
+<link rel="preload" href="fuentes/suse-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/mundo.css">
+<link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../marca/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<!--iconos-->
+
+<header class="cab" id="cab">
+  <div class="cab__in">
+    <a class="cab__marca" href="#inicio" aria-label="Casa María Juanín, al principio"><span class="cab__nombre">Casa María Juanín</span><span class="cab__lugar">Collanzo</span></a>
+    <nav class="cab__nav" aria-label="Secciones">
+      <a href="#casa">La casa</a>
+      <a href="#apartamentos">Apartamentos</a>
+      <a href="#alrededor">Alrededor</a>
+      <a href="#llegar">Llegar</a>
+    </nav>
+    <a class="btn btn--lleno cab__cta" href="#reservar">Ver fechas</a>
+    <button class="cab__menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil"><span class="cab__menu-raya" aria-hidden="true"></span><span class="vh">Menú</span></button>
+  </div>
+</header>
+<div class="menu-movil" id="menu-movil" aria-hidden="true">
+  <nav aria-label="Secciones (móvil)">
+    <a href="#casa">La casa</a>
+    <a href="#apartamentos">Los tres apartamentos</a>
+    <a href="#todos">Lo de todos</a>
+    <a href="#alrededor">Alrededor</a>
+    <a href="#reservar">Reservar</a>
+    <a href="#llegar">Llegar</a>
+  </nav>
+  <p class="menu-movil__tel"><a href="tel:+34669750209">669 75 02 09</a> · <a href="tel:+34985487417">985 487 417</a></p>
+</div>
+
+<main id="contenido">
+
+  <!-- EL MUNDO (agente Mundo): el hueco fijo detrás del contenido. El respaldo inicial es de la Web (un bloque liso con
+       el nombre); Mundo lo cambia por su plan B 2D y su póster, y monta el 3D si el aparato puede.
+       Contrato: window.Juanin.mundo.montar(el, { movimiento, densidad, webgl, ligera }) → { destruir() }. -->
+  <div data-modulo="mundo" class="mundo" id="mundo">
+    <div class="mundo__respaldo"><p class="mundo__nombre"><span>Casa María Juanín</span></p></div>
+  </div>
+  <!-- «Ver en 3D» / «Ver plano»: abajo a la izquierda (el selector de propuestas va a la derecha) -->
+  <button class="vista" id="vista" type="button" aria-controls="mundo" hidden>${I:plano:20}<span>Ver plano</span></button>
+
+  <!-- 0 · PORTADA: alta sobre el Alto Aller, el cordal del puerto al fondo; el valle se levanta. El texto abajo a la
+       izquierda; arriba a la derecha, la foto de la fachada clavada al tablero, como la foto de referencia de una maqueta
+       (la casa se ve en la primera pantalla). -->
+  <section class="portada" id="inicio" aria-labelledby="t-portada">
+    <i class="punto" data-parada="0" aria-hidden="true"></i>
+    <figure class="referencia">
+      <button type="button" class="referencia__btn" data-visor="fachada" aria-label="Ver en grande la fachada de la casa"><img data-foto="fachada" data-alt="La fachada de Casa María Juanín a pleno sol: crema, bandas de ladrillo y la galería acristalada azul" data-sizes="(min-width: 760px) 340px, 44vw" data-prioridad></button>
+      <figcaption>Ctra. General 48, Collanzo</figcaption>
+    </figure>
+    <div class="portada__in">
+      <h1 class="portada__h" id="t-portada"><span class="portada__nombre">Casa María Juanín</span> <span class="portada__tit">Tres apartamentos en el antiguo ultramarinos de la familia</span></h1>
+      <p class="portada__sub">En Collanzo, en el Alto Aller, a {{veinte}} minutos de Fuentes de Invierno y San Isidro.</p>
+      <p class="portada__acc"><a class="btn btn--lleno" href="#reservar">Ver fechas</a><a class="btn btn--linea" href="tel:+34669750209" aria-label="Llamar al 669 75 02 09">${I:tel:20}Llamar</a></p>
+    </div>
+  </section>
+
+  <!-- 0 → 1 · DESCENSO: la cámara baja por el valle del Aller hasta Collanzo; la casa toma su color -->
+  <section class="descenso" aria-label="Bajando por el valle hasta la casa">
+    <p class="rotulo rotulo--1"><span>Valle abajo desde el puerto de San Isidro, siguiendo el río Aller.</span></p>
+    <p class="rotulo rotulo--2"><span>Entre los tejados de Collanzo, una casa en su color: crema, bandas de ladrillo y la galería azul.</span></p>
+  </section>
+
+  <!-- 1 · LA CASA: la casa en su calle. La historia como capas de una maqueta, y las cifras como cotas de plano. -->
+  <section class="casa" id="casa" aria-labelledby="t-casa">
+    <div class="casa__hoja cartela">
+      <i class="punto" data-parada="1" aria-hidden="true"></i>
+      <h2 class="sec-tit" id="t-casa">Siempre fue de la misma familia</h2>
+      <ol class="capas">
+        <li class="capa capa--3"><p class="capa__cuando">Desde 2006</p><p>Rehabilitada conservando su estructura: tres apartamentos amplios, con <b>muebles de la familia restaurados a mano</b> y una <b>colección de radios antiguas</b>.</p></li>
+        <li class="capa capa--2"><p class="capa__cuando">Siglo XX</p><p>El comedor del restaurante <b>La Panera</b>, de los abuelos, abierto hasta finales del siglo XX.</p></li>
+        <li class="capa capa--1"><p class="capa__cuando">Finales del XIX</p><p>El comercio de ultramarinos <b>«Casa María Juanín»</b>, que da nombre a la casa.</p></li>
+      </ol>
+      <dl class="cotas">
+        <div><dt>Apartamentos</dt><dd class="cifra">3</dd></div>
+        <div><dt>Plazas</dt><dd><span class="cifra">14</span><small>2 de ellas supletorias</small></dd></div>
+        <div><dt>Categoría</dt><dd><span class="cifra">2</span><small>llaves</small></dd></div>
+        <div><dt>Registro de Turismo</dt><dd class="cifra cotas__reg">AT0510</dd></div>
+      </dl>
+      <p class="casa__trato">Turismo de Asturias destaca su colección de radios y su trato familiar.</p>
+    </div>
+  </section>
+
+  <!-- 2 · LA CASA SE ABRE: la maqueta se secciona por plantas (sin inventar la distribución interior). Un rótulo. -->
+  <section class="abre" id="apartamentos" aria-labelledby="t-abre">
+    <i class="punto" data-parada="2" aria-hidden="true"></i>
+    <div class="abre__rotulo">
+      <h2 class="abre__tit" id="t-abre">Tres plantas, tres apartamentos</h2>
+      <p>Uno por planta, y cada uno con un nombre de la historia de la familia. <span class="abre__toca">Toca una planta de la maqueta para ir a su apartamento.</span></p>
+    </div>
+  </section>
+
+  <!-- 2.1 … 2.3 · POR PLANTAS: la cámara ilumina la planta de cada apartamento al leerlo (dos marcadores iguales por
+       panel: mientras se lee, s se queda quieto). Paneles generados por construir.mjs desde ../data/apartamentos.json -->
+  <div class="aptos">
+<!--aptos-->
+    <p class="aptos__nota" id="nota-plazas">Personas: Turismo de Asturias da dos apartamentos de 4 a 5 plazas y uno de 4, sin decir cuál. <span class="sup">Supuesto</span>: El Salao es el de 4. Qué apartamento está en cada planta, según su web de 2011.</p>
+  </div>
+
+  <!-- OPINIONES: entre las plantas y la hoja; la cámara se aparta de la casa -->
+  <section class="opiniones" id="opiniones" aria-labelledby="t-opi">
+    <div class="opiniones__hoja cartela">
+      <h2 class="vh" id="t-opi">Opiniones</h2>
+      <figure class="opiniones__pan"><img data-foto="pan" data-alt="Pan casero recién hecho sobre la mesa de la casa" data-sizes="(min-width: 760px) 220px, 40vw"></figure>
+      <div class="opiniones__txt">
+        <figure class="cita cita--grande"><blockquote><p>«La propietaria muy atenta, hasta te recibe con unos dulces.»</p></blockquote><figcaption>En Google</figcaption></figure>
+        <figure class="cita"><blockquote><p>«Lugar encantador y la dueña muy amable, muy agradecida por el trato recibido.»</p></blockquote><figcaption>En Google</figcaption></figure>
+        <figure class="cita"><blockquote><p>«Excelente atención por parte de los propietarios, muy atentos en todo momento.»</p></blockquote><figcaption>En Google</figcaption></figure>
+        <ul class="notas">
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Apartamentos%20Casa%20Mar%C3%ADa%20Juan%C3%ADn%20Collanzo" rel="noopener" target="_blank"><span class="cifra">4,9</span><span>de 5 en Google, con 56 reseñas</span></a></li>
+          <li><a href="https://www.booking.com/searchresults.es.html?ss=Casa%20Mar%C3%ADa%20Juan%C3%ADn%20Collanzo" rel="noopener" target="_blank"><span class="cifra">9,6</span><span>de 10 en Booking, con 66 comentarios</span></a></li>
+        </ul>
+        <p class="notas__fecha">Notas a 24 de noviembre de 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · LO DE TODOS: una hoja tapa el mundo, que se queda quieto y NO pinta (dos marcadores 3) -->
+  <section class="hoja" id="todos" aria-labelledby="t-todos">
+    <i class="punto" data-parada="3" aria-hidden="true"></i>
+    <div class="hoja__in">
+      <div class="env">
+        <!-- MANDO DE MAQUETA: la tabla de «Sobria» -->
+<!--vistazo-->
+        <!-- fin del MANDO DE MAQUETA -->
+        <h2 class="sec-tit" id="t-todos">Lo que tienen los tres</h2>
+        <p class="hoja__lede">Cada apartamento es una casa entera, con su salón, su cocina y su baño. Lo demás se comparte.</p>
+        <div class="ficha">
+          <section class="ficha__g ficha__g--ancho" aria-labelledby="f-cada">
+            <h3 id="f-cada">En cada apartamento</h3>
+            <ul>
+              <li>${I:salon:28}<span><b>Salón comedor amplio</b>con muebles de la familia</span></li>
+              <li>${I:cocina:28}<span><b>Cocina completa</b>microondas, vitrocerámica, frigorífico y menaje</span></li>
+              <li>${I:ducha:28}<span><b>Baño</b>con ducha de hidromasaje</span></li>
+              <li>${I:calefaccion:28}<span><b>Calefacción individual</b>en cada apartamento</span></li>
+              <li>${I:juegos:28}<span><b>Televisión y juegos de mesa</b>para las tardes de invierno</span></li>
+              <li>${I:wifi:28}<span><b>Wifi y teléfono</b>en los tres</span></li>
+            </ul>
+          </section>
+          <section class="ficha__g" aria-labelledby="f-nieve">
+            <h3 id="f-nieve">Para la nieve y los niños</h3>
+            <ul>
+              <li>${I:esqui:28}<span><b>Guardaesquís</b>y calientabotas</span></li>
+              <li>${I:cuna:28}<span><b>Cuna</b>y calientabiberones</span></li>
+              <li>${I:cama:28}<span><b>Camas supletorias</b>dos en toda la casa</span></li>
+            </ul>
+          </section>
+          <section class="ficha__g" aria-labelledby="f-ropa">
+            <h3 id="f-ropa">Ropa y limpieza</h3>
+            <ul>
+              <li>${I:ropa:28}<span><b>Ropa de cama y de baño</b>en los tres</span></li>
+              <li>${I:lavadora:28}<span><b>Lavandería</b>y plancha</span></li>
+              <li>${I:secador:28}<span><b>Secador</b>de pelo</span></li>
+              <li>${I:limpieza:28}<span><b>Servicio de limpieza</b>y recepción</span></li>
+            </ul>
+          </section>
+          <section class="ficha__g ficha__g--fuera" aria-labelledby="f-fuera">
+            <h3 id="f-fuera">Para estar</h3>
+            <figure class="ficha__foto"><button type="button" class="ficha__foto-btn" data-visor="porche" aria-label="Ver en grande el porche"><img data-foto="porche" data-alt="El porche de la casa con hortensias en flor" data-sizes="(min-width: 760px) 300px, 80vw"></button></figure>
+            <ul>
+              <li>${I:porche:28}<span><b>Porche</b>con hortensias</span></li>
+              <li>${I:barbacoa:28}<span><b>Jardín</b>con barbacoa</span></li>
+              <li>${I:lectura:28}<span><b>Rincón de lectura</b>en la casa</span></li>
+            </ul>
+          </section>
+        </div>
+        <div class="condiciones" aria-labelledby="t-cond">
+          <h3 class="condiciones__tit" id="t-cond">Condiciones</h3>
+          <dl class="condiciones__l">
+            <div><dt>${I:entrada:22}Entrada</dt><dd><span class="cifra">14:00</span><small>a partir de esa hora</small></dd></div>
+            <div><dt>${I:salida:22}Salida</dt><dd><span class="cifra">12:00</span><small>como muy tarde</small></dd></div>
+            <div><dt>${I:calendario:22}Estancia mínima</dt><dd><span class="cifra">2</span><small>noches <span class="sup">supuesto</span></small></dd></div>
+            <div><dt>${I:mascota:22}Mascotas</dt><dd><span>Bajo petición</span><small>avisando antes</small></dd></div>
+            <div><dt>${I:llave:22}Abierto</dt><dd><span>Todo el año</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <i class="punto punto--fin" data-parada="3" aria-hidden="true"></i>
+  </section>
+
+  <!-- 4 · ALREDEDOR: la cámara sube; al tocar un sitio, se marca con su etiqueta y minutos (juanin:sitio). Sin JS, la
+       lista se lee igual. Sitios y minutos: data/mundo-sitios.json (de Mundo; OSRM y ../ref/raw/rutas.json). -->
+  <section class="alrededor" id="alrededor" aria-labelledby="t-alrededor">
+    <div class="alrededor__hoja cartela">
+      <i class="punto" data-parada="4" aria-hidden="true"></i>
+      <h2 class="sec-tit" id="t-alrededor">Alrededor, el Alto Aller</h2>
+      <p class="alrededor__lede">Toca un sitio y la maqueta lo señala. Los minutos son en coche desde la puerta de casa.</p>
+<!--sitios-->
+      <p class="alrededor__mas"><b>Y además:</b> rutas a pie, en bici o a caballo, algunas para niños (la Vía Carisa, la Ruta de les Branes, el Anillo Ciclista de la Montaña Central); parapente en Cotobello; escalada en Pelúgano y Cuevas; baños en verano en los pozos del río San Isidro; y la historia minera de Bustiello y los pozos San Fernando y Santiago.</p>
+      <p class="alrededor__fuente">Minutos de OSRM sobre OpenStreetMap, sin tráfico, nieve ni cadenas. Orientativos.</p>
+    </div>
+  </section>
+
+  <!-- 5 · RESERVAR: el simulador (no hay motor real). La casa desde arriba. -->
+  <section class="reservar" id="reservar" aria-labelledby="t-reservar">
+    <div class="reservar__hoja cartela">
+      <i class="punto" data-parada="5" aria-hidden="true"></i>
+      <div class="reservar__cab">
+        <h2 class="sec-tit" id="t-reservar">Fechas libres</h2>
+        <p class="demo-sello" id="demo-sello">${I:info:22}<span><b>Demostración.</b> El calendario y las noches ocupadas son de ejemplo: no se envía ni se guarda nada.</span></p>
+      </div>
+      <div class="motor" id="motor" aria-live="off">
+        <p class="motor__sinjs">El calendario necesita JavaScript. Para reservar, llama al <a href="tel:+34669750209">669 75 02 09</a>.</p>
+      </div>
+      <details class="supuestos">
+        <summary>Supuestos de esta demostración</summary>
+        <ul>
+          <li>Precio por apartamento y noche: 85 € en temporada baja y 115 € en alta. Sale de su tarifa de 2021, dentro de la horquilla oficial de 70 a 150 €.</li>
+          <li>Temporada alta, la de la nieve: del 26 de noviembre a fin de Semana Santa.</li>
+          <li>Nochevieja, 150 €. Cama supletoria, 12 € la noche desde la 5.ª persona.</li>
+          <li>Mínimo 2 noches.</li>
+          <li>El Salao es el de 4 plazas; La Panera y El Capitán, de 4 a 5.</li>
+        </ul>
+        <p>Todo a confirmar con la casa.</p>
+      </details>
+      <p class="reservar__tel">¿Prefieres llamar? <a href="tel:+34669750209">669 75 02 09</a> · fijo <a href="tel:+34985487417">985 487 417</a></p>
+    </div>
+  </section>
+
+  <!-- 6 · LLEGAR Y CONTACTO: la maqueta se queda quieta, terminada, con la casa señalada -->
+  <section class="llegar" id="llegar" aria-labelledby="t-llegar">
+    <div class="llegar__hoja cartela">
+      <i class="punto" data-parada="6" aria-hidden="true"></i>
+      <h2 class="sec-tit" id="t-llegar">Cómo llegar</h2>
+      <div class="llegar__cols">
+        <div class="llegar__b">
+          <h3>${I:pin}La casa</h3>
+          <address>Ctra. General 48<br>33680 Collanzo (Aller), Asturias</address>
+          <p class="llegar__tels"><a href="tel:+34669750209">669 75 02 09</a><br>fijo <a href="tel:+34985487417">985 487 417</a></p>
+        </div>
+        <div class="llegar__b">
+          <h3>${I:coche}En coche</h3>
+          <p>Por la A-66, salida 97 (Ujo-Moreda), y luego 20 km por la AS-112 hacia Moreda y el puerto de San Isidro. Desde la meseta, por el puerto de San Isidro (AS-253).</p>
+        </div>
+        <div class="llegar__b">
+          <h3>${I:tren}En tren o autobús</h3>
+          <p>Tren (Feve) y autobús (Alsa) a Oviedo y Gijón. Hay transporte público a menos de 500 m de la casa.</p>
+        </div>
+        <div class="llegar__b">
+          <h3>${I:reloj}Desde la casa, en coche</h3>
+<!--minutos-->
+          <p class="llegar__nota">OSRM sobre OpenStreetMap, sin tráfico. Orientativo.</p>
+        </div>
+      </div>
+      <div class="mapa" id="mapa">
+        <button class="btn btn--linea mapa__btn" type="button" id="mapa-btn" data-map-src="https://www.google.com/maps?q=Apartamentos+Casa+Mar%C3%ADa+Juan%C3%ADn,+Ctra.+General+48,+33680+Collanzo,+Asturias&amp;output=embed">${I:mapa:20}Ver el mapa de Google</button>
+        <p class="mapa__nota">El mapa es de Google y puede poner sus cookies: solo se carga si lo pides.</p>
+      </div>
+    </div>
+    <p class="llegar__fin" aria-hidden="true"><span>Casa María Juanín, en Collanzo. Hasta pronto.</span></p>
+  </section>
+
+</main>
+
+<footer class="pie" id="pie">
+  <div class="env pie__in">
+    <div class="pie__marca">
+      <span class="pie__logo tinta"><img src="../marca/logo-original.png" width="195" height="84" alt="El logotipo de siempre de Casa María Juanín: el dibujo de la fachada y su nombre con dos llaves" loading="lazy"></span>
+      <p class="pie__nombre">Casa María Juanín</p>
+    </div>
+    <div class="pie__cols">
+      <div><h2 class="pie__h">Para reservar o preguntar</h2><p><a class="pie__tel" href="tel:+34669750209">669 75 02 09</a><br>fijo <a href="tel:+34985487417">985 487 417</a></p></div>
+      <div><h2 class="pie__h">Dónde</h2><p>Ctra. General 48<br>33680 Collanzo (Aller), Asturias</p></div>
+      <div><h2 class="pie__h">Registro</h2><p>Apartamentos turísticos, 2 llaves<br>Turismo de Asturias: <span class="cifra">AT0510</span></p></div>
+    </div>
+    <div class="pie__legal">
+      <nav aria-label="Información legal"><a href="../aviso-legal.html">Aviso legal</a><a href="../privacidad.html">Privacidad</a><a href="../cookies.html">Cookies</a><a href="../accesibilidad.html">Accesibilidad</a><button type="button" class="enlace" id="abrir-cookies">Preferencias de cookies</button></nav>
+      <p>Fotos: las de su web. Edificios: Dirección General del Catastro. Relieve y ortofoto: © IGN (CC BY 4.0). Ríos, calles, sitios y rutas: © colaboradores de OpenStreetMap (ODbL), con OSRM. Iconos: Phosphor (MIT).</p>
+    </div>
+  </div>
+</footer>
+
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Esta web no usa cookies de análisis ni de publicidad: solo guarda en tu navegador que has visto este aviso. El mapa de Google se carga solo si lo pides. <a href="../cookies.html">Más información</a></p>
+  <div class="cookies__acc"><button class="btn btn--lleno" type="button" id="ck-si">Entendido</button></div>
+</div>
+
+<!-- el visor de fotos: se abre por el NOMBRE de la foto, no por su puesto (checklist 11). Nunca amplía una foto. -->
+<dialog class="visor tinta" id="visor" aria-labelledby="visor-tit">
+  <div class="visor__in">
+    <p class="visor__tit" id="visor-tit">Fotos</p>
+    <figure class="visor__fig"><img id="visor-img" alt="" decoding="async"><figcaption id="visor-pie"></figcaption></figure>
+    <button class="visor__btn visor__ant" type="button" id="visor-ant" aria-label="Foto anterior">${I:flecha-izq}</button>
+    <button class="visor__btn visor__sig" type="button" id="visor-sig" aria-label="Foto siguiente">${I:flecha-der}</button>
+    <p class="visor__cuenta cifra" id="visor-cuenta" aria-live="polite"></p>
+    <button class="visor__cerrar" type="button" id="visor-cerrar">${I:cerrar:20}<span>Cerrar</span></button>
+  </div>
+</dialog>
+
+<!-- el foco del teclado con la forma del motivo (PLIEGO §5 bis): la línea de corte de un plano (trazo y punto) con sus
+     dos flechas de sección. Lo coloca js/main.js; el contorno del CSS queda debajo por si este no llega. -->
+<div class="foco" id="foco" aria-hidden="true"><svg class="foco__linea" preserveAspectRatio="none"><rect x="1" y="1" width="10" height="10"/></svg><i class="foco__flecha foco__flecha--i"></i><i class="foco__flecha foco__flecha--d"></i></div>
+
+<!-- MANDO DE MAQUETA (no viaja al cliente): solo con ?revision. Abajo a la izquierda, bajo «Ver plano». -->
+<div class="mando" id="mando" data-foco="claro" hidden>
+  <div class="mando__g" role="group" aria-label="Versión">
+    <span class="mando__eti">Versión</span>
+    <button type="button" data-densidad="maqueta" aria-pressed="true">Maqueta</button>
+    <button type="button" data-densidad="sobria" aria-pressed="false">Sobria</button>
+  </div>
+  <div class="mando__g" role="group" aria-label="Color">
+    <span class="mando__eti">Color</span>
+    <button type="button" data-color="galeria" aria-pressed="true">Galería</button>
+    <button type="button" data-color="ladrillo" aria-pressed="false">Ladrillo</button>
+    <button type="button" data-color="monte" aria-pressed="false">Monte</button>
+  </div>
+</div>
+<!-- fin del MANDO DE MAQUETA -->
+
+<!--datos-fotos-->
+<script src="js/ahora.js"></script>
+<script src="js/reserva.js" defer></script>
+<script src="js/mundo.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="../propuestas.js" defer></script>
+</body>
+</html>

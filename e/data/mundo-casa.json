@@ -1,0 +1,253 @@
+{
+ "nombre": "Casa María Juanín",
+ "direccion": "Ctra. General 48 · 33680 Collanzo (Aller)",
+ "lat": 43.123191,
+ "lon": -5.56304,
+ "cota": 528.0,
+ "que_es": "el portal (punto de acceso de la dirección en el Catastro, en el lindero de la carretera)",
+ "catastro": "1678804TN9717N",
+ "fuente": "Dirección General del Catastro: Consulta_RCCOOR_Distancia y Consulta_DNPRC, dirección INSPIRE (wfsAD, punto «Entrance» de CR GENERAL 48), parcela (wfsCP) y edificio (wfsBU), 2026-12-01; ortofoto PNOA (© IGN, CC BY 4.0); cota del MDT05 del IGN (CC BY 4.0). Comprobación en MUNDO.md, «La casa».",
+ "catastroFicha": {
+  "rc": "1678804TN9717N",
+  "direccionCatastro": "CR GENERAL 48 33680 ALLER (ASTURIAS)",
+  "uso": "Ocio y Hosteleria",
+  "m2Construidos": 249,
+  "ano": 2005,
+  "plantas": [
+   {
+    "uso": "Hotelero",
+    "escalera": "E",
+    "planta": "00",
+    "puerta": "01",
+    "m2": 79
+   },
+   {
+    "uso": "Hotelero",
+    "escalera": "E",
+    "planta": "01",
+    "puerta": "01",
+    "m2": 85
+   },
+   {
+    "uso": "Hotelero",
+    "escalera": "1",
+    "planta": "02",
+    "puerta": "01",
+    "m2": 85
+   }
+  ]
+ },
+ "plantas_sobre_rasante": 3,
+ "niveles": [
+  {
+   "planta": "00",
+   "m2": 79
+  },
+  {
+   "planta": "01",
+   "m2": 85
+  },
+  {
+   "planta": "02",
+   "m2": 85
+  }
+ ],
+ "huella_m2": 79,
+ "parcela": {
+  "rc": "1678804TN9717N",
+  "m2": 79,
+  "anillo": [
+   [
+    43.123118,
+    -5.563064
+   ],
+   [
+    43.123132,
+    -5.563117
+   ],
+   [
+    43.123136,
+    -5.563114
+   ],
+   [
+    43.123182,
+    -5.563075
+   ],
+   [
+    43.123197,
+    -5.563062
+   ],
+   [
+    43.123142,
+    -5.56294
+   ],
+   [
+    43.123135,
+    -5.562924
+   ],
+   [
+    43.123119,
+    -5.562927
+   ],
+   [
+    43.123118,
+    -5.563064
+   ]
+  ]
+ },
+ "partes": [
+  {
+   "id": "1678804TN9717N_part1",
+   "pisos": 3,
+   "bajo": 0,
+   "anillo": [
+    [
+     43.123118,
+     -5.563064
+    ],
+    [
+     43.123132,
+     -5.563117
+    ],
+    [
+     43.123136,
+     -5.563114
+    ],
+    [
+     43.123182,
+     -5.563075
+    ],
+    [
+     43.123197,
+     -5.563062
+    ],
+    [
+     43.123142,
+     -5.56294
+    ],
+    [
+     43.123135,
+     -5.562924
+    ],
+    [
+     43.123119,
+     -5.562927
+    ],
+    [
+     43.123118,
+     -5.563064
+    ]
+   ]
+  }
+ ],
+ "fachada": {
+  "rumbo": 32,
+  "hacia": "nornordeste",
+  "largo_m": 11.64,
+  "portal_a_fachada_m": 0.37,
+  "lados": [
+   {
+    "m": 4.58,
+    "normal_rumbo": 200,
+    "hacia": "sursuroeste"
+   },
+   {
+    "m": 0.51,
+    "normal_rumbo": 299,
+    "hacia": "oestenoroeste"
+   },
+   {
+    "m": 6.01,
+    "normal_rumbo": 302,
+    "hacia": "oestenoroeste"
+   },
+   {
+    "m": 1.97,
+    "normal_rumbo": 302,
+    "hacia": "oestenoroeste"
+   },
+   {
+    "m": 11.64,
+    "normal_rumbo": 32,
+    "hacia": "nornordeste"
+   },
+   {
+    "m": 1.51,
+    "normal_rumbo": 31,
+    "hacia": "nornordeste"
+   },
+   {
+    "m": 1.79,
+    "normal_rumbo": 98,
+    "hacia": "este"
+   },
+   {
+    "m": 11.13,
+    "normal_rumbo": 179,
+    "hacia": "sur"
+   }
+  ]
+ },
+ "partida": {
+  "lat": 43.1231988,
+  "lon": -5.5630593,
+  "de": "ref/DATOS-CASA-MARIA-JUANIN.md (GPS)",
+  "parcela_catastro": "1678804TN9717N",
+  "a_metros_del_portal": 1.8,
+  "parcela_mas_cercana_m": 0.2,
+  "siguiente": {
+   "rc": "1678803TN9717N",
+   "dir": "CR GENERAL 46(D) ALLER (ASTURIAS)",
+   "dist_m": 0.22
+  }
+ },
+ "vecinos": [
+  "26",
+  "28",
+  "32",
+  "33",
+  "34",
+  "35",
+  "36",
+  "37",
+  "38",
+  "39",
+  "40",
+  "41",
+  "42",
+  "43",
+  "44",
+  "45",
+  "46",
+  "47",
+  "48",
+  "49",
+  "50",
+  "51",
+  "52",
+  "54",
+  "55",
+  "56",
+  "57",
+  "59",
+  "60",
+  "61",
+  "63",
+  "29A",
+  "29B",
+  "29C",
+  "33D",
+  "42D",
+  "43D",
+  "46D",
+  "50D",
+  "56D",
+  "58A",
+  "63C",
+  "63D",
+  "63T",
+  "S-N"
+ ],
+ "nota_plantas": "El Catastro da TRES niveles sobre rasante (planta 00 de 79 m², 01 de 85 m² y 02 de 85 m²; uso hotelero, reforma de 2005), y la foto de la fachada también: planta baja con la puerta, primera y segunda bajo el alero. Con tres apartamentos, uno por nivel: la web de 2011 («La Panera 1.ª, El Capitán 2.ª, El Salao 3.ª») cuenta las plantas desde la calle, así que La Panera es la planta baja (donde estaban la tienda y el comedor del restaurante), El Capitán la primera y El Salao la segunda, la de arriba. La maqueta los pone así: abajo, en medio y arriba. Para los textos: «abajo / en medio / arriba» o «planta baja / primera / segunda» (no «1.ª, 2.ª, 3.ª», que suma una planta que no existe). A confirmar con la dueña.",
+ "licencias": "Catastro: © Dirección General del Catastro (reutilización libre con cita de la fuente). Ortofoto PNOA y MDT: © IGN, CC BY 4.0."
+}

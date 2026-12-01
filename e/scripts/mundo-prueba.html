@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mundo · prueba</title>
+<!-- Página de prueba de la maqueta (agente Mundo 3D): solo el módulo, con las variables de la Web y Juanin.ahora().
+     En Chrome: http://localhost:8975/scripts/mundo-prueba.html?fps  (y ?fecha=AAAA-MM-DD, ?hora=HH:MM, ?ligera,
+     ?densidad=sobria, ?sin-webgl). El deslizador mueve s (0 … 7) como el scroll de la página; el selector, «Alrededor». -->
+<style>
+  :root { --fondo: #ECEAE4; --fondo-2: #E1DED6; --superficie: #F8F7F3; --texto: #1C2333; --texto-suave: #4B5162; --galeria: #204781; --acento: #204781;
+    --ladrillo: #945F54; --crema: #E9D9B6; --linea: #CDCAC1; --canto: #D3CFC4; --cabecera: 64px; --margen: 24px; --curva: cubic-bezier(.2, .8, .2, 1);
+    --letra-texto: system-ui, sans-serif; --letra-titular: system-ui, sans-serif; --letra-cifras: ui-monospace, monospace; }
+  html, body { margin: 0; background: var(--fondo); font-family: system-ui, sans-serif; }
+  svg { max-width: 100%; }   /* como base.css de la Web: la trampa de Apartantiguo (el plano que se encogía) */
+  .mundo { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--fondo); }
+  .mundo__respaldo { position: absolute; inset: 0; display: grid; place-items: center; }
+  .mando { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 5; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: var(--superficie); border: 1.5px solid var(--texto); padding: 8px; font: 13px system-ui; }
+  .mando input[type=range] { flex: 1; min-width: 160px; }
+</style>
+<link rel="stylesheet" href="../css/mundo.css">
+</head>
+<body>
+<div data-modulo="mundo" class="mundo" id="mundo"><div class="mundo__respaldo"><p class="mundo__nombre">Casa María Juanín</p></div></div>
+<form class="mando" onsubmit="return false">
+  <label>s <input id="s" type="range" min="0" max="7" step="0.01" value="0"></label><output id="so">0</output>
+  <select id="sitio"><option value="">(sitio)</option></select>
+</form>
+<script src="../js/ahora.js"></script>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (!window.Juanin || !window.Juanin.ahora) {   // por si falta ahora.js de la Web
+      window.Juanin = window.Juanin || {}; window.Juanin.ahora = function () { return new Date(); };
+    }
+    if (q.get('densidad') === 'sobria') document.documentElement.classList.add('densidad-sobria');
+  })();
+</script>
+<script src="../js/mundo.js" defer></script>
+<script>
+  addEventListener('DOMContentLoaded', function () {
+    var q = new URLSearchParams(location.search), el = document.getElementById('mundo');
+    var reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.inst = window.Juanin.mundo.montar(el, { movimiento: !reducido, densidad: q.get('densidad') === 'sobria' ? 'sobria' : 'maqueta', webgl: !q.has('sin-webgl'), ligera: q.has('ligera') });
+    var s = document.getElementById('s'), so = document.getElementById('so'), sel = document.getElementById('sitio');
+    s.addEventListener('input', function () { so.textContent = s.value; window.dispatchEvent(new CustomEvent('juanin:recorrido', { detail: { s: +s.value } })); });
+    fetch('../data/mundo-sitios.json').then(function (r) { return r.json(); }).then(function (j) {
+      j.sitios.forEach(function (x) { var o = document.createElement('option'); o.value = x.id; o.textContent = x.nombre; sel.appendChild(o); });
+    });
+    sel.addEventListener('change', function () { window.dispatchEvent(new CustomEvent('juanin:sitio', { detail: { id: sel.value || null } })); });
+    document.addEventListener('juanin:apartamento', function (e) { so.textContent = 'tocado: ' + e.detail.id; window.tocado = e.detail.id; });
+  });
+</script>
+</body>
+</html>
