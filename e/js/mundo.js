@@ -191,10 +191,11 @@
     var yc = function (k, ab) { return yPlanta(cs, k, ab); };
     var K = [
       { s: 0, t: [V.t[0], null, V.t[1]], d: V.d, az: V.az, el: V.el },
-      { s: 1, t: [C0[0], cs.base + 4.5, C0[1]], d: 92, az: fr + 22, el: 17 },
-      { s: 2, t: [C0[0], yc(1, 1), C0[1]], d: 66, az: fr + 30, el: 24 },
-      { s: 2.1, t: [C0[0], yc(0, 1) + 1, C0[1]], d: 50, az: fr + 34, el: 27, sub: true },
-      { s: 2.2, t: [C0[0], yc(1, 1) + 1, C0[1]], d: 50, az: fr + 24, el: 29, sub: true },
+      { s: 1, t: [C0[0], cs.base + 4.8, C0[1]], d: 48, az: fr + 18, el: 14 },
+      { s: 2, t: [C0[0], yc(1, 1), C0[1]], d: 54, az: fr + 30, el: 22 },
+      // la casa abierta entera en pantalla, un poco centrada en la planta que se ilumina
+      { s: 2.1, t: [C0[0], yc(1, 1) + 0.4, C0[1]], d: 62, az: fr + 34, el: 22, sub: true },
+      { s: 2.2, t: [C0[0], yc(1, 1) + 0.6, C0[1]], d: 61, az: fr + 24, el: 24, sub: true },
     ];
     // El Salao: detrás de la casa, mirando por encima de ella hacia Cuérigo (al otro lado del río)
     var hacia = Math.atan2(cu[0] - C0[0], -(cu[1] - C0[1])) / RAD;      // rumbo casa → Cuérigo
@@ -208,7 +209,7 @@
     sit.sitios.forEach(function (s) { if (s.lat != null) pts.push(loc(s.lat, s.lon)); });
     var e4 = encuadre(pts, 900);
     K.push({ s: 4, t: [e4.t[0], null, e4.t[1]], d: e4.d, az: 182, el: 52, alrededor: true });
-    K.push({ s: 5, t: [C0[0], cs.base + 4, C0[1]], d: 74, az: fr + 8, el: 63 });
+    K.push({ s: 5, t: [C0[0], cs.base + 4, C0[1]], d: 46, az: fr + 8, el: 58 });
     K.push({ s: 6, t: [C0[0] - 60, null, C0[1] - 40], d: 1500, az: 318, el: 48 });
     K.push({ s: 7, t: [C0[0] - 60, null, C0[1] - 40], d: 1500, az: 318, el: 48 });
     K.forEach(function (k) { if (k.t[1] == null) k.t[1] = dec.alturaEn(k.t[0], k.t[2]); });
@@ -253,37 +254,43 @@
     return { pos: [p.t[0] + p.d * Math.sin(a) * Math.cos(e), p.t[1] + p.d * Math.sin(e), p.t[2] - p.d * Math.cos(a) * Math.cos(e)], mira: p.t };
   }
 
-  /* ================= la fachada (de la foto, ../img/fotos/fachada-1024.jpg) =================
+  /* ================= la fachada (de la foto, ../ref/fotos/actual/ta-exterior.jpg y ../img/fotos/fachada-1024.jpg) ======
      u: 0 en el extremo de la galería (estesureste) … 1 en el otro (oestenoroeste); y: metros desde la acera.
-     Lo que no se ve en la foto no se dibuja (las otras caras van lisas, con sus bandas). Lo comparten el 3D (textura)
-     y el plan B (alzado en SVG). */
-  var COL = { crema: '#E9D9B6', alto: '#A47A62', ladrillo: '#945F54', galeria: '#204781', vidrio: '#A9B9CB', piedra: '#8E7A66',
-    teja: '#9A5A46', alero: '#5A3A30', ventana: '#3B4150', marco: '#EDE6D8', luz: '#FFD9A0' };
+     Medida en la foto: planta baja crema con zócalo y banda corrida de ladrillo a la altura de los dinteles, cada hueco
+     (la puerta y cuatro ventanas) enmarcado en ladrillo hasta el suelo; primera crema con cinco ventanas con marco y
+     dintel de ladrillo; segunda en ocre tostado con cinco ventanas pequeñas de marco claro (en la foto son cinco: dos de
+     ellas, juntas); esquinas de ladrillo junto a la galería y en el canto de la derecha. Lo que no se ve en la foto no
+     se dibuja (las otras caras van lisas, con sus bandas). Lo comparten el 3D (textura) y el plan B (alzado en SVG). */
+  var COL = { crema: '#ECD9B8', alto: '#A8683F', ladrillo: '#A65B4B', zocalo: '#8C4A40', galeria: '#2B5CC6', vidrio: '#CFE1EE',
+    piedra: '#8A7663', teja: '#8C3D2F', alero: '#4B3427', ventana: '#2F3644', marco: '#F0EADF', luz: '#FFD9A0' };
   function fachada(cortes) {
     var h0 = cortes[1] - cortes[0], h1 = cortes[2] - cortes[1], h2 = cortes[3] - cortes[2], y1 = h0, y2 = h0 + h1, top = y2 + h2;
     var R = [];   // [u0, u1, y0, y1, color, tipo]
     var r = function (u0, u1, a, b, c, t) { R.push([u0, u1, a, b, c, t || '']); };
-    // paños de cada planta (la de arriba, en su marrón)
+    var G = 0.157;   // donde acaba la galería
+    // paños de cada planta (la de arriba, en su ocre)
     r(0, 1, 0, y1, COL.crema); r(0, 1, y1, y2, COL.crema); r(0, 1, y2, top, COL.alto);
-    // planta baja: zócalo y banda de ladrillo, marcos de ladrillo, la puerta y cuatro ventanas
-    r(0.162, 1, 0, 0.42, COL.ladrillo); r(0.162, 1, 2.42, 2.62, COL.ladrillo);
-    [[0.476, 0.542], [0.635, 0.676], [0.758, 0.807], [0.886, 0.932]].forEach(function (w) {
-      r(w[0] - 0.026, w[1] + 0.026, 0.42, 2.42, COL.ladrillo); r(w[0], w[1], 0.95, 2.25, COL.ventana, 'v0');
+    // esquinas de ladrillo (junto a la galería y en el canto de la derecha), en baja y primera
+    r(G, G + 0.024, 0, y2, COL.ladrillo); r(0.975, 1, 0, y2, COL.ladrillo);
+    // planta baja: zócalo, banda corrida a la altura de los dinteles, la puerta y cuatro ventanas enmarcadas hasta el suelo
+    r(G, 1, 0, 0.4, COL.zocalo); r(G, 1, 1.98, 2.2, COL.ladrillo);
+    r(0.274, 0.408, 0, 2.95, COL.ladrillo); r(0.296, 0.366, 0.06, 2.55, COL.ventana, 'puerta');
+    [[0.447, 0.585, 0.477, 0.557], [0.619, 0.713, 0.643, 0.685], [0.739, 0.848, 0.762, 0.816], [0.871, 0.968, 0.893, 0.942]].forEach(function (w) {
+      r(w[0], w[1], 0, 2.95, COL.ladrillo); r(w[2] - 0.006, w[3] + 0.006, 0.8, 0.86, COL.marco); r(w[2], w[3], 0.86, 2.4, COL.ventana, 'v0');
     });
-    r(0.282, 0.383, 0.42, 2.62, COL.ladrillo); r(0.300, 0.365, 0, 2.28, COL.ventana, 'puerta');
-    // primera: cinco ventanas con dintel de ladrillo
-    [[0.303, 0.362], [0.481, 0.531], [0.633, 0.677], [0.761, 0.80], [0.89, 0.927]].forEach(function (w) {
-      r(w[0] - 0.018, w[1] + 0.018, y1 + 2.15, y1 + 2.5, COL.ladrillo); r(w[0] - 0.012, w[1] + 0.012, y1 + 0.78, y1 + 2.15, COL.ladrillo);
-      r(w[0], w[1], y1 + 0.85, y1 + 2.12, COL.ventana, 'v1');
+    // primera: cinco ventanas con marco de ladrillo y dintel más alto
+    [[0.30, 0.40, 0.315, 0.376], [0.475, 0.568, 0.49, 0.546], [0.623, 0.71, 0.641, 0.69], [0.752, 0.831, 0.768, 0.81], [0.88, 0.953, 0.894, 0.936]].forEach(function (w) {
+      r(w[0], w[1], y1 + 0.5, y1 + 2.55, COL.ladrillo); r(w[2] - 0.004, w[3] + 0.004, y1 + 0.62, y1 + 0.68, COL.marco);
+      r(w[2], w[3], y1 + 0.68, y1 + 2.12, COL.ventana, 'v1');
     });
-    // segunda (bajo el alero): cinco ventanas con marco claro
-    [[0.301, 0.364], [0.513, 0.587], [0.623, 0.685], [0.778, 0.83], [0.862, 0.914]].forEach(function (w) {
-      r(w[0] - 0.008, w[1] + 0.008, y2 + 0.62, y2 + 1.98, COL.marco); r(w[0], w[1], y2 + 0.7, y2 + 1.92, COL.ventana, 'v2');
+    // segunda (bajo el alero, en ocre): cinco ventanas pequeñas de marco claro
+    [[0.325, 0.389], [0.53, 0.604], [0.635, 0.70], [0.784, 0.835], [0.867, 0.929]].forEach(function (w) {
+      r(w[0] - 0.009, w[1] + 0.009, y2 + 0.5, y2 + 1.86, COL.marco); r(w[0], w[1], y2 + 0.6, y2 + 1.78, COL.ventana, 'v2');
     });
-    // la galería acristalada: base de piedra y la caja azul con sus cristales
-    r(0, 0.162, 0, 1.8, COL.piedra); r(0, 0.162, 1.8, top, COL.galeria);
-    var filas = [[1.95, y1 - 0.12], [y1 + 0.12, y1 + 1.45], [y1 + 1.6, y2 - 0.12], [y2 + 0.12, top - 0.18]];
-    filas.forEach(function (f) { r(0.014, 0.078, f[0], f[1], COL.vidrio, 'g'); r(0.088, 0.148, f[0], f[1], COL.vidrio, 'g'); });
+    // la galería acristalada: base de mampostería y la torre azul con sus cristales
+    r(0, G, 0, 1.75, COL.piedra); r(0, G, 1.75, top, COL.galeria);
+    var filas = [[1.85, y1 - 0.1], [y1 + 0.1, y1 + 1.5], [y1 + 1.62, y2 - 0.1], [y2 + 0.1, y2 + 1.3], [y2 + 1.42, top - 0.15]];
+    filas.forEach(function (f) { r(0.011, 0.074, f[0], f[1], COL.vidrio, 'g'); r(0.083, 0.146, f[0], f[1], COL.vidrio, 'g'); });
     return { rect: R, alto: top };
   }
 
@@ -429,7 +436,7 @@
     function prepararRotulos() {
       var d = datos, cs = d.dec.casa, porId = {};
       d.sit.sitios.forEach(function (s) { porId[s.id] = s; });
-      rotulo('casa', 'casa', 'Casa María Juanín', '', cs.c[0], cs.c[1], 16, cs.base);
+      rotulo('casa', 'casa', 'Casa María Juanín', '', cs.c[0], cs.c[1], 5, cs.alero + d.dec.esc.casa.cumbrera + 0.4);   // el palo sale del tejado, no cruza la fachada
       var pu = porId.puerto && d.loc(porId.puerto.lat, porId.puerto.lon);
       if (pu) rotulo('ref-puerto', 'ref', 'Puerto de San Isidro', '', pu[0], pu[1], 260);
       rotulo('ref-collanzo', 'ref', 'Collanzo', '', cs.c[0], cs.c[1], 380);
@@ -494,15 +501,71 @@
       return { clave: rutaClave, lineas: rutaLineas };
     }
 
+    // ---- «Alrededor»: encuadrar en el hueco que deja libre su cartela (no en toda la pantalla)
+    /* El 3D pone lo mirado en ancla() (60 % del ancho en apaisado), pero la cartela de Alrededor tapa la mitad
+       izquierda: con el encuadre centrado, la casa caía debajo de la cartela y el sitio se salía por la derecha
+       (visto por Álvaro, 2026-12-01). Aquí se mide la cartela, se encuadran TODOS los puntos (casa, sitio y su
+       ruta, que se aparta de la recta) en el hueco libre y se desplaza lo mirado para que caigan en su centro. */
+    function huecoLibre() {
+      var L = 16, R2 = ancho - 16, T = 96, B = alto - 56;
+      var hoja = DOC && DOC.querySelector('.alrededor__hoja');
+      if (hoja && ancho >= alto) {
+        var r = hoja.getBoundingClientRect();
+        if (r.width < ancho * 0.66 && r.left < ancho * 0.5) L = r.right + 24;
+      }
+      var cab = DOC && DOC.querySelector('header');
+      if (cab) T = Math.max(T, cab.getBoundingClientRect().bottom + 24);
+      return { L: L, R: R2, T: T, B: B };
+    }
+    function encuadreLibre(P, az, el, minD) {
+      var a = az * RAD, e = el * RAD, se = Math.sin(e);
+      var rx = -Math.cos(a), rz = -Math.sin(a);     // derecha de la pantalla, sobre el suelo
+      var fx = -Math.sin(a), fz = Math.cos(a);      // arriba de la pantalla, sobre el suelo
+      var u0 = 1e12, u1 = -1e12, v0 = 1e12, v1 = -1e12;
+      P.forEach(function (p) {
+        var u = p[0] * rx + p[1] * rz, v = p[0] * fx + p[1] * fz;
+        u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v);
+      });
+      // dónde pone el 3D lo mirado (lo mismo que medir() en js/mundo/escena.js y ancla() del plano)
+      var h = huecoLibre(), an = ancho >= alto ? [ancho * 0.6, alto * 0.46] : [ancho * 0.5, alto * 0.4];
+      // margen para los rótulos (van por encima de su punto) y el anillo
+      var hx = Math.max(80, (h.R - h.L) / 2 - 70), hy = Math.max(80, (h.B - h.T) / 2 - 60);
+      var tanV = ancho >= alto ? TAN : TAN / (ancho / alto);
+      var k = 2 * tanV / alto;                        // metros por píxel = k · d (a la distancia de lo mirado)
+      var d = Math.max(minD || 0, (u1 - u0) / (2 * hx * k), (v1 - v0) * se / (2 * hy * k)) * 1.08;
+      var mpp = k * d;
+      var cx = (h.L + h.R) / 2, cy = (h.T + h.B) / 2;
+      var tu = (u0 + u1) / 2 - (cx - an[0]) * mpp;
+      var tv = (v0 + v1) / 2 + (cy - an[1]) * mpp / se;
+      var x = tu * rx + tv * fx, z = tu * rz + tv * fz;
+      return { t: [x, datos.dec.alturaEn(x, z), z], d: d, az: az, el: el };
+    }
+    function puntosAlrededor() {
+      var C0 = datos.rail.C0, pts = [[C0[0], C0[1]]];
+      datos.sit.sitios.forEach(function (s) { if (s.lat != null) pts.push(datos.loc(s.lat, s.lon)); });
+      return pts;
+    }
+    function puntosSitio(st) {
+      var C0 = datos.rail.C0, pts = [[C0[0], C0[1]], datos.loc(st.lat, st.lon)];
+      (st.ruta || st.tramo || []).forEach(function (q2) { pts.push(datos.loc(q2[0], q2[1])); });
+      return pts;
+    }
+
     // ---- la pose de este fotograma
     function poseAhora() {
       var rl = datos.rail, p = rl.pose(sCam, sobria);
-      // con un sitio elegido en Alrededor, la cámara encuadra la casa y el sitio
+      var w4 = 1 - suave(0.45, 0.85, Math.abs(sCam - 4));
+      // Alrededor sin sitio: todo el valle, en el hueco libre de la cartela
+      if (w4 > 0.001) {
+        var k4 = rl.claves.find(function (k) { return k.alrededor; });
+        if (k4) p = rl.entre(p, encuadreLibre(puntosAlrededor(), k4.az, k4.el, 0), w4);
+      }
+      // con un sitio elegido: la casa, el sitio y su ruta, en el mismo hueco
       if (kSitio > 0.001 && sitioId) {
         var st = datos.sit.sitios.find(function (x) { return x.id === sitioId; });
         if (st && st.lat != null) {
-          var w = kSitio * (1 - suave(0.45, 0.85, Math.abs(sCam - 4)));
-          if (w > 0.001) p = rl.entre(p, rl.conSitio(st), w);
+          var w = kSitio * w4;
+          if (w > 0.001) p = rl.entre(p, encuadreLibre(puntosSitio(st), 182, 50, 900), w);
         }
       }
       // al cargar: del tablero plano visto desde arriba (el póster) a la portada, mientras el valle se levanta

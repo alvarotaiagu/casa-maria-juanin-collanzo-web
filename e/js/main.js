@@ -198,8 +198,16 @@
     const r0 = G.tira.getBoundingClientRect();
     let id = null, mejor = -1;
     const fin = G.tira.scrollLeft >= G.tira.scrollWidth - G.tira.clientWidth - 2;
-    if (fin && G.tira.scrollLeft > 2) id = G.grupos[G.grupos.length - 1].dataset.estancia;
-    else for (const gr of G.grupos) {
+    // la estancia pulsada en el índice manda mientras se vea: si la tira no puede llegar a ponerla al principio
+    // (está cerca del final), el «fin → la última» marcaba otra (Cocina → Dormitorio de dos camas, 2026-12-01)
+    const elegido = G.elegido && G.grupos.find((gr) => gr.dataset.estancia === G.elegido);
+    if (elegido) {
+      const r = elegido.getBoundingClientRect();
+      if (Math.min(r.right, r0.right) - Math.max(r.left, r0.left) > 8) id = G.elegido;
+      else G.elegido = null;
+    }
+    if (!id && fin && G.tira.scrollLeft > 2) id = G.grupos[G.grupos.length - 1].dataset.estancia;
+    else if (!id) for (const gr of G.grupos) {
       const r = gr.getBoundingClientRect();
       const visible = Math.max(0, Math.min(r.right, r0.right) - Math.max(r.left, r0.left));
       if (visible > mejor + 1) { mejor = visible; id = gr.dataset.estancia; }
@@ -213,10 +221,13 @@
   galerias.forEach((G) => {
     let pend = 0;
     G.tira.addEventListener('scroll', () => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; marcarEstancia(G); }); }, { passive: true });
+    // si la persona mueve la tira a mano, vuelve el cálculo por lo que se ve
+    ['wheel', 'pointerdown', 'touchstart', 'keydown'].forEach((t) => G.tira.addEventListener(t, () => { G.elegido = null; }, { passive: true }));
     G.idx.forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault();
       const gr = document.getElementById(a.getAttribute('href').slice(1));
       if (!gr) return;
+      G.elegido = gr.dataset.estancia;
       G.tira.scrollTo({ left: gr.offsetLeft - G.tira.offsetLeft, behavior: quieto ? 'auto' : 'smooth' });
       G.idx.forEach((x) => x.setAttribute('aria-current', String(x === a)));
     }));

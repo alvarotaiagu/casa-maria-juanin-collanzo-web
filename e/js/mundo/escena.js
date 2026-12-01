@@ -299,15 +299,117 @@ function conRelieve(mat, U, eq, maestra, clave) {
   return mat;
 }
 /** Muros de la casa: por dentro (cara de atrás) lisos y claros, más cálidos cuando su planta se ilumina. */
-function conInterior(mat, uInt) {
+function conInterior(mat, uInt, U) {
   mat.onBeforeCompile = (sh) => {
-    sh.uniforms.uInt = uInt;
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uInt;')
-      .replace('#include <map_fragment>', '#include <map_fragment>\n  if (!gl_FrontFacing) diffuseColor.rgb = uInt;')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  if (!gl_FrontFacing) totalEmissiveRadiance = vec3(0.0);');
+    sh.uniforms.uInt = uInt; sh.uniforms.uBlanco = U.uBlanco; sh.uniforms.uPropia = U.uPropia;
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uInt;\nuniform float uBlanco;\nuniform float uPropia;')
+      .replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.9529, 0.9412, 0.9176), uBlanco);\n  if (!gl_FrontFacing) diffuseColor.rgb = uInt;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  if (!gl_FrontFacing) totalEmissiveRadiance = vec3(0.0);\n  else totalEmissiveRadiance += diffuseColor.rgb * uPropia;');
   };
   mat.customProgramCacheKey = () => 'interior';
   return mat;
+}
+/** La luz propia de la casa (un foco de exposición, sin bloom): suma una fracción de su propio color, también de noche. */
+function conPropia(mat, U) {
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uPropia = U.uPropia;
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uPropia;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * uPropia;');
+  };
+  mat.customProgramCacheKey = () => 'propia';
+  return mat;
+}
+
+/** Caja de la huella entre ya e yb con uv por cara (u 0–1 a lo ancho de cada cara; v = altura desde `base` / `alto`),
+    tapas arriba y abajo en el borde azul de la textura (la galería). */
+export function geometriaCaja(anillo, ya, yb, base, alto) {
+  const pos = [], nor = [], uv = [], n = anillo.length;
+  const v = (y) => (y - base) / alto;
+  for (let i = 0; i < n; i++) {
+    const a = anillo[i], b = anillo[(i + 1) % n], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1, nx = dz / L, nz = -dx / L;
+    const P = { A0: [a[0], ya, a[1]], B0: [b[0], ya, b[1]], B1: [b[0], yb, b[1]], A1: [a[0], yb, a[1]] };
+    const T = { A0: [0, v(ya)], B0: [1, v(ya)], B1: [1, v(yb)], A1: [0, v(yb)] };
+    for (const k of ['A0', 'B1', 'B0', 'A0', 'A1', 'B1']) { pos.push(...P[k]); nor.push(nx, 0, nz); uv.push(...T[k]); }
+  }
+  for (const [y, arriba] of [[yb, true], [ya, false]]) {
+    const q = geometriaPlana(anillo, y).getAttribute('position').array;
+    for (let i = 0; i < q.length; i += 9) {
+      const tri = arriba ? [0, 3, 6] : [0, 6, 3];
+      for (const o of tri) { pos.push(q[i + o], q[i + o + 1], q[i + o + 2]); nor.push(0, arriba ? 1 : -1, 0); uv.push(0.01, Math.min(0.99, v(y))); }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  return g;
+}
+
+/** La textura de la galería (de la foto ../ref/fotos/actual/ta-exterior.jpg): abajo la mampostería de piedra hasta
+    `piedra` m; encima, marcos azules vivos con dos paños de cristal claro por cara y un travesaño por cada medio piso.
+    `filas`: [[y0, y1] …] de los cristales (m). La misma para todas las caras. */
+export function lienzoGaleria(alto, piedra, filas, COL, W = 256, H = 1024) {
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), Y = (y) => (1 - y / alto) * H;
+  x.fillStyle = COL.galeria; x.fillRect(0, 0, W, H);
+  // la mampostería: piedras irregulares (semilla fija) sobre llaga oscura
+  x.fillStyle = '#5E5045'; x.fillRect(0, Y(piedra), W, H - Y(piedra));
+  let sem = 7; const rnd = () => ((sem = (sem * 16807) % 2147483647) / 2147483647);
+  const tonos = ['#8F7B66', '#9C8873', '#7F6C5A', '#A69077', '#887564'];
+  for (let fila = Y(piedra) + 2; fila < H; fila += 14 + rnd() * 6) {
+    const alto2 = 12 + rnd() * 7;
+    for (let col = 2 - rnd() * 20; col < W; col += 22 + rnd() * 26) {
+      const ancho = 18 + rnd() * 26;
+      x.fillStyle = tonos[Math.floor(rnd() * tonos.length)];
+      x.beginPath(); x.moveTo(col + rnd() * 3, fila); x.lineTo(col + ancho - rnd() * 3, fila + rnd() * 2);
+      x.lineTo(col + ancho, fila + alto2 - rnd() * 2); x.lineTo(col + rnd() * 2, fila + alto2); x.closePath(); x.fill();
+    }
+  }
+  // los cristales: claros, con un degradado (reflejan el cielo)
+  const m = W * 0.07, mm = W * 0.045, cw = (W - 2 * m - mm) / 2;
+  for (const [a, b] of filas) {
+    for (const x0 of [m, m + cw + mm]) {
+      const g = x.createLinearGradient(0, Y(b), 0, Y(a));
+      g.addColorStop(0, '#E4EEF6'); g.addColorStop(0.55, COL.vidrio); g.addColorStop(1, '#9FB6CC');
+      x.fillStyle = g; x.fillRect(x0, Y(b), cw, Y(a) - Y(b));
+    }
+  }
+  return c;
+}
+/** Sus luces de noche: solo los cristales. */
+export function lienzoGaleriaLuz(alto, filas, W = 256, H = 1024) {
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), Y = (y) => (1 - y / alto) * H;
+  x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.fillStyle = '#fff';
+  const m = W * 0.07; for (const [a, b] of filas) x.fillRect(m, Y(b), W - 2 * m, Y(a) - Y(b));
+  return c;
+}
+
+/** Tejado que sigue la huella (la casa es una cuña): el alero (la huella hacia fuera `alero` m) sube hasta la huella
+    encogida hacia su centro, `cumbrera` m más arriba; tapa plana arriba. Y el canto del alero (madera). */
+export function geometriaTejadoHuella(huella, y, alero, cumbrera, f = 0.3) {
+  const fuera = hacia_dentro(huella, -alero), n = huella.length;
+  let cx = 0, cz = 0; for (const p of huella) { cx += p[0]; cz += p[1]; } cx /= n; cz /= n;
+  const dentro2 = huella.map((p) => [cx + (p[0] - cx) * f, cz + (p[1] - cz) * f]);
+  const pos = [];
+  const tri = (A, B, C) => {
+    const ny = (B[2] - A[2]) * (C[0] - A[0]) - (B[0] - A[0]) * (C[2] - A[2]);
+    if (ny >= 0) pos.push(...A, ...B, ...C); else pos.push(...A, ...C, ...B);
+  };
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n;
+    const A = [fuera[i][0], y, fuera[i][1]], B = [fuera[j][0], y, fuera[j][1]];
+    const C = [dentro2[j][0], y + cumbrera, dentro2[j][1]], D = [dentro2[i][0], y + cumbrera, dentro2[i][1]];
+    tri(A, B, C); tri(A, C, D);
+  }
+  const tapa = geometriaPlana(dentro2, y + cumbrera).getAttribute('position').array;
+  for (let i = 0; i < tapa.length; i += 9) tri([tapa[i], tapa[i + 1], tapa[i + 2]], [tapa[i + 3], tapa[i + 4], tapa[i + 5]], [tapa[i + 6], tapa[i + 7], tapa[i + 8]]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  // el canto del alero (0,28 m de madera)
+  const ca = geometriaMurosCasa(fuera, { n: [0, 0], e: [1, 0], u0: 0, u1: 1 }, y - 0.28, y + 0.02, y - 0.28, 0.3);
+  return { tejado: g, alero: ca, fuera };
 }
 
 /* ---------------- la escena ---------------- */
@@ -334,7 +436,7 @@ export async function crear(ctx) {
 
   const escena = new THREE.Scene();
   const camara = new THREE.PerspectiveCamera(30, 1, 1, 90000);
-  const U = { uSube: { value: 0 }, uPueblo: { value: 0 }, uBlanco: { value: 1 } };
+  const U = { uSube: { value: 0 }, uPueblo: { value: 0 }, uBlanco: { value: 1 }, uPropia: { value: 0.16 } };
 
   // ---- el tablero y el detalle
   const cargarTex = (f) => new THREE.TextureLoader().loadAsync(ctx.raiz + f + (ctx.ver || '')).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); return t; });
@@ -366,6 +468,10 @@ export async function crear(ctx) {
   const texF = new THREE.CanvasTexture(lz.col), texL = new THREE.CanvasTexture(lz.luz);
   texF.colorSpace = texL.colorSpace = THREE.SRGBColorSpace; texF.anisotropy = 4;
   const ejes = ejesFachada(cs.huella, esc.casa.fachada.rumbo);
+  const rel = cs.cortes.map((y) => y - cs.base), y1r = rel[1], y2r = rel[2], topr = rel[3];
+  const filasG = [[1.85, y1r - 0.1], [y1r + 0.1, y1r + 1.5], [y1r + 1.62, y2r - 0.1], [y2r + 0.1, y2r + 1.3], [y2r + 1.42, topr - 0.15]];
+  const texG = new THREE.CanvasTexture(lienzoGaleria(F.alto, 1.75, filasG, util.COL)), texGL = new THREE.CanvasTexture(lienzoGaleriaLuz(F.alto, filasG));
+  texG.colorSpace = texGL.colorSpace = THREE.SRGBColorSpace; texG.anisotropy = 4;
   const casa = new THREE.Group(); escena.add(casa);
   const blanco = new THREE.Color(ESCAYOLA), luzPlanta = new THREE.Color(LUZ_PLANTA), noche = new THREE.Color(LUZ_PLANTA);
   const dentro = hacia_dentro(cs.huella, 0.3);
@@ -373,7 +479,7 @@ export async function crear(ctx) {
   for (let k = 0; k < 3; k++) {
     const ya = cs.cortes[k], yb = cs.cortes[k + 1], g = new THREE.Group(), plano = new THREE.Plane(new THREE.Vector3(0, -1, 0), yb + 0.02);
     const uInt = { value: new THREE.Color(INTERIOR) };
-    const matM = conInterior(new THREE.MeshLambertMaterial({ map: texF, emissiveMap: texL, emissive: new THREE.Color('#000000'), side: THREE.DoubleSide, clippingPlanes: [plano] }), uInt, U.uBlanco);
+    const matM = conInterior(new THREE.MeshLambertMaterial({ map: texF, emissiveMap: texL, emissive: new THREE.Color('#000000'), side: THREE.DoubleSide, clippingPlanes: [plano] }), uInt, U);
     const muros = new THREE.Mesh(geometriaMurosCasa(cs.huella, ejes, ya, yb, cs.base, F.alto), matM);
     muros.castShadow = muros.receiveShadow = true;
     muros.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, clippingPlanes: [plano], side: THREE.DoubleSide });
@@ -394,17 +500,33 @@ export async function crear(ctx) {
   // zócalo bajo la casa (hasta el terreno de detrás), que no se mueve
   const yMin = Math.min(...cs.huella.map((p) => dec.alturaEn(p[0], p[1]))) - 0.4;
   if (yMin < cs.base - 0.05) {
-    const z = new THREE.Mesh(geometriaPrisma(cs.huella, yMin, cs.base), new THREE.MeshLambertMaterial({ color: '#B9A58E' }));
+    const z = new THREE.Mesh(geometriaPrisma(cs.huella, yMin, cs.base), conPropia(new THREE.MeshLambertMaterial({ color: util.COL.zocalo }), U));
     z.castShadow = z.receiveShadow = true; casa.add(z);
   }
-  const matTeja = new THREE.MeshLambertMaterial({ color: util.COL.teja, side: THREE.DoubleSide });
+  const matTeja = conPropia(new THREE.MeshLambertMaterial({ color: util.COL.teja, side: THREE.DoubleSide }), U);
   colorMats.push([matTeja, util.COL.teja]);
+  const matAlero = conPropia(new THREE.MeshLambertMaterial({ color: util.COL.alero, side: THREE.DoubleSide }), U);
+  colorMats.push([matAlero, util.COL.alero]);
   const tejado = new THREE.Group();
-  const gt = geometriaTejado(ejes, cs.alero, esc.casa.alero, esc.casa.cumbrera);
-  const mt = new THREE.Mesh(gt, matTeja); mt.castShadow = mt.receiveShadow = true; tejado.add(mt);
+  const gt = geometriaTejadoHuella(cs.huella, cs.alero, esc.casa.alero + 0.25, esc.casa.cumbrera);
+  const mt = new THREE.Mesh(gt.tejado, matTeja); mt.castShadow = mt.receiveShadow = true; tejado.add(mt);
+  const ma = new THREE.Mesh(gt.alero, matAlero); ma.castShadow = true; tejado.add(ma);
+  { // los canecillos: las cabezas de las vigas bajo el alero, cada ~0,62 m en las caras de fachada (en la foto, oscuros)
+    const pts = [];
+    for (let i = 0; i < cs.huella.length; i++) {
+      const a = cs.huella[i], b = cs.huella[(i + 1) % cs.huella.length], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz);
+      const nx = dz / (L || 1), nz = -dx / (L || 1);
+      if (L < 1 || nx * ejes.n[0] + nz * ejes.n[1] < 0.82) continue;
+      for (let t = 0.31; t < L - 0.2; t += 0.62) pts.push([a[0] + dx * t / L + nx * 0.34, a[1] + dz * t / L + nz * 0.34, Math.atan2(nx, nz)]);
+    }
+    const can = new THREE.InstancedMesh(new THREE.BoxGeometry(0.11, 0.16, 0.7), matAlero, Math.max(1, pts.length));
+    const o = new THREE.Object3D();
+    pts.forEach((q, i) => { o.position.set(q[0], cs.alero - 0.36, q[1]); o.rotation.set(0, q[2], 0); o.updateMatrix(); can.setMatrixAt(i, o.matrix); });
+    can.count = pts.length; can.castShadow = true; tejado.add(can);
+  }
   { // la chimenea (en la foto, a un tercio desde la galería)
-    const u = ejes.u0 + (ejes.u1 - ejes.u0) * 0.4, w = (ejes.w0 + ejes.w1) / 2 + 0.6;
-    const mch = new THREE.MeshLambertMaterial({ color: util.COL.alto }); colorMats.push([mch, util.COL.alto]);
+    const u = ejes.u0 + (ejes.u1 - ejes.u0) * 0.6, w = ejes.w1 - 2.2;
+    const mch = conPropia(new THREE.MeshLambertMaterial({ color: util.COL.alto }), U); colorMats.push([mch, util.COL.alto]);
     const ch = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.6, 0.7), mch);
     ch.position.set(u * ejes.e[0] + w * ejes.n[0], cs.alero + esc.casa.cumbrera * 0.7, u * ejes.e[1] + w * ejes.n[1]);
     ch.rotation.y = Math.atan2(ejes.e[0], ejes.e[1]); ch.castShadow = true; tejado.add(ch);
@@ -412,24 +534,19 @@ export async function crear(ctx) {
   casa.add(tejado);
 
   function galeria(k, ya, yb, plano) {
-    // la galería ocupa u ∈ [0; 0,162] de la fachada, sale 0,3 m y entra 1,4 m; la base de piedra hasta 1,8 m
-    const L = ejes.u1 - ejes.u0, ua = ejes.u0, ub = ejes.u0 + 0.162 * L, wa = ejes.w1 - 1.4, wb = ejes.w1 + 0.3;
-    const out = [];
-    const caja = (y0, y1, mat) => {
-      if (y1 - y0 < 0.05) return;
-      const anillo = [[ua, wa], [ub, wa], [ub, wb], [ua, wb]].map(([u, w]) => [u * ejes.e[0] + w * ejes.n[0], u * ejes.e[1] + w * ejes.n[1]]);
-      const ar = 0.5 * anillo.reduce((s, p, i) => { const q = anillo[(i + 1) % 4]; return s + p[0] * q[1] - q[0] * p[1]; }, 0);
-      const m = new THREE.Mesh(geometriaPrisma(ar < 0 ? anillo.slice().reverse() : anillo, y0, y1), mat);
-      m.castShadow = true; out.push(m);
-    };
-    const piedra = cs.base + 1.8;
-    if (k === 0) { const mp = new THREE.MeshLambertMaterial({ color: util.COL.piedra, clippingPlanes: [plano] }); colorMats.push([mp, util.COL.piedra]); caja(ya, Math.min(yb, piedra), mp); }
-    caja(Math.max(ya, piedra), yb, matGaleria(plano));
-    return out;
+    // la galería: una torre acristalada en el extremo de la fachada (u ∈ [0; 0,157]), que sale 0,45 m y entra 1,5 m,
+    // sobre su base de mampostería (hasta 1,75 m; va en la textura); el alero le pasa por encima
+    const L = ejes.u1 - ejes.u0, ua = ejes.u0 - 0.05, ub = ejes.u0 + 0.157 * L, wa = ejes.w1 - 1.5, wb = ejes.w1 + 0.45;
+    let anillo = [[ua, wa], [ub, wa], [ub, wb], [ua, wb]].map(([u, w]) => [u * ejes.e[0] + w * ejes.n[0], u * ejes.e[1] + w * ejes.n[1]]);
+    const ar = 0.5 * anillo.reduce((s2, p, i) => { const q = anillo[(i + 1) % 4]; return s2 + p[0] * q[1] - q[0] * p[1]; }, 0);
+    if (ar < 0) anillo = anillo.slice().reverse();
+    const m = new THREE.Mesh(geometriaCaja(anillo, ya, yb, cs.base, F.alto), matGaleria(plano));
+    m.castShadow = m.receiveShadow = true;
+    return [m];
   }
   function matGaleria(plano) {
-    const m = new THREE.MeshLambertMaterial({ color: util.COL.galeria, emissive: new THREE.Color('#000000'), clippingPlanes: [plano], side: THREE.DoubleSide });
-    galeriaMats.push(m); colorMats.push([m, util.COL.galeria]);
+    const m = conPropia(new THREE.MeshLambertMaterial({ map: texG, emissiveMap: texGL, emissive: new THREE.Color('#000000'), clippingPlanes: [plano], side: THREE.DoubleSide }), U);
+    galeriaMats.push(m);
     return m;
   }
 
@@ -571,18 +688,21 @@ export async function crear(ctx) {
       const ven = vNoche * (1 - ab);
       plantas.forEach((p, k) => {
         const l = e.luces[k];
-        p.matSuelo.color.copy(blanco).lerp(luzPlanta, l * 0.85);
-        p.matSuelo.emissive.copy(luzPlanta).multiplyScalar(l * 0.55);
-        p.uInt.value.set(INTERIOR).lerp(luzPlanta, l * 0.5);
+        p.matSuelo.color.copy(blanco).lerp(luzPlanta, l * 0.7);
+        p.matSuelo.emissive.copy(luzPlanta).multiplyScalar(l * 0.85);
+        p.uInt.value.set(INTERIOR).lerp(luzPlanta, l * 0.7).multiplyScalar(1 + l * 0.15);
         p.matM.emissive.copy(noche).multiplyScalar(ven * 0.95);
       });
-      galeriaMats.forEach((m) => m.emissive.copy(noche).multiplyScalar(ven * 0.35));
+      galeriaMats.forEach((m) => m.emissive.copy(noche).multiplyScalar(ven * 0.6));
       sHalo.visible = ven > 0.01; sHalo.material.opacity = ven * 0.8;
     }
     // la luz directa: si el monte tapa el sol en la casa, de cerca no hay sol (la sombra del monte no cabe en el mapa)
     if (cieloAct) {
       const tap = cieloAct.tapado ? util.suave(3200, 700, e.pose.d) : 0;
       sol.intensity = cieloAct.directa * (1 - 0.9 * tap);
+      // la luz propia de la casa (foco de exposición): poca de día, más a la sombra del monte y mucha de noche; la casa se
+      // lee siempre en su color (crema, ladrillo, galería azul) y no se funde con el azul de la maqueta de noche
+      U.uPropia.value = (0.14 + 0.62 * util.lim(cieloAct.luz.noche, 0, 1) + 0.3 * tap) * Math.max(0.35, e.color);
       sol.castShadow = cieloAct.sombras && niveles.sombras && tap < 0.9;
     }
     // el mapa de sombras alrededor de lo que se mira, del tamaño de lo que se ve
@@ -630,7 +750,7 @@ export async function crear(ctx) {
   renderer.compile(escena, camara);
   function destruir() {
     escena.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => { m.map && m.map.dispose(); m.dispose(); }); });
-    texT.dispose(); texD.dispose(); texF.dispose(); texL.dispose(); halo.dispose();
+    texT.dispose(); texD.dispose(); texF.dispose(); texL.dispose(); texG.dispose(); texGL.dispose(); halo.dispose();
     renderer.dispose();
     renderer.forceContextLoss && renderer.forceContextLoss();
     lienzo.remove();

@@ -13,7 +13,7 @@ visto desde arriba** (es el póster) y el valle **se levanta** mientras la cáma
 - [x] 2026-12-01 · Sitios con minutos en coche (OSRM y `../ref/raw/rutas.json`) → `data/mundo-sitios.json`.
 - [x] 2026-12-01 · Escena → `data/mundo-escena.json`, `img/mundo/relieve.bin`, `detalle.bin`, `suelo-*`, `plano-*`, `poster-*`.
 - [x] 2026-12-01 · `js/mundo.js` (datos, cielo, raíl, rótulos, gesto, plan B) y `js/mundo/escena.js` (Three.js r160).
-- [x] 2026-12-01 · Prueba sin pintar WebGL: `node ../scripts/turno.mjs node scripts/mundo-prueba.mjs` → **74 bien, 0 mal**.
+- [x] 2026-12-01 · Prueba sin pintar WebGL: `node ../scripts/turno.mjs node scripts/mundo-prueba.mjs` → **78 bien, 0 mal** (2026-12-02).
 - [ ] Que Álvaro lo vea pintado en su Chrome (nadie ha visto el 3D ni medido sus fps).
 
 ## La casa (`data/mundo-casa.json`, `scripts/mundo-casa.py`)
@@ -124,7 +124,7 @@ fotograma del 3D.
 
 `node ../scripts/turno.mjs node scripts/mundo-prueba.mjs` desde `e/` (servidor propio en el **8975**; un solo
 Chromium **sin WebGL**, 1280×800 y 390×844, escala 1; tope de 8 min). `--sin-navegador`: solo Node. Última pasada
-(2026-12-01): **74 bien, 0 mal**.
+(2026-12-02): **78 bien, 0 mal**.
 
 1. **Node**: sol (21-jun 69,7°; 21-dic 23,5°), noche del 1-dic a las 23:30, decodificar (rejillas, 746 edificios, la
    cota del portal = 0), el borde del detalle casa con el tablero (salto 0,08 m), la casa (3 plantas, 8,8 m); el raíl
@@ -198,6 +198,38 @@ bajado queda en `../ref/raw/mundo-e/` (fuera de `e/`, no se publica). `scripts/m
   `svg{max-width:100%}` (las láminas llevan `max-width: none` y la prueba lo mide con la regla puesta), el suelo del
   plan B en `<canvas>`/`<img>` bajo el SVG.
 
+## Ronda 2 (2026-12-02): la casa se lee y se parece
+
+Álvaro la vio pintada de noche: la fachada salía casi negra, la galería beis o azul negra, el palo del rótulo le
+cruzaba la fachada. Cambios:
+
+- **Luz propia de la casa** (un foco de exposición, sin bloom): todos sus materiales suman una fracción de su propio
+  color (`uPropia`: 0,14 de día, +0,62 de noche, +0,3 a la sombra del monte). De noche se lee crema, ladrillo y azul.
+- **La fachada, otra vez con la foto** (`../ref/fotos/actual/ta-exterior.jpg`): zócalo y **banda corrida de ladrillo** a la
+  altura de los dinteles, la puerta y las cuatro ventanas de la baja **enmarcadas en ladrillo hasta el suelo**, la
+  primera con marco y dintel de ladrillo, la segunda en **ocre tostado** (`#A8683F`) con marcos claros, **esquinas de
+  ladrillo** junto a la galería y en el canto de la derecha. **En la foto la segunda tiene cinco ventanas, no seis**
+  (dos de ellas van juntas): se dejan cinco.
+- **La galería**: una torre acristalada con su propia textura: **base de mampostería** (piedras irregulares, 1,75 m) y,
+  encima, **marcos azul vivo** (`#2B5CC6`) con dos paños de cristal claro por cara y un travesaño por medio piso; sale
+  0,45 m de la fachada y el alero le pasa por encima. De noche se encienden sus cristales.
+- **Tejado**: sigue la huella (la cuña), con un **alero ancho de madera oscura** y **canecillos** bajo el alero de la
+  fachada; teja rojiza oscura.
+- **Planta iluminada más clara** (suelo y paredes de dentro).
+- **El rótulo** de la casa sale del tejado (palo de 5 m por encima de la cumbrera): ya no cruza la fachada.
+- **Más cerca**: s 1 a 48 m (antes 92), 2.1–2.2 a 61–62 m con la casa abierta entera (antes 50, se salía al abrirse),
+  s 5 a 46 m (antes 74). La prueba mide que la casa entera cabe a la derecha de la cartela y ocupa ≥ 32 % de la pantalla.
+
+### La huella: ¿es de verdad una cuña?
+
+Sí, y con el fondo al revés de lo que parecía: **la parte honda (~8,5 m) es el extremo oestenoroeste**, la medianera con
+el 46 D; **el extremo estesureste, el de la galería, solo tiene ~1,8 m** de fondo (lados del Catastro: 6,01 + 1,97 +
+0,51 m al oestenoroeste; 1,79 m al este). La galería está en ese extremo estrecho: en la foto queda a la izquierda,
+junto al paso de cebra, que en la ortofoto está al estesureste de la casa. En la ortofoto PNOA z20
+(`../ref/raw/mundo-e/mundo-casa-orto.jpg`, y un recorte a 3 cm/px) el tejado pardo de la casa también es una cuña:
+~8 m de fondo junto al 46 D y ~2,5–3 m en el extremo de la galería (la foto es borrosa y los tejados se inclinan: ±1 m).
+La parte oeste del polígono del Catastro pisa un poco el tejado rosado del vecino. **Se mantiene la huella del Catastro.**
+
 ## Fuentes y licencias
 
 - Parcela, edificio, plantas, portal y edificios de Collanzo: © **Dirección General del Catastro** (Sede Electrónica del
@@ -213,4 +245,4 @@ bajado queda en `../ref/raw/mundo-e/` (fuera de `e/`, no se publica). `scripts/m
 - Que Álvaro lo vea pintado (nadie ha visto el 3D) y anotar aquí los fps de su portátil y de un móvil.
 - **Las plantas**: confirmar con la dueña que La Panera es la planta baja (Catastro y foto: tres niveles).
 - Alturas de planta, alero y tejado a ojo de la foto; el tejado es un cuatro aguas sobre el rectángulo de la huella.
-- La galería: su fondo (1,4 m hacia dentro, 0,3 m fuera) es a ojo; en la foto solo se ve de frente.
+- La galería: su fondo (1,5 m hacia dentro, 0,45 m fuera) es a ojo; en la foto solo se ve de frente.

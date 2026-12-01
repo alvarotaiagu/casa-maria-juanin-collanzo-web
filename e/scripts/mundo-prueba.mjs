@@ -91,6 +91,13 @@ for (const [s, k] of [[1, null], [2.1, 0], [2.2, 1], [2.3, 2], [5, null]]) {
   const q = proyecta(rail.pose(s, false), cs.c[0], y, cs.c[1]);
   ok(q && q[0] > 60 && q[0] < 1220 && q[1] > 60 && q[1] < 740, `s ${s}: la casa${k != null ? ' (planta ' + k + ')' : ''} en el encuadre (${q && q.map(Math.round)})`);
 }
+for (const s of [1, 2.1, 2.2, 5]) {   // la casa ENTERA en pantalla y grande (las paradas cercanas)
+  const ab2 = M.abreCasa(s), p = rail.pose(s, false), alto2 = cs.alero - cs.base + 3 * M.HUECO * ab2 + 2.6;
+  const q = []; for (const v of cs.huella) for (const y of [cs.base, cs.base + alto2]) q.push(proyecta(p, v[0], y, v[1]));
+  const xs = q.map((a) => a[0]), ys = q.map((a) => a[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+  ok(Math.min(...xs) > 300 && Math.max(...xs) < 1280 && Math.min(...ys) > 40 && Math.max(...ys) < 790 && Math.max(w / 1280, h / 800) > 0.32,
+    `s ${s}: la casa entera en pantalla, ${Math.round(w)}×${Math.round(h)} px (a la derecha de la cartela)`, { xs: [Math.min(...xs), Math.max(...xs)].map(Math.round), ys: [Math.min(...ys), Math.max(...ys)].map(Math.round) });
+}
 {
   const p = rail.pose(2.3, false), c = M.camaraDe(p), cu = rail.cuerigo;
   const q = proyecta(p, cu[0], dec.alturaEn(cu[0], cu[1]) + 5, cu[1]);
