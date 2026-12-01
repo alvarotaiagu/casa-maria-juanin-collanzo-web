@@ -244,20 +244,40 @@
   const FOTOS = (() => { try { return JSON.parse($('#datos-fotos').textContent); } catch (e) { return []; } })();
   let serie = FOTOS, pos = 0, desde = null;
   const urlFoto = (f, w) => '../img/fotos/' + f.n + '-' + w + '.jpg';
-  function mostrar(i) {
+  const dos = (n) => String(n).padStart(2, '0');
+  let cambio = 0;
+  function pintarMinis() {
+    const ol = $('#visor-minis');
+    if (!ol) return;
+    ol.innerHTML = serie.length < 2 ? '' : serie.map((f, k) => '<li><button type="button" data-k="' + k + '" aria-label="Foto ' + (k + 1) + ': ' + f.alt.replace(/"/g, '&quot;') + '"><img src="' + urlFoto(f, f.anchos[0]) + '" alt="" loading="lazy" decoding="async"></button></li>').join('');
+  }
+  function mostrar(i, primera) {
     pos = (i + serie.length) % serie.length;
     const f = serie[pos], img = $('#visor-img');
     const chica = f.anchos.find((w) => w >= 800) || f.anchos[f.anchos.length - 1], grande = f.anchos[f.anchos.length - 1];
-    img.style.setProperty('--nat', f.ancho + 'px');
-    img.width = f.ancho; img.height = f.alto;
-    img.src = urlFoto(f, chica);
-    img.alt = f.alt;
-    img.dataset.nombre = f.n;
-    if (grande !== chica) { const g = new Image(); g.onload = () => { if (img.dataset.nombre === f.n) img.src = g.src; }; g.src = urlFoto(f, grande); }
-    $('#visor-tit').textContent = f.t;
+    const poner = () => {
+      img.style.setProperty('--nat', f.ancho + 'px');
+      img.width = f.ancho; img.height = f.alto;
+      img.src = urlFoto(f, chica);
+      img.alt = f.alt;
+      img.dataset.nombre = f.n;
+      if (grande !== chica) { const g = new Image(); g.onload = () => { if (img.dataset.nombre === f.n) img.src = g.src; }; g.src = urlFoto(f, grande); }
+      img.classList.remove('cambia');
+    };
+    // fundido corto entre fotos (con movimiento); el nombre se pone ya, para el visor por nombre y sus pruebas
+    clearTimeout(cambio);
+    if (!primera && !quieto && img.src) { img.dataset.nombre = f.n; img.classList.add('cambia'); cambio = setTimeout(poner, 160); } else poner();
+    const partes = f.t.split(' · ');
+    $('#visor-grupo').textContent = partes.length > 1 ? partes[0] : '';
+    $('#visor-estancia').textContent = partes.length > 1 ? partes.slice(1).join(' · ') : f.t;
     $('#visor-pie').textContent = f.alt;
-    $('#visor-cuenta').textContent = serie.length > 1 ? (pos + 1) + ' de ' + serie.length : '';
+    $('#visor-cuenta').innerHTML = serie.length > 1 ? '<b>' + dos(pos + 1) + '</b> / ' + dos(serie.length) : '';
     $('#visor-ant').hidden = $('#visor-sig').hidden = serie.length < 2;
+    $$('#visor-minis button').forEach((b) => {
+      const si = +b.dataset.k === pos;
+      b.setAttribute('aria-current', String(si));
+      if (si) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: quieto || primera ? 'auto' : 'smooth' });
+    });
   }
   function abrirVisor(nombre, origen) {
     if (!visor || !FOTOS.length) return;
@@ -265,8 +285,9 @@
     serie = f0 ? FOTOS.filter((f) => f.g === f0.g) : FOTOS;
     const i = serie.findIndex((f) => f.n === nombre);
     desde = origen || null;
-    mostrar(i < 0 ? 0 : i);
+    pintarMinis();
     if (typeof visor.showModal === 'function') visor.showModal(); else visor.setAttribute('open', '');
+    mostrar(i < 0 ? 0 : i, true);
   }
   if (visor) {
     const cerrar = () => { if (visor.open && visor.close) visor.close(); else visor.removeAttribute('open'); };
@@ -274,6 +295,9 @@
     $('#visor-cerrar').addEventListener('click', cerrar);
     $('#visor-ant').addEventListener('click', () => mostrar(pos - 1));
     $('#visor-sig').addEventListener('click', () => mostrar(pos + 1));
+    $('#visor-minis').addEventListener('click', (e) => { const b = e.target.closest('button[data-k]'); if (b) mostrar(+b.dataset.k); });
+    // fuera de la foto y de los mandos, un clic cierra (como en las galerías de siempre)
+    $('.visor__marco', visor).addEventListener('click', (e) => { if (e.target === e.currentTarget) cerrar(); });
     visor.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') mostrar(pos - 1); if (e.key === 'ArrowRight') mostrar(pos + 1); });
     visor.addEventListener('click', (e) => { if (e.target === visor) cerrar(); });
     let x0 = null;

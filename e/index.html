@@ -42,7 +42,7 @@
 </script>
 <link rel="preload" href="fuentes/suse-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css?v=af418821">
-<link rel="stylesheet" href="css/estilos.css?v=880626cc">
+<link rel="stylesheet" href="css/estilos.css?v=20653475">
 <link rel="stylesheet" href="css/mundo.css?v=e7ddbebb">
 <link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../marca/favicon-32.png" sizes="32x32" type="image/png">
@@ -504,12 +504,15 @@
 <!-- el visor de fotos: se abre por el NOMBRE de la foto, no por su puesto (checklist 11). Nunca amplía una foto. -->
 <dialog class="visor tinta" id="visor" aria-labelledby="visor-tit">
   <div class="visor__in">
-    <p class="visor__tit" id="visor-tit">Fotos</p>
-    <figure class="visor__fig"><img id="visor-img" alt="" decoding="async"><figcaption id="visor-pie"></figcaption></figure>
+    <header class="visor__barra">
+      <p class="visor__tit" id="visor-tit"><span class="visor__grupo" id="visor-grupo"></span><span class="visor__estancia" id="visor-estancia">Fotos</span></p>
+      <p class="visor__cuenta cifra" id="visor-cuenta" aria-live="polite"></p>
+      <button class="visor__cerrar" type="button" id="visor-cerrar" aria-label="Cerrar"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-cerrar" width="20" height="20"/></svg></button>
+    </header>
+    <figure class="visor__fig"><div class="visor__marco"><img id="visor-img" alt="" decoding="async"></div><figcaption id="visor-pie"></figcaption></figure>
     <button class="visor__btn visor__ant" type="button" id="visor-ant" aria-label="Foto anterior"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-flecha-izq" width="24" height="24"/></svg></button>
     <button class="visor__btn visor__sig" type="button" id="visor-sig" aria-label="Foto siguiente"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-flecha-der" width="24" height="24"/></svg></button>
-    <p class="visor__cuenta cifra" id="visor-cuenta" aria-live="polite"></p>
-    <button class="visor__cerrar" type="button" id="visor-cerrar"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-cerrar" width="20" height="20"/></svg><span>Cerrar</span></button>
+    <ol class="visor__minis" id="visor-minis" aria-label="Fotos de esta serie"></ol>
   </div>
 </dialog>
 
@@ -536,8 +539,8 @@
 <script type="application/json" id="datos-fotos">[{"n":"panera-salon","g":"panera","t":"La Panera · Salón y cocina","alt":"Salón de La Panera: pared de piedra, sofá, mesa de comedor y la cocina al fondo","ancho":800,"alto":600,"anchos":[480,800]},{"n":"panera-dormitorio-rayas","g":"panera","t":"La Panera · Dormitorio de las rayas","alt":"Dormitorio de La Panera con dos camas, pared de rayas azules y mecedora junto a la ventana","ancho":800,"alto":600,"anchos":[480,800]},{"n":"panera-dormitorio-rayas-2","g":"panera","t":"La Panera · Dormitorio de las rayas","alt":"El mismo dormitorio desde otro ángulo, con retratos antiguos de la familia en la pared","ancho":800,"alto":600,"anchos":[480,800]},{"n":"panera-dormitorio-dosel","g":"panera","t":"La Panera · Dormitorio del dosel","alt":"Dormitorio de La Panera con dosel de tul y colchas de flores azules","ancho":800,"alto":600,"anchos":[480,800]},{"n":"panera-dormitorio-dosel-2","g":"panera","t":"La Panera · Dormitorio del dosel","alt":"El dormitorio del dosel con sus dos camas","ancho":800,"alto":600,"anchos":[480,800]},{"n":"capitan-dormitorio","g":"capitan","t":"El Capitán · Dormitorio","alt":"Dormitorio de El Capitán con dos camas de forja, pared verde con flores pintadas y armario de madera","ancho":800,"alto":600,"anchos":[480,800]},{"n":"capitan-detalle","g":"capitan","t":"El Capitán · Detalle","alt":"Un vestido blanco antiguo colgado en la puerta del armario y un osito de peluche en la butaca","ancho":800,"alto":600,"anchos":[480,800]},{"n":"capitan-ventana","g":"capitan","t":"El Capitán · Desde la ventana","alt":"Geranios rojos en la ventana de El Capitán y, detrás, el monte verde del valle","ancho":800,"alto":600,"anchos":[480,800]},{"n":"salao-salon","g":"salao","t":"El Salao · Salón","alt":"Salón de El Salao con sofá rojo, mesa de comedor con frutero y muebles antiguos de la familia","ancho":800,"alto":600,"anchos":[480,800]},{"n":"salao-comedor","g":"salao","t":"El Salao · Salón","alt":"El salón comedor de El Salao con sus ventanas de madera","ancho":800,"alto":600,"anchos":[480,800]},{"n":"salao-cocina","g":"salao","t":"El Salao · Cocina","alt":"Cocina de El Salao con muebles de madera y azulejos de dibujo","ancho":800,"alto":600,"anchos":[480,800]},{"n":"salao-dormitorio","g":"salao","t":"El Salao · Dormitorio de matrimonio","alt":"Dormitorio de El Salao con cama de matrimonio de forja y colcha blanca","ancho":800,"alto":600,"anchos":[480,800]},{"n":"salao-dormitorio-dos-camas","g":"salao","t":"El Salao · Dormitorio de dos camas","alt":"Dormitorio de El Salao con dos camas y cabeceros de madera","ancho":800,"alto":600,"anchos":[480,800]},{"n":"fachada","g":"casa","t":"La casa","alt":"La fachada de Casa María Juanín a pleno sol: crema, bandas de ladrillo y la galería acristalada azul","ancho":1024,"alto":794,"anchos":[480,800,1024]},{"n":"porche","g":"casa","t":"La casa","alt":"El porche de la casa con hortensias en flor","ancho":800,"alto":600,"anchos":[480,800]}]</script>
 <script src="js/ahora.js?v=17ff8a64"></script>
 <script src="js/reserva.js?v=e6efa959" defer></script>
-<script src="js/mundo.js?v=e0b0016a" defer></script>
-<script src="js/main.js?v=8a44997f" defer></script>
+<script src="js/mundo.js?v=92b9a957" defer></script>
+<script src="js/main.js?v=4840cdd9" defer></script>
 <script src="../propuestas.js" defer></script>
 </body>
 </html>

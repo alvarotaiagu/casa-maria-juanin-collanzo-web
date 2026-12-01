@@ -540,9 +540,18 @@
       var x = tu * rx + tv * fx, z = tu * rz + tv * fz;
       return { t: [x, datos.dec.alturaEn(x, z), z], d: d, az: az, el: el };
     }
+    /* La vista general de Alrededor (sin sitio elegido): el entorno CERCANO de la casa, no todo el valle. Con todos
+       los sitios (Moreda y las estaciones, a ~15 km a cada lado) el tablero entero quedaba pequeño y lejano (visto
+       por Álvaro, 2026-12-02). Los sitios lejanos se encuadran al tocarlos. */
+    var RADIO_CERCA = 3200;
     function puntosAlrededor() {
       var C0 = datos.rail.C0, pts = [[C0[0], C0[1]]];
-      datos.sit.sitios.forEach(function (s) { if (s.lat != null) pts.push(datos.loc(s.lat, s.lon)); });
+      for (var k = 0; k < 12; k++) { var a = k * Math.PI / 6; pts.push([C0[0] + Math.cos(a) * RADIO_CERCA, C0[1] + Math.sin(a) * RADIO_CERCA]); }
+      datos.sit.sitios.forEach(function (s) {
+        if (s.lat == null) return;
+        var p = datos.loc(s.lat, s.lon);
+        if (Math.hypot(p[0] - C0[0], p[1] - C0[1]) <= RADIO_CERCA * 1.4) pts.push(p);
+      });
       return pts;
     }
     function puntosSitio(st) {
@@ -558,7 +567,8 @@
       // Alrededor sin sitio: todo el valle, en el hueco libre de la cartela
       if (w4 > 0.001) {
         var k4 = rl.claves.find(function (k) { return k.alrededor; });
-        if (k4) p = rl.entre(p, encuadreLibre(puntosAlrededor(), k4.az, k4.el, 0), w4);
+        // un poco más tendida que la del raíl (52°) para que el relieve cercano se lea como relieve
+        if (k4) p = rl.entre(p, encuadreLibre(puntosAlrededor(), k4.az, 44, 0), w4);
       }
       // con un sitio elegido: la casa, el sitio y su ruta, en el mismo hueco
       if (kSitio > 0.001 && sitioId) {

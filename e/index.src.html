@@ -329,12 +329,15 @@
 <!-- el visor de fotos: se abre por el NOMBRE de la foto, no por su puesto (checklist 11). Nunca amplía una foto. -->
 <dialog class="visor tinta" id="visor" aria-labelledby="visor-tit">
   <div class="visor__in">
-    <p class="visor__tit" id="visor-tit">Fotos</p>
-    <figure class="visor__fig"><img id="visor-img" alt="" decoding="async"><figcaption id="visor-pie"></figcaption></figure>
+    <header class="visor__barra">
+      <p class="visor__tit" id="visor-tit"><span class="visor__grupo" id="visor-grupo"></span><span class="visor__estancia" id="visor-estancia">Fotos</span></p>
+      <p class="visor__cuenta cifra" id="visor-cuenta" aria-live="polite"></p>
+      <button class="visor__cerrar" type="button" id="visor-cerrar" aria-label="Cerrar">${I:cerrar:20}</button>
+    </header>
+    <figure class="visor__fig"><div class="visor__marco"><img id="visor-img" alt="" decoding="async"></div><figcaption id="visor-pie"></figcaption></figure>
     <button class="visor__btn visor__ant" type="button" id="visor-ant" aria-label="Foto anterior">${I:flecha-izq}</button>
     <button class="visor__btn visor__sig" type="button" id="visor-sig" aria-label="Foto siguiente">${I:flecha-der}</button>
-    <p class="visor__cuenta cifra" id="visor-cuenta" aria-live="polite"></p>
-    <button class="visor__cerrar" type="button" id="visor-cerrar">${I:cerrar:20}<span>Cerrar</span></button>
+    <ol class="visor__minis" id="visor-minis" aria-label="Fotos de esta serie"></ol>
   </div>
 </dialog>
 

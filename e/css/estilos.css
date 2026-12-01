@@ -404,18 +404,48 @@ html.sin-mundo .abre__toca { display: none; }
 .cookies p { margin: 0; font-size: .92rem; }
 .cookies__acc { display: flex; gap: 8px; flex: none; }
 @media (max-width: 699px) { .cookies:not([hidden]) { flex-direction: column; align-items: stretch; } }
-.visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(22 28 41 / .96); color: var(--texto); }
-.visor::backdrop { background: rgb(22 28 41 / .6); }
-.visor__in { position: relative; width: 100%; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 16px clamp(16px, 4vw, 64px); }
-.visor__tit { margin: 0; font-weight: 600; padding-right: 130px; min-height: 44px; display: flex; align-items: center; }
-.visor__fig { margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; min-height: 0; }
-.visor__fig img { max-width: min(100%, var(--nat, 1024px)); max-height: 100%; width: auto; height: auto; object-fit: contain; }
-.visor__fig figcaption { font-size: .92rem; color: var(--texto-suave); text-align: center; padding-top: 10px; max-width: 70ch; }
-.visor__btn { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border: 1.5px solid var(--texto-suave); background: rgb(28 35 51 / .85); color: var(--texto); display: grid; place-items: center; }
-.visor__ant { left: 12px; }
-.visor__sig { right: 12px; }
-.visor__cuenta { margin: 0; text-align: center; font-size: .9rem; color: var(--texto-suave); pointer-events: none; min-height: 1.4em; }
-.visor__cerrar { position: absolute; top: 14px; right: clamp(16px, 4vw, 64px); min-height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 14px; border: 1.5px solid var(--texto-suave); background: transparent; color: var(--texto); }
+/* El visor: la página se queda detrás, oscurecida y desenfocada; la foto, a su tamaño real como mucho, con sombra
+   honda; barra fina arriba (apartamento, estancia, contador, cerrar), flechas de cristal y tira de miniaturas. */
+.visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #F3F1EC; overflow: hidden; }
+.visor::backdrop { background: rgb(11 14 21 / .86); -webkit-backdrop-filter: blur(22px) saturate(.8); backdrop-filter: blur(22px) saturate(.8); }
+.visor__in { position: relative; width: 100%; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: clamp(12px, 2vh, 22px); padding: clamp(14px, 2.4vh, 26px) clamp(16px, 4vw, 56px) clamp(14px, 2.4vh, 24px); }
+.visor__barra { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: clamp(12px, 2vw, 28px); }
+.visor__tit { margin: 0; display: grid; gap: 4px; min-width: 0; }
+.visor__grupo { font: 500 .72rem/1 var(--letra-cifras); letter-spacing: .14em; text-transform: uppercase; color: #C9A398; }
+.visor__grupo:empty { display: none; }
+.visor__estancia { font: 600 clamp(1.15rem, 1.6vw, 1.45rem)/1.15 var(--letra-titular); letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.visor__cuenta { margin: 0; font: 400 .9rem/1 var(--letra-cifras); color: rgb(243 241 236 / .62); pointer-events: none; font-variant-numeric: tabular-nums; }
+.visor__cuenta b { color: #F3F1EC; font-weight: 500; }
+.visor__cerrar, .visor__btn { display: grid; place-items: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / .16); background: rgb(255 255 255 / .07); color: #F3F1EC; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .2s var(--curva), border-color .2s var(--curva), transform .2s var(--curva); }
+.visor__cerrar { width: 46px; height: 46px; }
+.visor__cerrar:hover, .visor__btn:hover { background: rgb(255 255 255 / .16); border-color: rgb(255 255 255 / .3); }
+.visor__cerrar:active, .visor__btn:active { transform: scale(.94); }
+.visor__btn { position: absolute; top: 50%; width: 56px; height: 56px; margin-top: -28px; z-index: 2; }
+.visor__btn:active { transform: scale(.94); }
+.visor__ant { left: clamp(10px, 2.2vw, 32px); }
+.visor__sig { right: clamp(10px, 2.2vw, 32px); }
+.visor__fig { margin: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center; gap: 14px; padding: 0 clamp(0px, 5vw, 72px); }
+.visor__marco { min-height: 0; height: 100%; width: 100%; display: grid; place-items: center; }
+.visor__fig img { display: block; max-width: min(100%, var(--nat, 1024px)); max-height: 100%; width: auto; height: auto; object-fit: contain; box-shadow: 0 30px 80px -24px rgb(0 0 0 / .7), 0 0 0 1px rgb(255 255 255 / .06); }
+.visor__fig figcaption { font-size: .92rem; line-height: 1.5; color: rgb(243 241 236 / .7); text-align: center; max-width: 62ch; }
+.visor__minis { list-style: none; margin: 0 auto; padding: 4px; display: flex; gap: 8px; max-width: 100%; overflow-x: auto; scrollbar-width: none; justify-content: safe center; }
+.visor__minis::-webkit-scrollbar { display: none; }
+.visor__minis:empty { display: none; }
+.visor__minis button { display: block; padding: 0; border: 0; background: none; width: 72px; height: 50px; opacity: .45; outline-offset: 3px; transition: opacity .2s var(--curva), transform .2s var(--curva); }
+.visor__minis button:hover { opacity: .8; }
+.visor__minis button[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 2px #F3F1EC; }
+.visor__minis img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* al abrir y al cambiar de foto (solo con movimiento) */
+.con-movimiento .visor[open] .visor__in { animation: visor-entra .38s var(--curva) both; }
+.con-movimiento .visor__fig img { transition: opacity .28s var(--curva), transform .38s var(--curva); }
+.con-movimiento .visor__fig img.cambia { opacity: 0; transform: scale(.985); }
+@keyframes visor-entra { from { opacity: 0; transform: scale(.985); } }
+@media (max-width: 700px) {
+  .visor__btn { top: auto; bottom: calc(clamp(14px, 2.4vh, 24px) + 62px); margin-top: 0; width: 48px; height: 48px; }
+  .visor__fig { padding: 0; }
+  .visor__minis button { width: 56px; height: 40px; }
+}
+@media (hover: none) and (min-width: 701px) { .visor__btn { opacity: .85; } }
 /* el foco: la línea de corte de un plano (trazo y punto) con sus dos flechas de sección */
 .foco { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; opacity: 0; transition: opacity .12s; --foco-c: var(--texto); }
 .foco__linea { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
