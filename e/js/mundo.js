@@ -106,6 +106,44 @@
     return { sol: so, luna: lu, luz: L, deLuna: deLuna, az: dirAz, alt: dirAlt, directa: directa, tapado: false,
       color: deLuna ? hexRGB('#a9b8de') : L.sol, sombras: directa > 0.08 && dirAlt > 2.5 };
   }
+  /* ================= BOCETOS DE PORTADA (?portada=sala|camara|luna · ?encuadre=puerto) =================
+     Tres bocetos en vivo de la portada (s = 0 y la bajada) para que Álvaro elija uno (2026-12-02). Sin el parámetro todo
+     queda como estaba. Los tres comparten la cámara baja de crearRail().baja() (solo en 3D); aquí, la luz de cada uno:
+     - «sala»: la maqueta en su sala. Escayola siempre, con un foco de exposición rasante y FIJO (no es el sol); la hora
+       real solo cambia el fondo de la sala (claro de día, oscuro de noche), en el que se funde lo lejano, y las ventanas.
+     - «camara»: el cielo real tal cual (como hoy); solo cambian la cámara y el titular.
+     - «luna»: la noche real con más contraste: luna rasante y fuerte (por su rumbo real si no la tapa el monte; si no,
+       por el del foco), cielo más oscuro y un charco de luz cálida sobre Collanzo. De día, como hoy.
+     vestir() cambia el cielo de un instante; `tapada(alt, az)` dice si el monte tapa esa luz en la casa. */
+  var PORTADAS = ['sala', 'camara', 'luna'];
+  var FOCO = { az: 345, alt: 26 };          // de valle abajo: luz de lado para la cámara baja, da en la fachada y no la tapa el monte
+  function portadaDe(v) { return PORTADAS.indexOf(v) >= 0 ? v : ''; }
+  function vestir(c, portada, tapada) {
+    var L = c.luz;
+    if (portada === 'sala') {
+      var n = lim(L.noche, 0, 1), a = mezcla(hexRGB('#ECE9E2'), hexRGB('#111318'), n), b = mezcla(hexRGB('#DAD6CC'), hexRGB('#23252B'), n);
+      c.luz = { a: a, b: b, sol: hexRGB('#FFF1DC'), i: 3, hc: hexRGB('#E1E4EA'), hs: hexRGB('#8A8275'), hi: 0.5, noche: L.noche };
+      c.az = FOCO.az; c.alt = FOCO.alt; c.directa = 3; c.color = c.luz.sol; c.sombras = true; c.deLuna = false;
+      c.tapado = false; c.fija = true;      // el foco no es el sol: el monte no lo tapa
+      c.propia = 0.12;                      // la casa ya recibe el foco: su luz propia, la justa (no se quema de noche)
+      c.niebla = a;                         // lo lejano se funde con el fondo de la sala (ahí se nota la hora)
+      c.velo = 0;                           // el plano (plan B) tampoco se oscurece de noche
+    } else if (portada === 'luna') {
+      var w = suave(-4, -10, c.sol.alt);    // 0 con el sol a −4°, 1 a −10°
+      if (w > 0) {
+        var az = FOCO.az, alt = 20;
+        if (c.luna.alt > 4) { var al = lim(c.luna.alt, 14, 28); if (!tapada || !tapada(al, c.luna.az)) { az = c.luna.az; alt = al; } }
+        c.az = az; c.alt = alt; c.deLuna = true;
+        c.directa = lerp(c.directa, 1.7, w); c.color = hexRGB('#BFD0F5'); c.sombras = c.directa > 0.08;
+        c.luz = { a: L.a, b: L.b, sol: L.sol, i: L.i, hc: mezcla(L.hc, hexRGB('#3A4A78'), w), hs: mezcla(L.hs, hexRGB('#0B0D14'), w), hi: lerp(L.hi, 0.55, w), noche: L.noche };
+        c.tapado = false; c.fija = true;
+        c.charco = w;                       // el charco de luz cálida sobre Collanzo (escena.js)
+      }
+    }
+    return c;
+  }
+  /* fin de BOCETOS DE PORTADA (el resto va marcado con «BOCETOS») */
+
   var RUMBOS = ['norte', 'nordeste', 'este', 'sudeste', 'sur', 'suroeste', 'oeste', 'noroeste'];
   /** «sol a 23° por el sur» / «el sol ya no llega: lo tapa el monte» / «noche · luna creciente» */
   function fraseCielo(c) {
@@ -229,8 +267,21 @@
       return { t: [lerp(a.t[0], b.t[0], ft), lerp(a.t[1], b.t[1], ft), lerp(a.t[2], b.t[2], ft)], d: d * (1 + vuela),
         az: a.az + angDif(a.az, b.az) * e, el: lerp(a.el, b.el, e) };
     }
-    function pose(s, sobria) {
+    /* BOCETOS: la cámara baja de la portada (solo en 3D), en lugar de la clave 0.
+       - «fachada» (la de serie): en la ladera de enfrente, al nordeste, a 125 m y unos 12 m sobre el terreno; la fachada
+         casi de frente (28°), los tejados de Collanzo delante y, detrás, el valle del Aller con Cuérigo.
+       - «puerto»: valle abajo, a 520 m, sobre los tejados de Collanzo, mirando valle arriba hacia el puerto de San
+         Isidro (se ve la sala por encima del cordal); la casa queda pequeña y de canto.
+       No caben las dos cosas a la vez: la fachada mira al nornordeste (32°) y el valle del puerto se va al estesureste
+       (~110°); con 30° de campo, o se ve la fachada o se ve el valle del puerto detrás (medido con el relieve, 2026-12-02).
+       En vertical la casa va un poco más arriba (la cartela del titular ocupa la mitad de abajo). */
+    function baja(encuadre, apaisado) {
+      if (encuadre === 'puerto') return { s: 0, t: [C0[0], cs.base + (apaisado ? 70 : -10), C0[1]], d: 520, az: 290, el: apaisado ? 7 : 12.8 };
+      return { s: 0, t: [C0[0], cs.base + (apaisado ? 8 : 0), C0[1]], d: 125, az: fr + 28, el: apaisado ? 12 : 15.5 };
+    }
+    function pose(s, sobria, k0) {
       var L = sobria ? K.filter(function (k) { return !k.sub; }) : K;
+      if (k0) L = [k0].concat(L.slice(1));
       s = lim(s, 0, 7);
       var i = 0;
       while (i < L.length - 2 && s > L[i + 1].s) i++;
@@ -246,7 +297,7 @@
     }
     /** La vista quieta (movimiento reducido en el plan B). */
     function fija() { return K[0]; }
-    return { pose: pose, cenit: cenit, conSitio: conSitio, entre: entre, fija: fija, claves: K, C0: C0, cuerigo: cu };
+    return { pose: pose, baja: baja, cenit: cenit, conSitio: conSitio, entre: entre, fija: fija, claves: K, C0: C0, cuerigo: cu };
   }
   /** Cámara de una pose: posición y punto mirado (x este, y arriba, z sur). */
   function camaraDe(p) {
@@ -352,6 +403,9 @@
     var respaldo = el.innerHTML;
     var movimiento = o.movimiento !== false && !W.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var sobria = o.densidad === 'sobria';
+    // BOCETOS: qué portada y con qué encuadre (de la dirección; el mando los cambia con juanin:portada)
+    var portada = portadaDe(o.portada != null ? o.portada : q.get('portada'));
+    var encuadre = (o.encuadre != null ? o.encuadre : q.get('encuadre')) === 'puerto' ? 'puerto' : 'fachada';
     if (ultimaVista === 'plano' && o.webgl !== false) pedido3d = true;   // «Ver en 3D» pulsado: se intenta aunque la prueba no lo diera
     var dec0 = decidir(o);
     var colores = leerColores();
@@ -372,6 +426,7 @@
     if (medidor) el.appendChild(medidor);
     el.dataset.vista = dec0.modo === '3d' ? '3d' : 'plano';
     el.dataset.motivo = dec0.motivo || '';
+    el.dataset.portada = portada;
     ultimaVista = el.dataset.vista;
 
     function mk(t, c) { var x = DOC.createElement(t); x.className = c; return x; }
@@ -405,7 +460,9 @@
       if (!datos) return;
       var o2 = datos.dec.esc.origen, cs = datos.dec.casa;
       cielo0 = cielo(ahora(), o2.lat, o2.lon);
-      cielo0.tapado = cielo0.directa > 0 && tapadoEn(datos.dec, cs.c[0], cs.c[1], cs.base + 4, cielo0.alt, cielo0.az);
+      var tapa = function (alt, az) { return tapadoEn(datos.dec, cs.c[0], cs.c[1], cs.base + 4, alt, az); };
+      vestir(cielo0, portada, tapa);        // BOCETOS: la luz de cada portada
+      if (!cielo0.fija) cielo0.tapado = cielo0.directa > 0 && tapa(cielo0.alt, cielo0.az);
       el.style.setProperty('--mundo-fondo-a', rgbHex(cielo0.luz.a));
       el.style.setProperty('--mundo-fondo-b', rgbHex(cielo0.luz.b));
       el.classList.toggle('mundo--noche', cielo0.luz.noche > 0.5);
@@ -445,6 +502,7 @@
         r.planta = k;
       });
       if (porId.cuerigo) rotulo('ref-cuerigo', 'ref', 'Cuérigo', 'lo que se ve desde El Salao', d.rail.cuerigo[0], d.rail.cuerigo[1], 24);
+      if (porId.cuerigo) rotulo('ref-cuerigo0', 'ref', 'Cuérigo', '', d.rail.cuerigo[0], d.rail.cuerigo[1], 8);   // BOCETOS: el pueblo de enfrente, detrás de la casa (palo corto: con más, el rótulo se mete bajo la cabecera)
       d.sit.sitios.forEach(function (s) {
         if (s.lat == null) return;
         var p = d.loc(s.lat, s.lon), t = textosSitio(s);
@@ -452,8 +510,11 @@
       });
     }
     function quiereRotulo(id, r, s) {
-      if (id === 'casa') return (s > 0.62 && s < 1.5) || (s > 4.2 && s < 4.8 && !!sitioId) || (s > 4.7 && s < 5.4);
-      if (id === 'ref-puerto' || id === 'ref-collanzo') return s < 0.3 && obra > 0.9;
+      var b3 = bajaActiva();   // BOCETOS: con la cámara baja la casa va rotulada desde la portada (y Cuérigo, detrás)
+      if (id === 'casa') return (b3 && s <= 0.62 && obra > 0.92) || (s > 0.62 && s < 1.5) || (s > 4.2 && s < 4.8 && !!sitioId) || (s > 4.7 && s < 5.4);
+      if (id === 'ref-puerto') return s < 0.3 && obra > 0.9;
+      if (id === 'ref-collanzo') return !b3 && s < 0.3 && obra > 0.9;
+      if (id === 'ref-cuerigo0') return b3 && encuadre === 'fachada' && s < 0.3 && obra > 0.92;
       if (r.planta != null) return !sobria && luzPlanta(s, r.planta) > 0.6 && abreCasa(s) > 0.7 && !(r.planta === 2 && s > 2.27);
       if (id === 'ref-cuerigo') return !sobria && Math.abs(s - 2.3) < 0.05;
       if (r.sitio) return r.sitio === sitioId && s > 3.6 && s < 4.8;
@@ -560,9 +621,12 @@
       return pts;
     }
 
+    // ---- BOCETOS: la cámara baja de la portada solo existe en 3D (el plano es un plano: se ve desde arriba)
+    function bajaActiva() { return !!portada && !!escena3d && vista === escena3d; }
+
     // ---- la pose de este fotograma
     function poseAhora() {
-      var rl = datos.rail, p = rl.pose(sCam, sobria);
+      var rl = datos.rail, p = rl.pose(sCam, sobria, bajaActiva() ? rl.baja(encuadre, ancho >= alto) : null);
       var w4 = 1 - suave(0.45, 0.85, Math.abs(sCam - 4));
       // Alrededor sin sitio: todo el valle, en el hueco libre de la cartela
       if (w4 > 0.001) {
@@ -603,15 +667,17 @@
       } else { sCam = sObj; kSitio = sitioId ? 1 : 0; }
       if (obra < 1) {
         if (!obraInicio) obraInicio = t;
-        obra = lim((t - obraInicio) / 2600, 0, 1); mueve = true;
+        obra = lim((t - obraInicio) / (bajaActiva() ? 3600 : 2600), 0, 1); mueve = true;   // BOCETOS: del cenit al fondo del valle, algo más despacio
       }
       var hoja = raiz.dataset.zona === 'hoja';
       if (vista && datos && !hoja) {
         var p = vista.fija ? datos.rail.fija() : poseAhora();
         p.az += incl.x * 5; p.el = lim(p.el + incl.y * 3.5, 4, 89.9);
-        var t0 = performance.now(), ab = sobria ? 0 : abreCasa(sCam);
+        var t0 = performance.now(), ab = sobria ? 0 : abreCasa(sCam), b3 = bajaActiva();
+        // BOCETOS: con la cámara baja Collanzo ya está levantado y la casa en su color desde la portada (el pueblo
+        // sube al final de la entrada, cuando el valle ya se ha levantado)
         vista.pintar({ pose: p, s: sCam, obra: obra, incl: incl, sitio: sitioId, dt: dt, mueve: mueve, rutas: rutasDe(sCam),
-          color: suave(0.5, 0.92, sCam), pueblo: suave(0.35, 0.9, sCam), abre: ab,
+          color: b3 ? 1 : suave(0.5, 0.92, sCam), pueblo: b3 ? suave(0.78, 1, obra) : suave(0.35, 0.9, sCam), baja: b3, abre: ab,
           luces: APS.map(function (id, k2) { return sobria ? 0 : luzPlanta(sCam, k2) * ab; }) });
         pintarRotulos(vista.proyectar);
         if (mueve) { tiempos.push(dt * 1000); if (tiempos.length >= 30) { var med = tiempos.reduce(function (a, b) { return a + b; }) / tiempos.length; tiempos.length = 0; if (vista.calidad) vista.calidad(med); } }
@@ -625,6 +691,16 @@
     escucha(W, 'juanin:recorrido', function (e) { if (e.detail && isFinite(e.detail.s)) { sObj = +e.detail.s; pedir(); } });
     escucha(W, 'juanin:sitio', function (e) { sitioId = (e.detail && e.detail.id) || null; if (vista && vista.sitio) vista.sitio(sitioId); pedir(); });
     escucha(W, 'juanin:densidad', function (e) { var d = e.detail && (e.detail.densidad || e.detail); sobria = d === 'sobria'; if (sobria) obra = 1; pedir(); });
+    // BOCETOS: el mando cambia de portada o de encuadre en vivo; en la portada, la entrada (del cenit a la cámara) se repite
+    escucha(W, 'juanin:portada', function (e) {
+      var d = e.detail || {};
+      if ('portada' in d) portada = portadaDe(d.portada);
+      if ('encuadre' in d) encuadre = d.encuadre === 'puerto' ? 'puerto' : 'fachada';
+      el.dataset.portada = portada;
+      if (escena3d && vista === escena3d && movimiento && !sobria && sObj < 0.2) { obra = 0; obraInicio = 0; }
+      ponerCielo();
+      pedir();
+    });
     escucha(W, 'juanin:resize', function () { medir(true); });
     escucha(DOC, 'visibilitychange', function () { if (!DOC.hidden) { ponerCielo(); pedir(); } });
     if (W.ResizeObserver) { var ro = new W.ResizeObserver(function () { medir(false); }); ro.observe(el); quitar.push(function () { ro.disconnect(); }); }
@@ -820,7 +896,7 @@
         sombrear(LT, d.dec.T, c); sombrear(LD, d.dec.D, c);
         svgD.querySelector('.pb-sombra').setAttribute('d', sombras(c));
         svgD.style.setProperty('--pb-sombra', String(c.sombras && !c.tapado ? (c.deLuna ? 0.16 : 0.24) : 0));
-        capaB.style.setProperty('--pb-noche', String(c.luz.noche * 0.6));
+        capaB.style.setProperty('--pb-noche', String(c.velo != null ? c.velo : c.luz.noche * 0.6));   // BOCETOS: en «sala» el plano no se oscurece
         capaB.style.setProperty('--pb-luces', String(lim((c.luz.noche - 0.3) / 0.5, 0, 1)));
         sec.cielo(c);
       }
@@ -884,7 +960,8 @@
     var api = {
       listo: listo,
       vista: function () { return el.dataset.vista; },
-      estado: function () { return { s: sObj, sCam: sCam, obra: obra, sitio: sitioId, vista: el.dataset.vista, motivo: el.dataset.motivo, abre: abreCasa(sCam), rotulos: Object.keys(R).filter(function (k) { return R[k].visto; }) }; },
+      estado: function () { return { s: sObj, sCam: sCam, obra: obra, sitio: sitioId, vista: el.dataset.vista, motivo: el.dataset.motivo, abre: abreCasa(sCam), portada: portada, encuadre: encuadre, baja: bajaActiva(),
+        luz: cielo0 ? { az: cielo0.az, alt: cielo0.alt, directa: cielo0.directa, noche: cielo0.luz.noche, charco: cielo0.charco || 0, niebla: !!cielo0.niebla } : null, rotulos: Object.keys(R).filter(function (k) { return R[k].visto; }) }; },
       /** Para la prueba: dónde cae en pantalla el centro de la planta k (0–2) con la casa como esté. */
       _proyectarPlanta: function (k) {
         if (!vista || !datos) return null;
@@ -898,7 +975,7 @@
         if (planB) planB.destruir();
         el.classList.remove('mundo--montado', 'mundo--plano', 'mundo--planb-listo', 'mundo--3d-listo', 'mundo--noche', 'mundo--sobre');
         el.style.removeProperty('--mundo-fondo-a'); el.style.removeProperty('--mundo-fondo-b');
-        delete el.dataset.vista; delete el.dataset.motivo;
+        delete el.dataset.vista; delete el.dataset.motivo; delete el.dataset.portada;
         el.innerHTML = respaldo;
       },
     };
@@ -923,6 +1000,7 @@
     // para las pruebas (node scripts/mundo-prueba.mjs): funciones puras
     _: { sol: sol, luna: luna, luz: luz, cielo: cielo, fraseCielo: fraseCielo, tapadoEn: tapadoEn, decodificar: decodificar, crearRail: crearRail,
       camaraDe: camaraDe, fachada: fachada, textosSitio: textosSitio, aLocalCon: aLocalCon, abreCasa: abreCasa, luzPlanta: luzPlanta,
-      yPlanta: yPlanta, envolvente: envolvente, COL: COL, HUECO: HUECO, TAN: TAN, lim: lim, suave: suave, hexRGB: hexRGB },
+      yPlanta: yPlanta, envolvente: envolvente, COL: COL, HUECO: HUECO, TAN: TAN, lim: lim, suave: suave, hexRGB: hexRGB,
+      vestir: vestir, portadaDe: portadaDe, FOCO: FOCO },
   };
 })();

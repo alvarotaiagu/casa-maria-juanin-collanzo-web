@@ -573,6 +573,17 @@ export async function crear(ctx) {
   const K_CIELO = 2.6;
   const cieloL = new THREE.HemisphereLight('#d3dce6', '#7a725f', 1.16 * K_CIELO);
   escena.add(cieloL);
+  /* BOCETOS DE PORTADA (mundo.js, vestir()). Todo con piezas de serie de Three.js, sin tocar sombreadores:
+     - «luna»: el charco de luz cálida sobre Collanzo, una luz puntual a 110 m sobre la casa (sin sombras). Invisible
+       (no cuenta en los sombreadores) mientras no hace falta. Intensidad en candelas: 13.000 cd a 110 m dejan el suelo
+       de debajo a ~0,3 (lineal) y a 200 m ya casi nada.
+     - «sala»: lo lejano se funde con el fondo de la sala (niebla lineal del color del fondo; sus distancias siguen a
+       la cámara en pintar()). */
+  const CHARCO = 13000;
+  const charco = new THREE.PointLight('#FFC98A', 0, 700, 2);
+  charco.position.set(cs.c[0], cs.base + 110, cs.c[1]); charco.visible = false;
+  escena.add(charco);
+  const niebla = new THREE.Fog('#ECE9E2', 1e8, 2e8);
 
   // ---- el sitio elegido: anillo y ruta
   const tinta = new THREE.Color(colores.texto), azul = new THREE.Color(colores.galeria);
@@ -622,6 +633,10 @@ export async function crear(ctx) {
     cieloL.groundColor.setRGB(c.luz.hs[0], c.luz.hs[1], c.luz.hs[2], THREE.SRGBColorSpace);
     cieloL.intensity = c.luz.hi * K_CIELO;
     vNoche = util.lim((c.luz.noche - 0.3) / 0.5, 0, 1);
+    // BOCETOS: el charco de «luna» y la niebla de «sala»
+    charco.intensity = CHARCO * (c.charco || 0); charco.visible = charco.intensity > 1;
+    if (c.niebla) niebla.color.setRGB(c.niebla[0], c.niebla[1], c.niebla[2], THREE.SRGBColorSpace);
+    escena.fog = c.niebla ? niebla : null;
     sombraPend = true;
   }
 
@@ -657,7 +672,7 @@ export async function crear(ctx) {
     if (Math.abs(sube - U.uSube.value) > 1e-4) { U.uSube.value = sube; sombraPend = true; }
     const proyecta = sube > 0.98;   // el mapa de sombras no sabe que el relieve está aplastado: mientras sube, no arroja
     if (tablero.castShadow !== proyecta) { tablero.castShadow = detalle.castShadow = proyecta; sombraPend = true; }
-    const pu = e.obra < 1 ? 0 : e.pueblo;
+    const pu = e.baja ? e.pueblo : (e.obra < 1 ? 0 : e.pueblo);   // BOCETOS: con la cámara baja, mundo.js ya lo sube al final de la entrada
     if (Math.abs(pu - uObraPueblo.value) > 1e-4) { uObraPueblo.value = pu; sombraPend = true; }
     casa.visible = sube > 0.98;
     casa.scale.y = Math.max(0.01, util.suave(0.2, 0.75, pu));
@@ -702,11 +717,16 @@ export async function crear(ctx) {
       sol.intensity = cieloAct.directa * (1 - 0.9 * tap);
       // la luz propia de la casa (foco de exposición): poca de día, más a la sombra del monte y mucha de noche; la casa se
       // lee siempre en su color (crema, ladrillo, galería azul) y no se funde con el azul de la maqueta de noche
-      U.uPropia.value = (0.14 + 0.62 * util.lim(cieloAct.luz.noche, 0, 1) + 0.3 * tap) * Math.max(0.35, e.color);
+      // (BOCETOS: en «sala» la casa ya recibe el foco; su luz propia es fija, cieloAct.propia)
+      U.uPropia.value = (cieloAct.propia != null ? cieloAct.propia : 0.14 + 0.62 * util.lim(cieloAct.luz.noche, 0, 1) + 0.3 * tap) * Math.max(0.35, e.color);
       sol.castShadow = cieloAct.sombras && niveles.sombras && tap < 0.9;
     }
+    // BOCETOS («sala»): la niebla del fondo empieza más allá de lo que se mira y sigue a la cámara (de lejos, nada)
+    // (a 125 m de la casa: nada hasta 250 m, un 15 % a 1,5 km, un 40 % a 2,5 km y todo a 5,5 km)
+    if (escena.fog) { niebla.near = Math.max(250, e.pose.d * 2); niebla.far = niebla.near * 22; }
     // el mapa de sombras alrededor de lo que se mira, del tamaño de lo que se ve
-    const r = util.lim(e.pose.d * 0.95, 40, 24000);
+    // (BOCETOS: con la cámara baja se ve todo Collanzo desde cerca; sus sombras, hasta 380 m alrededor)
+    const r = util.lim(Math.max(e.pose.d * 0.95, e.baja ? 380 * (1 - util.suave(0.3, 0.9, e.s)) : 0), 40, 24000);
     if (Math.abs(cMira.x - ultSombra.x) > r * 0.06 || Math.abs(cMira.z - ultSombra.z) > r * 0.06 || Math.abs(r - ultSombra.r) / r > 0.08) {
       ultSombra.x = cMira.x; ultSombra.z = cMira.z; ultSombra.r = r; sombraPend = true;
     }
@@ -743,7 +763,7 @@ export async function crear(ctx) {
     const i = renderer.info.render;
     return `${Math.round(1 / Math.max(dt, 1e-3))} fps · ${ms.toFixed(1)} ms · calidad ${niveles.escalon} · DPR ${dpr} · sombra ${niveles.sombras && sol.castShadow ? mapa : 'no'}\n` +
       `${(i.triangles / 1000).toFixed(0)}k triángulos · ${i.calls} llamadas · relieve cada ${T.paso * salto} m` +
-      (cieloAct ? ` · luz ${cieloAct.alt.toFixed(1)}° al ${Math.round(cieloAct.az)}°${cieloAct.deLuna ? ' (luna)' : ''}${cieloAct.tapado ? ' · tapado' : ''}` : '');
+      (cieloAct ? ` · luz ${cieloAct.alt.toFixed(1)}° al ${Math.round(cieloAct.az)}°${cieloAct.deLuna ? ' (luna)' : ''}${cieloAct.tapado ? ' · tapado' : ''}${escena.fog ? ' · sala' : ''}${charco.visible ? ' · charco' : ''}` : '');
   }
 
   capa.appendChild(lienzo);

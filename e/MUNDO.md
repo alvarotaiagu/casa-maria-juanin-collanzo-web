@@ -13,7 +13,7 @@ visto desde arriba** (es el póster) y el valle **se levanta** mientras la cáma
 - [x] 2026-12-01 · Sitios con minutos en coche (OSRM y `../ref/raw/rutas.json`) → `data/mundo-sitios.json`.
 - [x] 2026-12-01 · Escena → `data/mundo-escena.json`, `img/mundo/relieve.bin`, `detalle.bin`, `suelo-*`, `plano-*`, `poster-*`.
 - [x] 2026-12-01 · `js/mundo.js` (datos, cielo, raíl, rótulos, gesto, plan B) y `js/mundo/escena.js` (Three.js r160).
-- [x] 2026-12-01 · Prueba sin pintar WebGL: `node ../scripts/turno.mjs node scripts/mundo-prueba.mjs` → **78 bien, 0 mal** (2026-12-02).
+- [x] 2026-12-01 · Prueba sin pintar WebGL: `node ../scripts/turno.mjs node scripts/mundo-prueba.mjs` → **110 bien, 0 mal** (2026-12-02, con los bocetos de portada).
 - [ ] Que Álvaro lo vea pintado en su Chrome (nadie ha visto el 3D ni medido sus fps).
 
 ## La casa (`data/mundo-casa.json`, `scripts/mundo-casa.py`)
@@ -124,7 +124,8 @@ fotograma del 3D.
 
 `node ../scripts/turno.mjs node scripts/mundo-prueba.mjs` desde `e/` (servidor propio en el **8975**; un solo
 Chromium **sin WebGL**, 1280×800 y 390×844, escala 1; tope de 8 min). `--sin-navegador`: solo Node. Última pasada
-(2026-12-02): **78 bien, 0 mal**.
+(2026-12-02): **110 bien, 0 mal**. (El commit anterior daba 76 y 2 mal: el rótulo de Moreda se miraba a los 160 ms y,
+desde que Alrededor encuadra solo lo cercano, sale cuando la cámara llega; la prueba ahora lo espera.)
 
 1. **Node**: sol (21-jun 69,7°; 21-dic 23,5°), noche del 1-dic a las 23:30, decodificar (rejillas, 746 edificios, la
    cota del portal = 0), el borde del detalle casa con el tablero (salto 0,08 m), la casa (3 plantas, 8,8 m); el raíl
@@ -229,6 +230,56 @@ junto al paso de cebra, que en la ortofoto está al estesureste de la casa. En l
 (`../ref/raw/mundo-e/mundo-casa-orto.jpg`, y un recorte a 3 cm/px) el tejado pardo de la casa también es una cuña:
 ~8 m de fondo junto al 46 D y ~2,5–3 m en el extremo de la galería (la foto es borrosa y los tejados se inclinan: ±1 m).
 La parte oeste del polígono del Catastro pisa un poco el tejado rosado del vecino. **Se mantiene la huella del Catastro.**
+
+## Ronda 3 (2026-12-02): tres bocetos de portada para elegir
+
+Álvaro vio la portada de noche: todo azul marino plano, el relieve no se lee, la casa no aparece (solo el rótulo
+«Collanzo») y el velo blanco del titular ensucia. Hay tres bocetos **en la misma página**, con `?portada=sala|camara|luna`
+(y `?encuadre=puerto`) o con el mando (`?revision`: Portada, Encuadre y Hora). **Sin el parámetro, todo queda como
+estaba.** El código va marcado con «BOCETOS» en `js/mundo.js` (`vestir()`, `baja()`, `bajaActiva()`) y `js/mundo/escena.js`.
+
+| Boceto | Luz | Qué cambia con la hora |
+|---|---|---|
+| `sala` | Un **foco de exposición fijo** (del 345°, a 26°; directa 3, cielo 1,3): la escayola siempre blanca cálida, con sombra de lado. La casa, en su color con luz propia fija (0,12). | Solo el **fondo de la sala** (claro `#ECE9E2` de día, oscuro `#111318` de noche), en el que **se funde lo lejano** (niebla lineal del color del fondo, desde 250 m o 2 × la distancia de la cámara), y las ventanas. |
+| `camara` | El cielo real, tal cual (como hoy). | Todo, como hoy. Sirve para comparar: solo cambian la cámara y el titular. |
+| `luna` | De noche: **luna rasante y fuerte** (directa 1,7 en vez de ≤ 0,45; a 14–28°, por su rumbo real si el monte no la tapa en la casa y, si no hay luna o la tapa, por el del foco), cielo más oscuro (0,55) y **un charco de luz cálida** sobre Collanzo (luz puntual `#FFC98A` de 13.000 cd a 110 m sobre la casa, sin sombras). De día, como hoy. | Entra entre el sol a −4° y a −10°. |
+
+**La cámara baja** (solo en 3D; el plano se sigue viendo desde arriba). Al cargar baja desde el cenit (el póster) en
+3,6 s; Collanzo se levanta al final y la casa ya está en su color y rotulada. Dos encuadres, porque **no caben las dos
+cosas a la vez**: la fachada mira al nornordeste (32°), a la calle, y el valle del puerto se va al estesureste (~110°);
+con 30° de campo, o se ve la fachada o se ve el valle del puerto detrás. Además, desde el oeste la casa queda detrás del
+46 D, que es igual de alto.
+
+| Encuadre | Cámara | Qué se ve |
+|---|---|---|
+| `fachada` (de serie) | En la ladera de enfrente, al nordeste (60°), a 125 m y 14 m sobre el terreno | **La fachada casi de frente** (28°) a 160 px de ancho en 1280, los tejados de Collanzo delante y, detrás, el valle del Aller con **Cuérigo** (rotulado). No se ve la sala: solo lo lejano fundido con ella. |
+| `puerto` | Valle abajo (290°), a 520 m y 56 m sobre el terreno | Collanzo delante y **el valle subiendo hacia el puerto de San Isidro** (rotulado), con la sala por encima del cordal (4 % de la pantalla; 5 % en vertical). La casa, de canto y pequeña (24 × 39 px): se reconoce por el color, la luz y el rótulo. |
+
+Elegido con una **vista previa por software**, `scripts/mundo-previa.mjs`: marcha de rayos en Node sobre el relieve y
+los edificios con la cámara y la luz de `js/mundo.js`, sin WebGL ni navegador (un segundo por imagen; la casa, en
+colores planos). Por ejemplo, desde `e/`:
+`node scripts/mundo-previa.mjs salida.png portada=luna encuadre=puerto hora=2026-12-02T21:30:00Z`. Sirve para elegir
+encuadre y luz, no para ver el aspecto final. **Nadie ha visto los bocetos pintados con WebGL**: los números de luz
+salen de la cuenta (Lambert en r160: luz × albedo / π) y de esa vista previa.
+
+Qué no se toca: `huecoLibre()` y `encuadreLibre()` (Alrededor) y la luz propia de la casa, que sigue igual salvo en
+`sala` (allí la casa ya recibe el foco; con la de noche se quemaba). Sin sombreadores nuevos: la niebla y la luz puntual
+son las de serie de Three.js, y la luz puntual es invisible (no cuenta en los sombreadores) mientras no hace falta. Al
+cambiar de boceto los sombreadores se recompilan una vez (un tirón corto).
+
+**Al elegir:** dejar en `vestir()` solo la rama elegida y quitar el parámetro (que sea la de serie), fijar el encuadre en
+`baja()`, borrar los grupos Portada y Encuadre del mando y, en la Web, lo que dice su README. Si gana `puerto` como
+encuadre, repasar en móvil (la casa mide 12 px). Pendiente en cualquier caso: el primer rótulo del descenso («Valle
+abajo desde el puerto de San Isidro…») ya no describe la bajada con la cámara de fachada.
+
+### Qué mirar (bocetos)
+
+1. La entrada: del póster (cenital) a la cámara baja, ¿marea el giro? (120° en 3,6 s con `fachada`).
+2. `sala` de día y de noche (`&hora=13:00`, `&hora=22:30`): que la escayola no se queme en las laderas que miran al foco,
+   que las sombras marquen el relieve y que de noche lo lejano se pierda en lo oscuro sin que se pierda el valle.
+3. `luna` de noche: que el charco sea un charco (unos 150 m de radio) y no una mancha naranja; la luna en las laderas.
+4. La casa en `fachada`: que no la tape nada, y los dos rótulos («Casa María Juanín» y «Cuérigo») sin pisarse.
+5. La bajada 0 → 1 desde cada encuadre.
 
 ## Fuentes y licencias
 

@@ -106,6 +106,33 @@ html[data-zona="hoja"] .vista { visibility: hidden; }
 .con-movimiento .referencia { animation: posar 1s .3s var(--curva) both; }
 @keyframes posar { from { opacity: 0; transform: translateY(-14px) rotate(-1deg); } }
 
+/* ============ BOCETOS DE PORTADA (?portada=sala|camara|luna): el titular limpio ============
+   Sin el velo blanquecino y sin la foto con cinta: el titular va en una cartela como las demás, abajo a la izquierda,
+   y la casa de la maqueta (que ahora se ve en la portada) queda libre a su derecha. Al elegir portada, esto pasa a ser
+   la regla de serie y se borran el velo (.portada::before) y la foto (.referencia). */
+.con-boceto .portada { padding-bottom: clamp(84px, 11svh, 104px); }   /* el canto de la cartela, por encima de «Ver plano» */
+.con-boceto .portada::before { content: none; }
+.con-boceto .referencia { display: none; }
+.con-boceto .portada__in { max-width: min(33rem, 44vw); padding: clamp(20px, 2.6vw, 34px) clamp(20px, 2.8vw, 36px) clamp(22px, 2.8vw, 36px); background: var(--superficie); border: 1px solid var(--linea); box-shadow: 0 6px 0 -1px var(--canto), 0 6px 0 0 var(--linea), 0 8px 0 0 var(--ladrillo), 0 30px 60px -36px rgb(28 35 51 / .45); }
+.con-boceto .portada__h { margin-bottom: .7rem; }
+.con-boceto .portada__nombre { font-size: clamp(2.3rem, 4.4vw, 4rem); }
+.con-boceto .portada__tit { font-size: clamp(1.15rem, 1.9vw, 1.55rem); }
+.con-boceto .portada__sub { font-size: 1rem; margin-bottom: 1.2rem; }
+@media (max-width: 759px) {
+  /* en el móvil la cartela va abajo, a todo el ancho y por encima del botón «Ver plano»; la casa, en la mitad de arriba */
+  .con-boceto .portada { justify-content: flex-end; padding-bottom: 68px; }
+  .con-boceto .portada__in { max-width: none; padding: 16px 16px 18px; }
+  .con-boceto .portada__nombre { font-size: clamp(2rem, 10vw, 2.7rem); }
+  .con-boceto .portada__tit { font-size: 1.15rem; margin-top: .45em; }
+  .con-boceto .portada__sub { font-size: .95rem; margin-bottom: 1rem; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .con-boceto .portada__nombre { font-size: 1.9rem; }
+  .con-boceto .portada__tit { font-size: 1.05rem; }
+  .con-boceto .portada__sub { font-size: .9rem; margin-bottom: .8rem; }
+}
+/* fin de BOCETOS DE PORTADA */
+
 /* ============ 0 → 1 · descenso: dos rótulos de plano con su línea de llamada ============ */
 .descenso { height: 150svh; }
 .rotulo { position: absolute; margin: 0; max-width: 23rem; }
@@ -484,6 +511,10 @@ html.color-monte { --acento: #2F5D3F; --acento-fuerte: #224730; --acento-texto: 
 .densidad-sobria .descenso { height: 70svh; }
 .densidad-sobria .rotulo--2 { display: none; }
 html.revision .vista { bottom: calc(24px + var(--mando-alto, 0px)); }
+/* el encuadre solo cuenta con un boceto de portada elegido */
+html:not(.con-boceto) .mando__g--boceto { display: none; }
+/* con el mando abierto, la cartela del titular sube para que «Ver plano» (que va encima del mando) no la tape */
+@media (min-width: 760px) { html.revision.con-boceto .portada { padding-bottom: calc(96px + var(--mando-alto, 0px)); } }
 @media print { .mando { display: none !important; } }
 /* en el móvil, el mando sube por encima del selector de propuestas */
 @media (max-width: 759px) { .mando { bottom: 60px; max-width: calc(100vw - 24px); } html.revision .vista { bottom: calc(72px + var(--mando-alto, 0px)); } }

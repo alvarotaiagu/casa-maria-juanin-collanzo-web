@@ -26,6 +26,9 @@
 <form class="mando" onsubmit="return false">
   <label>s <input id="s" type="range" min="0" max="7" step="0.01" value="0"></label><output id="so">0</output>
   <select id="sitio"><option value="">(sitio)</option></select>
+  <!-- BOCETOS DE PORTADA: ?portada=sala|camara|luna y ?encuadre=puerto, o con estos dos selectores -->
+  <select id="portada"><option value="">portada actual</option><option value="sala">sala</option><option value="camara">cámara</option><option value="luna">luna</option></select>
+  <select id="encuadre"><option value="fachada">encuadre: fachada</option><option value="puerto">encuadre: puerto</option></select>
 </form>
 <script src="../js/ahora.js"></script>
 <script>
@@ -49,6 +52,10 @@
       j.sitios.forEach(function (x) { var o = document.createElement('option'); o.value = x.id; o.textContent = x.nombre; sel.appendChild(o); });
     });
     sel.addEventListener('change', function () { window.dispatchEvent(new CustomEvent('juanin:sitio', { detail: { id: sel.value || null } })); });
+    var po = document.getElementById('portada'), en = document.getElementById('encuadre');
+    po.value = /^(sala|camara|luna)$/.test(q.get('portada') || '') ? q.get('portada') : ''; en.value = q.get('encuadre') === 'puerto' ? 'puerto' : 'fachada';
+    var cambia = function () { window.dispatchEvent(new CustomEvent('juanin:portada', { detail: { portada: po.value, encuadre: en.value } })); };
+    po.addEventListener('change', cambia); en.addEventListener('change', cambia);
     document.addEventListener('juanin:apartamento', function (e) { so.textContent = 'tocado: ' + e.detail.id; window.tocado = e.detail.id; });
   });
 </script>

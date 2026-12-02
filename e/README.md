@@ -98,6 +98,20 @@ Nochevieja 150 €, supletoria 12 € desde la 5.ª persona, mínimo 2 noches, E
   la casa no cambia de color.
 - No guarda nada en el navegador: la elección va en la dirección (`&densidad=sobria`, `&color=ladrillo`).
 
+- **Portada (bocetos, 2026-12-02):** «Actual», **Sala**, **Cámara** y **Luna**; con un boceto elegido aparece
+  **Encuadre** (Fachada o Puerto). **Hora** (Real, Día 13:00, Noche 22:30) recarga la página con `&hora=`. Emite
+  `juanin:portada { portada, encuadre }`. También sin el mando: `?portada=sala|camara|luna` y `&encuadre=puerto`.
+
+### Bocetos de portada (para elegir uno; luego se borran los otros)
+Tres portadas en la misma página (la luz y la cámara, en `MUNDO.md`, «Ronda 3»). En la Web, con cualquiera de las tres,
+**el titular va limpio**: sin el velo blanquecino (`.portada::before`), sin la foto con cinta (`.referencia`) y en una
+cartela como las demás, abajo a la izquierda (en el móvil, abajo y a todo el ancho, por encima de «Ver plano»); la casa
+de la maqueta queda a su derecha (en el móvil, encima). Va marcado con «BOCETOS DE PORTADA» en `index.src.html`
+(el `<head>` pone `con-boceto`, `boceto-<nombre>` y `encuadre-puerto` en `<html>`; los tres grupos del mando),
+`css/estilos.css` y `js/main.js` (dentro del mando). **Al elegir:** las reglas `.con-boceto …` pasan a ser las de serie
+(sin el prefijo), se borran el velo y la figura `.referencia` (y su comprobación en `verificar.mjs`, bloque 8) y los
+grupos Portada y Encuadre del mando. Pendiente: el primer rótulo del descenso ya no describe la bajada.
+
 ### Receta de borrado
 1. `index.src.html`, `<head>`: de `// MANDO DE MAQUETA` a `// fin del MANDO DE MAQUETA`.
 2. `index.src.html`, final del `<body>`: de `<!-- MANDO DE MAQUETA (no viaja` a `<!-- fin del MANDO DE MAQUETA -->`.
@@ -128,7 +142,7 @@ Se edita SIEMPRE `index.src.html`. Una sola fuente: `../data/apartamentos.json` 
 - Menú §5 bis: dato real en vivo, el sol y la luna de ahora y las ventanas encendidas solo de noche de verdad (Mundo).
 
 ## Medido (2026-12-01)
-- `node ../scripts/turno.mjs node verificar.mjs`: **85 bien, 0 mal** (con el `js/mundo.js` y el `css/mundo.css` de
+- `node ../scripts/turno.mjs node verificar.mjs`: **95 bien, 0 mal** el 2026-12-02 con los bocetos de portada; el día 1, **85 bien, 0 mal** (con el `js/mundo.js` y el `css/mundo.css` de
   Mundo de esa hora, sin WebGL).
 - `repeticion.mjs`: no domina ninguna pieza; **E repite 0** de las dominantes.
 - **LCP en móvil de gama media** (412 × 915, CPU × 4, 4G lenta, con el plan B de Mundo): **2,03 s**, una imagen;

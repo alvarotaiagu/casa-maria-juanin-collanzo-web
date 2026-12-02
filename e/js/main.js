@@ -414,11 +414,37 @@
     verMando = () => { mando.hidden = !ck.hidden; altoMando(); };
     const bDens = $$('button[data-densidad]', mando), bColor = $$('button[data-color]', mando);
     const colorActual = () => (raiz.classList.contains('color-ladrillo') ? 'ladrillo' : raiz.classList.contains('color-monte') ? 'monte' : 'galeria');
+    // BOCETOS DE PORTADA: tres portadas para elegir, su encuadre y la hora de prueba (todo va en la dirección)
+    const bPort = $$('button[data-portada]', mando), bEnc = $$('button[data-encuadre]', mando), bHora = $$('button[data-hora]', mando);
+    const PORTADAS = ['sala', 'camara', 'luna'];
+    const portadaActual = () => PORTADAS.find((p) => raiz.classList.contains('boceto-' + p)) || '';
+    const encuadreActual = () => (raiz.classList.contains('encuadre-puerto') ? 'puerto' : 'fachada');
+    const horaPedida = new URLSearchParams(location.search).get('hora') || '';
     const pintarMando = () => {
       bDens.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.densidad === 'sobria') === sobria())));
       bColor.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color === colorActual())));
+      bPort.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.portada === portadaActual())));
+      bEnc.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.encuadre === encuadreActual())));
+      bHora.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.hora === horaPedida)));
     };
     const enDireccion = (k, v) => { const u = new URL(location.href); if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); history.replaceState(null, '', u); };
+    const ponerPortada = () => {
+      enDireccion('portada', portadaActual());
+      enDireccion('encuadre', portadaActual() && encuadreActual() === 'puerto' ? 'puerto' : '');
+      pintarMando();
+      altoMando();
+      emitir('juanin:portada', { portada: portadaActual(), encuadre: encuadreActual() });
+      medirPuntos();
+    };
+    bPort.forEach((b) => b.addEventListener('click', () => {
+      PORTADAS.forEach((p) => raiz.classList.remove('boceto-' + p));
+      raiz.classList.toggle('con-boceto', !!b.dataset.portada);
+      if (b.dataset.portada) raiz.classList.add('boceto-' + b.dataset.portada);
+      ponerPortada();
+    }));
+    bEnc.forEach((b) => b.addEventListener('click', () => { raiz.classList.toggle('encuadre-puerto', b.dataset.encuadre === 'puerto'); ponerPortada(); }));
+    // la hora de prueba la lee js/ahora.js al cargar: se recarga con ?hora=
+    bHora.forEach((b) => b.addEventListener('click', () => { const u = new URL(location.href); if (b.dataset.hora) u.searchParams.set('hora', b.dataset.hora); else u.searchParams.delete('hora'); location.assign(u); }));
     bDens.forEach((b) => b.addEventListener('click', () => {
       const antes = sobria();
       raiz.classList.toggle('densidad-sobria', b.dataset.densidad === 'sobria');

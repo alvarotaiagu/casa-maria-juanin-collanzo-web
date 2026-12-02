@@ -30,6 +30,12 @@
     if (q.has('sin-webgl')) h.classList.add('sin-webgl');
     if (q.has('ligera')) h.classList.add('ligera');
     if (!w.matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('con-movimiento');
+    // BOCETOS DE PORTADA (para elegir uno; luego se borran los otros): ?portada=sala|camara|luna y ?encuadre=puerto
+    if (/^(sala|camara|luna)$/.test(q.get('portada') || '')) {
+      h.classList.add('con-boceto', 'boceto-' + q.get('portada'));
+      if (q.get('encuadre') === 'puerto') h.classList.add('encuadre-puerto');
+    }
+    // fin de BOCETOS DE PORTADA
     // MANDO DE MAQUETA (no viaja al cliente): solo con ?revision; la elección va en la dirección, no se guarda
     if (q.has('revision')) {
       h.classList.add('revision');
@@ -357,6 +363,25 @@
     <button type="button" data-color="galeria" aria-pressed="true">Galería</button>
     <button type="button" data-color="ladrillo" aria-pressed="false">Ladrillo</button>
     <button type="button" data-color="monte" aria-pressed="false">Monte</button>
+  </div>
+  <!-- BOCETOS DE PORTADA: tres portadas para elegir (la actual, de referencia), su encuadre y la hora de prueba -->
+  <div class="mando__g" role="group" aria-label="Portada (bocetos)">
+    <span class="mando__eti">Portada</span>
+    <button type="button" data-portada="" aria-pressed="true">Actual</button>
+    <button type="button" data-portada="sala" aria-pressed="false">Sala</button>
+    <button type="button" data-portada="camara" aria-pressed="false">Cámara</button>
+    <button type="button" data-portada="luna" aria-pressed="false">Luna</button>
+  </div>
+  <div class="mando__g mando__g--boceto" role="group" aria-label="Encuadre de la portada">
+    <span class="mando__eti">Encuadre</span>
+    <button type="button" data-encuadre="fachada" aria-pressed="true">Fachada</button>
+    <button type="button" data-encuadre="puerto" aria-pressed="false">Puerto</button>
+  </div>
+  <div class="mando__g" role="group" aria-label="Hora de la maqueta (recarga la página)">
+    <span class="mando__eti">Hora</span>
+    <button type="button" data-hora="" aria-pressed="true">Real</button>
+    <button type="button" data-hora="13:00" aria-pressed="false">Día</button>
+    <button type="button" data-hora="22:30" aria-pressed="false">Noche</button>
   </div>
 </div>
 <!-- fin del MANDO DE MAQUETA -->

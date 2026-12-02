@@ -30,6 +30,12 @@
     if (q.has('sin-webgl')) h.classList.add('sin-webgl');
     if (q.has('ligera')) h.classList.add('ligera');
     if (!w.matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('con-movimiento');
+    // BOCETOS DE PORTADA (para elegir uno; luego se borran los otros): ?portada=sala|camara|luna y ?encuadre=puerto
+    if (/^(sala|camara|luna)$/.test(q.get('portada') || '')) {
+      h.classList.add('con-boceto', 'boceto-' + q.get('portada'));
+      if (q.get('encuadre') === 'puerto') h.classList.add('encuadre-puerto');
+    }
+    // fin de BOCETOS DE PORTADA
     // MANDO DE MAQUETA (no viaja al cliente): solo con ?revision; la elección va en la dirección, no se guarda
     if (q.has('revision')) {
       h.classList.add('revision');
@@ -42,7 +48,7 @@
 </script>
 <link rel="preload" href="fuentes/suse-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css?v=af418821">
-<link rel="stylesheet" href="css/estilos.css?v=20653475">
+<link rel="stylesheet" href="css/estilos.css?v=aa65ffe7">
 <link rel="stylesheet" href="css/mundo.css?v=e7ddbebb">
 <link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../marca/favicon-32.png" sizes="32x32" type="image/png">
@@ -533,14 +539,33 @@
     <button type="button" data-color="ladrillo" aria-pressed="false">Ladrillo</button>
     <button type="button" data-color="monte" aria-pressed="false">Monte</button>
   </div>
+  <!-- BOCETOS DE PORTADA: tres portadas para elegir (la actual, de referencia), su encuadre y la hora de prueba -->
+  <div class="mando__g" role="group" aria-label="Portada (bocetos)">
+    <span class="mando__eti">Portada</span>
+    <button type="button" data-portada="" aria-pressed="true">Actual</button>
+    <button type="button" data-portada="sala" aria-pressed="false">Sala</button>
+    <button type="button" data-portada="camara" aria-pressed="false">Cámara</button>
+    <button type="button" data-portada="luna" aria-pressed="false">Luna</button>
+  </div>
+  <div class="mando__g mando__g--boceto" role="group" aria-label="Encuadre de la portada">
+    <span class="mando__eti">Encuadre</span>
+    <button type="button" data-encuadre="fachada" aria-pressed="true">Fachada</button>
+    <button type="button" data-encuadre="puerto" aria-pressed="false">Puerto</button>
+  </div>
+  <div class="mando__g" role="group" aria-label="Hora de la maqueta (recarga la página)">
+    <span class="mando__eti">Hora</span>
+    <button type="button" data-hora="" aria-pressed="true">Real</button>
+    <button type="button" data-hora="13:00" aria-pressed="false">Día</button>
+    <button type="button" data-hora="22:30" aria-pressed="false">Noche</button>
+  </div>
 </div>
 <!-- fin del MANDO DE MAQUETA -->
 
 <script type="application/json" id="datos-fotos">[{"n":"panera-salon","g":"panera","t":"La Panera · Salón y cocina","alt":"Salón de La Panera: pared de piedra, sofá, mesa de comedor y la cocina al fondo","ancho":800,"alto":600,"anchos":[480,800]},{"n":"panera-dormitorio-rayas","g":"panera","t":"La Panera · Dormitorio de las rayas","alt":"Dormitorio de La Panera con dos camas, pared de rayas azules y mecedora junto a la ventana","ancho":800,"alto":600,"anchos":[480,800]},{"n":"panera-dormitorio-rayas-2","g":"panera","t":"La Panera · Dormitorio de las rayas","alt":"El mismo dormitorio desde otro ángulo, con retratos antiguos de la familia en la pared","ancho":800,"alto":600,"anchos":[480,800]},{"n":"panera-dormitorio-dosel","g":"panera","t":"La Panera · Dormitorio del dosel","alt":"Dormitorio de La Panera con dosel de tul y colchas de flores azules","ancho":800,"alto":600,"anchos":[480,800]},{"n":"panera-dormitorio-dosel-2","g":"panera","t":"La Panera · Dormitorio del dosel","alt":"El dormitorio del dosel con sus dos camas","ancho":800,"alto":600,"anchos":[480,800]},{"n":"capitan-dormitorio","g":"capitan","t":"El Capitán · Dormitorio","alt":"Dormitorio de El Capitán con dos camas de forja, pared verde con flores pintadas y armario de madera","ancho":800,"alto":600,"anchos":[480,800]},{"n":"capitan-detalle","g":"capitan","t":"El Capitán · Detalle","alt":"Un vestido blanco antiguo colgado en la puerta del armario y un osito de peluche en la butaca","ancho":800,"alto":600,"anchos":[480,800]},{"n":"capitan-ventana","g":"capitan","t":"El Capitán · Desde la ventana","alt":"Geranios rojos en la ventana de El Capitán y, detrás, el monte verde del valle","ancho":800,"alto":600,"anchos":[480,800]},{"n":"salao-salon","g":"salao","t":"El Salao · Salón","alt":"Salón de El Salao con sofá rojo, mesa de comedor con frutero y muebles antiguos de la familia","ancho":800,"alto":600,"anchos":[480,800]},{"n":"salao-comedor","g":"salao","t":"El Salao · Salón","alt":"El salón comedor de El Salao con sus ventanas de madera","ancho":800,"alto":600,"anchos":[480,800]},{"n":"salao-cocina","g":"salao","t":"El Salao · Cocina","alt":"Cocina de El Salao con muebles de madera y azulejos de dibujo","ancho":800,"alto":600,"anchos":[480,800]},{"n":"salao-dormitorio","g":"salao","t":"El Salao · Dormitorio de matrimonio","alt":"Dormitorio de El Salao con cama de matrimonio de forja y colcha blanca","ancho":800,"alto":600,"anchos":[480,800]},{"n":"salao-dormitorio-dos-camas","g":"salao","t":"El Salao · Dormitorio de dos camas","alt":"Dormitorio de El Salao con dos camas y cabeceros de madera","ancho":800,"alto":600,"anchos":[480,800]},{"n":"fachada","g":"casa","t":"La casa","alt":"La fachada de Casa María Juanín a pleno sol: crema, bandas de ladrillo y la galería acristalada azul","ancho":1024,"alto":794,"anchos":[480,800,1024]},{"n":"porche","g":"casa","t":"La casa","alt":"El porche de la casa con hortensias en flor","ancho":800,"alto":600,"anchos":[480,800]}]</script>
 <script src="js/ahora.js?v=17ff8a64"></script>
 <script src="js/reserva.js?v=e6efa959" defer></script>
-<script src="js/mundo.js?v=92b9a957" defer></script>
-<script src="js/main.js?v=4840cdd9" defer></script>
+<script src="js/mundo.js?v=78ab0758" defer></script>
+<script src="js/main.js?v=d68e7ee3" defer></script>
 <script src="../propuestas.js" defer></script>
 </body>
 </html>

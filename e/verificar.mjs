@@ -56,7 +56,8 @@ const MUNDO_REAL = existe('js/mundo.js') && fs.statSync(path.join(E, 'js/mundo.j
 // el mundo de prueba: apunta cómo lo monta la Web y qué le llega (no pinta nada)
 const MUNDO_PRUEBA = `(function () {
   var J = (window.Juanin = window.Juanin || {});
-  var reg = (window.__mundo = { montajes: [], destruidos: 0, s: [], sitios: [], densidad: [], resize: 0 });
+  var reg = (window.__mundo = { montajes: [], destruidos: 0, s: [], sitios: [], densidad: [], portadas: [], resize: 0 });
+  addEventListener('juanin:portada', function (e) { reg.portadas.push(e.detail.portada + '/' + e.detail.encuadre); });
   addEventListener('juanin:recorrido', function (e) { reg.s.push(e.detail.s); });
   addEventListener('juanin:sitio', function (e) { reg.sitios.push(e.detail.id); });
   addEventListener('juanin:densidad', function (e) { reg.densidad.push(e.detail.densidad); });
@@ -445,6 +446,43 @@ try {
     await page.click('[data-densidad="maqueta"]');
     const vu = await page.evaluate(() => ({ cls: document.documentElement.classList.contains('densidad-sobria'), dens: window.__mundo.densidad, n: window.Juanin.recorrido.puntos().length }));
     comprobar(!vu.cls && vu.dens.join() === 'sobria,maqueta' && vu.n === 14, 'se puede volver a «Maqueta»', vu);
+    // BOCETOS DE PORTADA: el selector del mando (Actual, Sala, Cámara, Luna), el encuadre y el titular limpio
+    const portada = () => page.evaluate(() => {
+      const h = document.documentElement, ref = document.querySelector('.referencia'), tx = document.querySelector('.portada__in'), g = document.querySelector('.mando__g--boceto');
+      const a = document.getElementById('mando').getBoundingClientRect(), b = document.getElementById('vista').getBoundingClientRect();
+      return { cls: [...h.classList].filter((c) => /boceto|encuadre/.test(c)).join(' '), url: location.search, foto: getComputedStyle(ref).display, velo: getComputedStyle(document.querySelector('.portada'), '::before').content,
+        placa: getComputedStyle(tx).backgroundColor, borde: getComputedStyle(tx).borderTopWidth, encuadre: getComputedStyle(g).display, ev: window.__mundo.portadas.join(' '),
+        pulsado: [...document.querySelectorAll('#mando [data-portada][aria-pressed="true"], #mando [data-encuadre][aria-pressed="true"]')].map((x) => x.textContent).join(' '),
+        pisa: !(a.bottom <= b.top || a.top >= b.bottom || a.right <= b.left || a.left >= b.right), ancho: document.documentElement.scrollWidth <= innerWidth };
+    });
+    const p0 = await portada();
+    comprobar(p0.cls === '' && p0.foto !== 'none' && p0.velo !== 'none' && p0.encuadre === 'none' && p0.pulsado === 'Actual Fachada', 'Portada «Actual»: como estaba (la foto con cinta y el velo), sin el grupo de encuadre', p0);
+    await page.click('[data-portada="sala"]');
+    const p1 = await portada();
+    comprobar(p1.cls === 'con-boceto boceto-sala' && /portada=sala/.test(p1.url) && !/encuadre=/.test(p1.url) && p1.ev === 'sala/fachada', 'Portada «Sala»: va en la dirección y emite juanin:portada { portada, encuadre }', p1);
+    comprobar(p1.foto === 'none' && p1.velo === 'none' && p1.placa === 'rgb(248, 247, 243)' && p1.borde === '1px', 'con un boceto, el titular limpio: sin la foto con cinta, sin el velo y en una cartela', p1);
+    comprobar(p1.encuadre !== 'none' && !p1.pisa && p1.ancho, 'aparece el encuadre; el mando sigue sin pisar «Ver plano» y sin scroll lateral', p1);
+    await page.click('[data-encuadre="puerto"]');
+    await page.click('[data-portada="luna"]');
+    const p2 = await portada();
+    comprobar(p2.cls === 'con-boceto encuadre-puerto boceto-luna' && /portada=luna/.test(p2.url) && /encuadre=puerto/.test(p2.url) && p2.ev === 'sala/fachada sala/puerto luna/puerto' && p2.pulsado === 'Luna Puerto', 'Encuadre «Puerto» y portada «Luna»: en la dirección, en el mando y en el evento', p2);
+    await page.click('[data-portada=""]');
+    const p3 = await portada();
+    comprobar(p3.cls === 'encuadre-puerto' && !/portada=|encuadre=/.test(p3.url) && p3.foto !== 'none' && p3.velo !== 'none' && p3.encuadre === 'none' && /\/puerto$/.test(p3.ev) && p3.ev.split(' ').pop() === '/puerto', 'se puede volver a «Actual»: la dirección queda limpia y vuelve la portada de siempre', p3);
+    // entrando con la dirección (sin el mando): la cartela del titular cabe, y en el móvil deja libre la mitad de arriba
+    for (const vp of [[1280, 800], [1024, 768], [390, 844], [360, 640]]) {
+      await page.setViewportSize({ width: vp[0], height: vp[1] });
+      await ir(page, PAG + '&portada=camara');
+      const r = await page.evaluate(() => {
+        const tx = document.querySelector('.portada__in').getBoundingClientRect(), cta = document.querySelector('.portada__acc').getBoundingClientRect(), cab = document.getElementById('cab').getBoundingClientRect(), v = document.getElementById('vista');
+        const vb = v.hidden ? null : v.getBoundingClientRect();
+        return { cls: document.documentElement.classList.contains('boceto-camara'), top: Math.round(tx.top), bottom: Math.round(tx.bottom), right: Math.round(tx.right), cab: cab.bottom, alto: innerHeight, ancho: innerWidth, sinLateral: document.documentElement.scrollWidth <= innerWidth,
+          pisaVista: !!vb && !(vb.top >= cta.bottom || vb.bottom <= cta.top || vb.left >= cta.right || vb.right <= cta.left), mando: document.getElementById('mando').hidden };
+      });
+      const movil = vp[0] < 760;
+      comprobar(r.cls && r.mando && r.sinLateral && r.top > r.cab + 8 && r.bottom <= r.alto && (movil ? r.top > r.alto * 0.4 : r.right < r.ancho * 0.5) && !r.pisaVista,
+        `${vp[0]}×${vp[1]} con ?portada=camara: la cartela del titular cabe (${movil ? 'empieza en el ' + Math.round(r.top / r.alto * 100) + ' % del alto' : 'llega al ' + Math.round(r.right / r.ancho * 100) + ' % del ancho'}), sin pisar «Ver plano»`, r);
+    }
     await ctx.close();
   }
 
